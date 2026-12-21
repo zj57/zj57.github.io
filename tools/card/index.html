@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="写下一个想法，挑选配色，导出一张 1080 × 1440 的 PNG 图片。">
+<title>概念制卡 · ZJ57 工具箱</title>
+<link rel="icon" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../lab.css">
+<script defer src="../common.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a><a class="home" href="../../index.html#tools">← 返回工具箱</a></header>
+<main class="lab wrap">
+  <div class="lead"><div><h1>概念制卡<span>.</span></h1><p>写下一个想法，挑选配色，导出一张 1080 × 1440 的 PNG 图片。</p></div>
+  <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
+  <div class="grid">
+<section class="panel">
+<label>标题 · 最多 24 字<input id="title" maxlength="24"></label>
+<label>正文 · 最多 120 字<textarea id="body" rows="5" maxlength="120"></textarea></label>
+<label>落款 · 选填<input id="signature" maxlength="24" placeholder="姓名或日期"></label>
+<label>配色<select id="palette"><option>暮色 · 杏黄</option><option>海风 · 靛蓝</option><option>林间 · 松绿</option></select></label>
+<button class="btn primary" id="png">下载 PNG ↓</button>
+<p class="help" id="tip" role="status"></p>
+</section>
+<div class="artbox"><canvas id="cardArt" width="1080" height="1440" aria-label="卡片预览"></canvas></div>
+</div>
+</main>
+<footer class="wrap"><small>TOOL / 04</small><a href="https://github.com/zj57/zj57.github.io/tree/main/tools/card">使用说明与源码 ↗</a></footer>
+<div role="status" id="notice"></div>
+</body>
+</html>

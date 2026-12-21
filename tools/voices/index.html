@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="每行粘贴一句原话。按关键词先分一遍，再逐条调整。">
+<title>访谈摘录 · ZJ57 工具箱</title>
+<link rel="icon" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../lab.css">
+<script defer src="../common.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a><a class="home" href="../../index.html#tools">← 返回工具箱</a></header>
+<main class="lab wrap">
+  <div class="lead"><div><h1>访谈摘录<span>.</span></h1><p>每行粘贴一句原话。按关键词先分一遍，再逐条调整。</p></div>
+  <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
+  <div class="grid">
+<section class="panel">
+<label>原始摘录<textarea rows="10" id="source" placeholder="例如，换一张场景图之后，瓶子的颜色也变了。"></textarea></label>
+<label>分组规则<textarea rows="5" id="rules"></textarea></label>
+<p class="help">每行一组，格式为“组名：关键词一，关键词二”。按从上到下第一个匹配项分组。修改规则后点重新整理，手动调整会重置。</p>
+<br><button class="btn primary" id="sort">重新整理</button>
+<p class="help">只在本页处理。建议去除受访者姓名等信息，离开前下载结果。</p>
+</section>
+<section class="panel">
+  <h2 id="tally">分组结果</h2><div id="groups"></div>
+  <br><div class="actions"><button class="btn primary" id="send">带入一页需求 →</button><button class="btn" id="save">导出 Markdown</button></div>
+  <p class="help" id="summary"></p>
+</section></div>
+</main>
+<footer class="wrap"><small>TOOL / 01</small><a href="https://github.com/zj57/zj57.github.io/tree/main/tools/voices">使用说明与源码 ↗</a></footer>
+<div role="status" id="notice"></div>
+</body>
+</html>

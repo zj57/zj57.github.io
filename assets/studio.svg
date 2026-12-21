@@ -1,0 +1,25 @@
+<svg viewBox="450 0 900 600" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="wall" x2="1" y2=".3"><stop stop-color="#412017"/><stop offset=".44" stop-color="#8d4023"/><stop offset=".78" stop-color="#ed9654"/><stop offset="1" stop-color="#c25829"/></linearGradient>
+<linearGradient id="amber"><stop stop-color="#381507"/><stop offset=".05" stop-color="#9f4614"/><stop offset=".16" stop-color="#e89a49"/><stop offset=".27" stop-color="#ab4817"/><stop offset=".88" stop-color="#431809"/><stop offset=".95" stop-color="#792706"/><stop offset="1" stop-color="#321106"/></linearGradient>
+<linearGradient id="cap"><stop stop-color="#160e0b"/><stop offset=".28" stop-color="#554232"/><stop offset=".37" stop-color="#342924"/><stop offset="1" stop-color="#110d0c"/></linearGradient>
+<linearGradient id="base"><stop stop-color="#d59155"/><stop offset=".34" stop-color="#ecaf70"/><stop offset="1" stop-color="#843a1d"/></linearGradient>
+<filter id="paper"><feTurbulence baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#wall)" d="M0 0H1350V600H0z"/>
+<circle fill="#ffd997" cx="965" cy="256" r="230"/>
+<path fill="#76331d" d="m490 600 710-600h150v600Z" opacity=".34"/>
+<path d="M545 600v-86l538-42 267 19v109" fill="url(#base)"/>
+<path d="m545 514 330-79 475 42-257 60Z" fill="#ffd194"/>
+<ellipse cx="1020" cy="482" rx="204" ry="14" fill="#642a14" opacity=".56"/>
+<g transform="translate(800 118) scale(.90)">
+<rect x="54" y="85" width="99" height="56" rx="16" fill="url(#amber)"/>
+<rect x="45" y="3" width="116" height="105" rx="8" fill="url(#cap)"/>
+<path d="M67 118H140Q207 118 207 186V376Q207 405 178 405H29Q0 405 0 376V186Q0 118 67 118Z" fill="url(#amber)" stroke="#51230b" stroke-width="3"/>
+<path d="M60 125Q11 129 10 195V373Q10 397 34 397H170" fill="none" stroke="#ffe0a6" stroke-width="4" opacity=".56"/>
+<rect y="185" width="207" height="167" fill="#ffebc9"/>
+<path d="M0 185h18v167H0zm172 0h35v167h-35z" fill="#5a2515" opacity=".14"/>
+<g text-anchor="middle" fill="#38251b"><text x="103" y="235" font-size="29" font-family="Georgia,serif" letter-spacing="4">AMBRE</text><path d="M73 260h60v1H73z"/><circle cx="103" cy="278" r="5" fill="#c35121"/><text x="103" y="319" font-size="11" font-family="sans-serif" letter-spacing="2">N° 57 / 100 ML</text></g>
+</g>
+<path filter="url(#paper)" opacity=".15" d="M0 0H1350V600H0z"/>
+</svg>

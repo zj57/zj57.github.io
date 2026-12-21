@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="一场产品讨论，只做一个决定。把理由和验证方法一起写下来。">
+<title>一页需求 · ZJ57 工具箱</title>
+<link rel="icon" href="../../assets/mark.svg">
+<link rel="stylesheet" href="../lab.css">
+<script defer src="../common.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a><a class="home" href="../../index.html#tools">← 返回工具箱</a></header>
+<main class="lab wrap">
+  <div class="lead"><div><h1>一页需求<span>.</span></h1><p>一场产品讨论，只做一个决定。把理由和验证方法一起写下来。</p></div>
+  <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
+  <div class="grid">
+<section class="panel" id="form">
+<label>项目名<input id="name" placeholder="给讨论起个名字"></label>
+<label>这次要决定什么？<textarea id="decision" rows="2"></textarea></label>
+<label>用户怎么说？<textarea id="quotes" rows="4"></textarea></label>
+<label>打算改哪一步？<textarea id="change" rows="3"></textarea></label>
+<label>这次主动放弃什么？<textarea id="limit" rows="2"></textarea></label>
+<label>怎样看出有效？<textarea id="proof" rows="3"></textarea></label>
+<p class="help" id="persist">草稿只保存在当前浏览器。</p>
+</section>
+<aside class="panel paper">
+<small id="status"></small><div id="memo"></div>
+<hr><div class="actions">
+<button class="btn" id="pitch">带入提案放映 →</button>
+<button class="btn" id="save">下载简报</button>
+<button class="btn" id="copy">复制全文</button>
+</div><p class="help">简报包含你选用的原话，放映前请检查是否需要匿名处理。</p>
+</aside></div>
+</main>
+<footer class="wrap"><small>TOOL / 02</small><a href="https://github.com/zj57/zj57.github.io/tree/main/tools/brief">使用说明与源码 ↗</a></footer>
+<div role="status" id="notice"></div>
+</body>
+</html>

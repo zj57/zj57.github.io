@@ -1,0 +1,16 @@
+<svg viewBox="450 0 900 600" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky"><stop stop-color="#111d41"/><stop offset="1" stop-color="#2348a0"/></linearGradient>
+<radialGradient id="planet" cx=".28" cy=".22" r=".79"><stop stop-color="#fffcd9"/><stop offset=".62" stop-color="#f5c685"/><stop offset="1" stop-color="#ed6c35"/></radialGradient>
+<radialGradient id="ice" cx=".3" cy=".23" r=".73"><stop stop-color="#e7fff4"/><stop offset=".57" stop-color="#84d3ed"/><stop offset="1" stop-color="#375dc9"/></radialGradient>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="21" cy="21" r="1" fill="#e6ffff" opacity=".48"/></pattern>
+<filter id="grain"><feTurbulence baseFrequency=".49" numOctaves="3"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H1350V600H0z"/><path fill="url(#grid)" d="M0 0H1350V600H0z"/>
+<g transform="translate(900 298) scale(.91) rotate(-27)">
+<g stroke="#ebfcff" fill="none"><circle r="248" opacity=".4" stroke-dasharray="2 5"/><ellipse rx="367" ry="97"/><ellipse rx="295" ry="140" transform="rotate(80)" opacity=".65"/><ellipse rx="195" ry="68" transform="rotate(160)"/></g>
+<circle r="119" fill="url(#planet)"/><path d="M-367 0a367 97 0 0 0 734 0" stroke="#fff" stroke-width="3" fill="none"/>
+<circle cx="249" cy="-71" r="43" fill="url(#ice)"/><circle cx="-225" cy="77" r="27" fill="#fc7444"/>
+<path d="M-235-159h52m-26-26v52M201 185h32m-16-16v32" stroke="#fffedb" stroke-width="3"/>
+</g><path filter="url(#grain)" opacity=".13" d="M0 0H1350V600H0z"/>
+</svg>
