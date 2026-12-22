@@ -10,17 +10,17 @@
 
 | 工具 | 功能 | 说明与代码 |
 | --- | --- | --- |
-| [访谈摘录](https://zj57.github.io/tools/voices/) | 按关键词分组、筛选原话，导出 Markdown | [voices](tools/voices) |
-| [一页需求](https://zj57.github.io/tools/brief/) | 把决策、用户原话、方案和验证方法写在一页 | [brief](tools/brief) |
-| [提案放映](https://zj57.github.io/tools/deck/) | 按标题跳页，下载原稿，打印或保存为 PDF | [deck](tools/deck) |
-| [概念制卡](https://zj57.github.io/tools/card/) | 将一页提案或一段想法排成 1080 × 1440 的 PNG | [card](tools/card) |
+| [访谈摘录](https://zj57.github.io/tools/voices/) | 导入原话，按组或关键词筛选，导出选中的摘录 | [voices](tools/voices) |
+| [一页需求](https://zj57.github.io/tools/brief/) | 导入简报，分享时可隐藏原话，支持 A4 打印 | [brief](tools/brief) |
+| [提案放映](https://zj57.github.io/tools/deck/) | 按标题跳页，滑动翻页，查看放映时长 | [deck](tools/deck) |
+| [概念制卡](https://zj57.github.io/tools/card/) | 将一页提案排成 3:4、1:1 或 9:16 的 PNG | [card](tools/card) |
 
 ## 试一遍
 
-1. 在[访谈摘录](https://zj57.github.io/tools/voices/)里筛选「待归类」，可以给示例中的原话换一个分组。选择「带入一页需求」会传递所有分组。
-2. 在简报中填写项目名和要做的决定，选择「带入提案放映」。
+1. 在[访谈摘录](https://zj57.github.io/tools/voices/)里搜索「瓶身」，勾选「只带入或导出筛选结果」，点击「带入一页需求」。
+2. 在简报中填写项目名和要做的决定。如果需要省略访谈内容，先勾选「分享时隐藏用户原话」，再选择「带入提案放映」。
 3. 通过预览区的标题菜单跳到「要做的决定」，点击「制成卡片」。
-4. 检查字数和配色，选择「下载 PNG」。
+4. 检查字数、配色和尺寸，选择「下载 PNG」。
 
 顶部导航可以单独打开工具。需要传递内容时，请使用页面里的「带入」或「制成卡片」按钮。
 

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="每行粘贴一句原话。按关键词先分一遍，再逐条调整。">
+<meta name="description" content="每行一句原话，按关键词分组，再挑出要带进简报的内容。">
 <title>访谈摘录 · ZJ57 工具箱</title>
 <link rel="icon" href="../../assets/mark.svg">
-<link rel="stylesheet" href="../lab.css?v=2">
-<script defer src="../common.js?v=2"></script>
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="../lab.css?v=3">
+<script defer src="../common.js?v=3"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <header class="wrap">
@@ -22,26 +22,38 @@
   <a class="home" target="_blank" rel="noopener" href="https://github.com/zj57/zj57.github.io/tree/main/tools/voices">说明与源码 ↗</a>
 </header>
 <main class="lab wrap">
-  <div class="lead"><div><h1>访谈摘录<span>.</span></h1><p>每行粘贴一句原话。按关键词先分一遍，再逐条调整。</p></div>
-  <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
-  <div class="grid">
+  <div class="lead"><div><h1>访谈摘录<span>.</span></h1><p>每行一句原话，按关键词分组，再挑出要带进简报的内容。</p></div>
+  <div class="actions"><a class="btn quick" href="#results">查看结果 ↓</a><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
+  <div class="grid" id="workbench">
 <section class="panel">
-<label>原始摘录<textarea rows="10" id="source" placeholder="例如，换一张场景图之后，瓶子的颜色也变了。"></textarea></label>
+<div class="label-row">
+  <label for="source">原始摘录</label>
+  <button type="button" class="inline-action" id="pick">导入文本 ↑</button>
+  <input id="file" type="file" accept=".md,.txt" hidden>
+</div>
+<textarea rows="8" id="source" placeholder="例如，换一张场景图之后，瓶子的颜色也变了。"></textarea>
 <label>分组规则<textarea rows="5" id="rules"></textarea></label>
-<p class="help">每行一组，格式为“组名：关键词一，关键词二”。按从上到下第一个匹配项分组。修改规则后点重新整理，手动调整会重置。</p>
-<br><button class="btn primary" id="sort">重新整理</button>
+<p class="help">每行一组，格式为“组名：关键词一，关键词二”。按从上到下第一个匹配项分组。重新整理时，原话和组名未变的手动分组会保留。</p>
+<div class="actions sort-actions"><button class="btn primary" id="sort">重新整理</button>
+<button class="btn" id="auto" disabled>恢复自动分组</button></div>
 <p class="help">只在本页处理。建议去除受访者姓名等信息，离开前下载结果。</p>
 </section>
-<section class="panel">
+<section class="panel" id="results">
   <h2 id="tally">分组结果</h2>
-  <label id="filterRow" hidden>查看分组<select id="filter"></select></label>
+  <div id="filterRow" hidden>
+    <div class="pair">
+      <label>查看分组<select id="filter"></select></label>
+      <label>搜索原话<input id="search" type="search" placeholder="输入关键词"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="onlyMatches">只带入或导出筛选结果</label>
+  </div>
   <div class="actions"><button class="btn primary" id="send">带入一页需求 →</button><button class="btn" id="save">导出 Markdown</button></div>
-  <p class="help" id="summary"></p>
+  <p class="help" id="summary" role="status"></p>
   <div id="groups"></div>
-  <p id="emptyGroup" hidden>这个分组暂无摘录。</p>
+  <p id="emptyGroup" hidden>没有匹配的原话，试试其他关键词或分组。</p>
 </section></div>
 </main>
-<footer class="wrap"><a href="../../index.html#tools">← 全部工具</a><a href="https://github.com/zj57">GitHub · ZJ57 ↗</a></footer>
+<footer class="wrap"><a href="../../index.html#tools">← 全部工具</a><a class="quick" href="#workbench">返回编辑 ↑</a><a href="https://github.com/zj57">GitHub · ZJ57 ↗</a></footer>
 <div role="status" id="notice"></div>
 </body>
 </html>

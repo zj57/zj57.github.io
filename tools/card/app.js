@@ -24,6 +24,14 @@ function lines(text,width){
 }
 function paint(){
   const [bg,ink,sun,mist,hill]=palettes[el('palette').selectedIndex];
+  const height = Number(el('size').value);
+  if (canvas.height !== height) canvas.height = height;
+  canvas.style.setProperty('--aspect', 1080 / height);
+  const square = height === 1080;
+  const tall = height === 1920;
+  const margin = square ? 60 : 80;
+  const textBottom = square ? 625 : tall ? 1230 : 805;
+  el('dimensions').textContent = 'PNG　·　1080 × ' + height + ' px';
   let overflow = false;
   const [title, body, signature] = fields.map(id => {
     const limit = cardLimits[id];
@@ -35,8 +43,15 @@ function paint(){
     return result.preview;
   });
   const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
-  rect(0,0,1080,1440,bg);
-  ctx.fillStyle=sun;ctx.beginPath();ctx.arc(765,995,174,0,Math.PI*2);ctx.fill();
+  rect(0,0,1080,height,bg);
+  // Anchor the illustration to the bottom edge. Keep pixels square in every format.
+  ctx.save();
+  ctx.translate(0, height - 1440);
+  if (square) {
+    ctx.translate(0, 360);
+    ctx.scale(1, 0.75);
+  }
+  ctx.fillStyle=sun;ctx.beginPath();ctx.ellipse(765,995,square?130.5:174,174,0,0,Math.PI*2);ctx.fill();
   function ridge(points,color){
     ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,1420);
     for(let i=0;i<points.length;i+=2)ctx.lineTo(points[i],points[i+1]);
@@ -46,11 +61,12 @@ function paint(){
   ridge([0,1080,150,1005,359,1127,486,1088,645,1160,907,1022,1080,980],hill);
   ridge([0,1125,275,1244,505,1142,695,1210,885,1148,1080,1108],ink);
   rect(0,1270,1080,170,ink);
-  rect(80,80,920,3,ink);rect(80,80,126,12,sun);
+  ctx.restore();
+  rect(80,margin,920,3,ink);rect(80,margin,126,12,sun);
   ctx.fillStyle=ink;
-  let y=149;
+  let y = square ? 110 : tall ? 200 : 149;
   ctx.textBaseline='top';
-  let size=94,heading;
+  let size = square ? 78 : tall ? 106 : 94, heading;
   do{
     ctx.font='bold '+size+'px "Songti SC","STSong",serif';
     heading=lines(title,920);
@@ -59,27 +75,27 @@ function paint(){
   }while(true);
   if(title){
     for(const t of heading){ctx.fillText(t,80,y);y+=size*1.23}
-    y+=45;
+    y += square ? 28 : tall ? 64 : 45;
   }
-  let font=46,rows;
+  let font = square ? 42 : tall ? 54 : 46, rows;
   do{
     ctx.font=font+'px '+sans;
-    rows=lines(body,914);
-    if(y+rows.length*font*1.55<=835||font<=30)break;
+    rows=body ? lines(body,914) : [];
+    if(y+rows.length*font*1.55<=textBottom||font<=30)break;
     font-=2;
   }while(true);
-  const crowded=y+rows.length*font*1.55>835;
+  const crowded=y+rows.length*font*1.55>textBottom;
   for(const row of rows){
-    if(y+font>840)break;
+    if(y+font>textBottom)break;
     ctx.fillText(row,82,y);y+=font*1.55;
   }
   ctx.fillStyle=bg;ctx.font='32px '+sans;
-  ctx.fillText(signature,80,1320,900);
-  el('png').disabled=overflow||crowded||(!title&&!body);
+  ctx.fillText(signature,80,height-(square?94:120),900);
+  el('copyImage').disabled=el('png').disabled=overflow||crowded||(!title&&!body);
   el('tip').textContent = overflow ? '已保留完整输入，预览只显示限额内的文字。请精简后下载。'
     : crowded ? '换行过多，请合并段落后再下载。'
     : !title && !body ? '先填写标题或正文。' : '预览和下载使用相同的字体与排版。';
-  canvas.setAttribute('aria-label','卡片预览　'+title+'　'+body);
+  canvas.setAttribute('aria-label',['卡片预览',title,body,signature].join('　'));
 }
 function load(values){
   fields.forEach((key,i) => el(key).value = values[i] || '');
@@ -88,7 +104,29 @@ function load(values){
 }
 el('sample').onclick=()=>{if(!fields.some(value)||confirmReplace())load(sample)};
 el('reset').onclick=()=>{if(confirm('清空卡片内容？'))load([])};
-el('png').onclick=()=>canvas.toBlob(blob=>blob?download('概念卡片.png',blob):notify('导出失败，请重试。'));
+function pngBlob() {
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    if (blob) resolve(blob);
+    else reject(new Error('无法导出图片'));
+  }, 'image/png'));
+}
+el('png').onclick = async () => {
+  const filename = '概念卡片-1080x' + canvas.height + '.png';
+  try { download(filename, await pngBlob()); }
+  catch { notify('导出失败，请重试。'); }
+};
+if (navigator.clipboard?.write && window.ClipboardItem) {
+  el('copyImage').hidden = false;
+  el('copyImage').onclick = async () => {
+    try {
+      const item = new ClipboardItem({'image/png': pngBlob()});
+      await navigator.clipboard.write([item]);
+      notify('图片已复制，可以直接粘贴。');
+    } catch {
+      notify('无法复制图片，请使用「下载 PNG」。');
+    }
+  };
+}
 document.querySelector('.panel').oninput=paint;
 const received=receive('card');
 if(received){

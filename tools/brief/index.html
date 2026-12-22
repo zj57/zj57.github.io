@@ -6,11 +6,11 @@
 <meta name="description" content="一场产品讨论，只做一个决定。把理由和验证方法一起写下来。">
 <title>一页需求 · ZJ57 工具箱</title>
 <link rel="icon" href="../../assets/mark.svg">
-<link rel="stylesheet" href="../lab.css?v=2">
-<script defer src="../common.js?v=2"></script>
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="../lab.css?v=3">
+<script defer src="../common.js?v=3"></script>
+<script defer src="app.js?v=3"></script>
 </head>
-<body>
+<body class="brief">
 <header class="wrap">
   <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a>
   <nav aria-label="浏览器工具">
@@ -23,10 +23,15 @@
 </header>
 <main class="lab wrap">
   <div class="lead"><div><h1>一页需求<span>.</span></h1><p>一场产品讨论，只做一个决定。把理由和验证方法一起写下来。</p></div>
-  <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
-  <div class="grid">
+  <div class="actions"><a class="btn quick" href="#sheet">预览简报 ↓</a><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
+  <div class="grid" id="workbench">
 <section class="panel" id="form">
-<label>项目名<input id="name" placeholder="给讨论起个名字"></label>
+<div class="label-row">
+  <label for="name">项目名</label>
+  <button type="button" class="inline-action" id="pick">导入简报 ↑</button>
+  <input id="file" type="file" accept=".md,.txt" hidden>
+</div>
+<input id="name" placeholder="给讨论起个名字">
 <label>这次要决定什么？<textarea id="decision" rows="2"></textarea></label>
 <label>用户怎么说？<textarea id="quotes" rows="4"></textarea></label>
 <button type="button" id="undo" class="btn" hidden>撤销本次带入</button>
@@ -35,16 +40,18 @@
 <label>怎样看出有效？<textarea id="proof" rows="3"></textarea></label>
 <p class="help" id="persist">草稿只保存在当前浏览器。</p>
 </section>
-<aside class="panel paper">
+<aside class="panel paper" id="sheet">
+<label class="check"><input id="private" type="checkbox">分享时隐藏用户原话</label>
 <small id="status"></small><div id="memo"></div>
 <hr><div class="actions">
 <button class="btn" id="pitch">带入提案放映 →</button>
 <button class="btn" id="save">下载简报</button>
-<button class="btn" id="copy">复制全文</button>
-</div><p class="help">简报包含你选用的原话，放映前请检查是否需要匿名处理。</p>
+<button class="btn" id="copy">复制简报</button>
+<button class="btn" id="print">打印 / PDF</button>
+</div><p class="help" id="sharing" role="status"></p>
 </aside></div>
 </main>
-<footer class="wrap"><a href="../../index.html#tools">← 全部工具</a><a href="https://github.com/zj57">GitHub · ZJ57 ↗</a></footer>
+<footer class="wrap"><a href="../../index.html#tools">← 全部工具</a><a class="quick" href="#workbench">返回编辑 ↑</a><a href="https://github.com/zj57">GitHub · ZJ57 ↗</a></footer>
 <div role="status" id="notice"></div>
 </body>
 </html>

@@ -25,12 +25,20 @@ async function copyText(content) {
     await navigator.clipboard.writeText(content);
     notify('已复制');
   } catch {
+    // Never leave a second copy of the brief on the page or in the print layout.
+    const dialog = make('dialog', '');
     const box = make('textarea', content);
-    document.body.append(box);
+    box.readOnly = true;
+    box.rows = 8;
+    box.setAttribute('aria-label', '待复制的简报');
+    const close = make('button', '关闭');
+    close.className = 'btn';
+    close.onclick = () => dialog.close();
+    dialog.onclose = () => dialog.remove();
+    dialog.append(make('p', '请手动复制下方文字'), box, close);
+    document.body.append(dialog);
+    dialog.showModal();
     box.select();
-    const ok = document.execCommand('copy');
-    if (ok) box.remove();
-    notify(ok ? '已复制' : '请手动复制下方文字');
   }
 }
 // Temporary handoff stays in the same tab. Never put the brief into URLs.
@@ -39,7 +47,11 @@ function handoff(target, content) {
     sessionStorage.setItem('zj57.pass.' + target, content);
     location.assign('../'+target+'/index.html#receive');
   } catch {
-    download('创作简报.md', content);
+    if (target === 'card') {
+      const {title, body} = JSON.parse(content);
+      content = '# ' + title + '\n\n' + body;
+    }
+    download({brief:'访谈摘录.md',deck:'一页需求.md',card:'卡片文案.md'}[target], content);
     notify('浏览器限制了临时存储，已改为下载文本。');
   }
 }
@@ -80,4 +92,25 @@ function cardText(text, limit) {
     count++;
   }
   return {preview, count, overflow: preview.length < text.length};
+}
+
+// Only read files explicitly selected in this tab. Validate content before replacing an edit.
+function textImport(onText) {
+  el('pick').onclick = () => el('file').click();
+  el('file').onchange = async event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    if (file.size > 1048576 || !/\.(txt|md)$/i.test(file.name)) {
+      notify('请选择 1 MB 内的 .md 或 .txt 文件。');
+      return;
+    }
+    try {
+      const text = new TextDecoder('utf-8', {fatal:true}).decode(await file.arrayBuffer());
+      if (!text.trim()) return notify('文件为空，已保留当前内容。');
+      onText(text.replace(/\r\n?/g, '\n'));
+    } catch {
+      notify('无法读取文件，请检查是否为 UTF-8 文本。');
+    }
+  };
 }
