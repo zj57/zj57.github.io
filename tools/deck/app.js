@@ -23,18 +23,31 @@ function show(n) {
   const current=pages[index]||{title:'等待输入',body:''};
   populate(el('preview'),current);
   populate(el('slide'),current);
-  el('slide').scrollTop=0;
+  el('slide').scrollTop=el('preview').scrollTop=0;
+  el('jump').selectedIndex=index;
   el('bar').style.width=(pages.length?(index+1)*100/pages.length:0)+'%';
   el('prevSlide').disabled=el('back').disabled=!index;
   el('nextSlide').disabled=el('next').disabled=index+1>=pages.length;
-  el('card').disabled=el('play').disabled=el('print').disabled=!pages.length;
+  el('save').disabled=el('card').disabled=el('play').disabled=el('print').disabled=!pages.length;
 }
-function edit() {pages=parse(editor.value);show(index)}
+function edit() {
+  const next = parse(editor.value);
+  if (next.length !== pages.length || next.some((p,i) => p.title !== pages[i].title)) {
+    const options = document.createDocumentFragment();
+    next.forEach((page, i) => options.append(new Option((i+1) + ' · ' + page.title, i)));
+    el('jump').replaceChildren(options);
+    el('jump').hidden = next.length < 2;
+  }
+  pages = next;
+  show(index);
+}
+el('jump').onchange=()=>show(el('jump').selectedIndex);
 function load(text) {index=0;editor.value=text;edit()}
 editor.oninput=edit;
 el('sample').onclick=()=>{if(!editor.value || confirmReplace())load(example)};
 el('reset').onclick=()=>{if(confirm('清空当前演示稿？'))load('')};
 el('pick').onclick=()=>el('file').click();
+el('save').onclick=()=>download('提案放映.md',editor.value);
 el('file').onchange=async e=>{
   const file=e.target.files[0];
   e.target.value='';
@@ -56,9 +69,15 @@ function present(active){
 el('play').onclick=()=>present(true);
 el('quit').onclick=()=>present(false);
 document.addEventListener('keydown',e=>{
-  if(talk.hidden)return;
+  if(talk.hidden || e.metaKey || e.ctrlKey || e.altKey)return;
   if (e.key==='Escape') present(false);
-  else if (e.key==='ArrowLeft'||e.key==='ArrowRight') {e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}
+  const destinations = new Map([
+    ['ArrowLeft', index-1], ['ArrowRight', index+1], ['Home', 0], ['End', pages.length-1]
+  ]);
+  if (destinations.has(e.key)) {
+    e.preventDefault();
+    show(destinations.get(e.key));
+  }
 });
 window.onbeforeprint=()=>{
   printable.replaceChildren();
@@ -71,8 +90,9 @@ window.onbeforeprint=()=>{
 window.onafterprint=()=>printable.replaceChildren();
 el('print').onclick=()=>window.print();
 el('card').onclick=()=>{
-  const {title,body}=pages[index];
-  if((title.length>24||body.length>120)&&!confirm('卡片最多放 24 字标题和 120 字正文。只带入前面的内容？'))return;
-  handoff('card',JSON.stringify({title,body}));
+  const title = cardText(pages[index].title, cardLimits.title);
+  const body = cardText(pages[index].body, cardLimits.body);
+  if ((title.overflow || body.overflow) && !confirm('卡片最多放 24 字标题和 120 字正文。只带入前面的内容？')) return;
+  handoff('card', JSON.stringify({title: title.preview, body: body.preview}));
 };
 load(receive('deck') || example);

@@ -6,12 +6,21 @@
 <meta name="description" content="一场产品讨论，只做一个决定。把理由和验证方法一起写下来。">
 <title>一页需求 · ZJ57 工具箱</title>
 <link rel="icon" href="../../assets/mark.svg">
-<link rel="stylesheet" href="../lab.css">
-<script defer src="../common.js"></script>
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="../lab.css?v=2">
+<script defer src="../common.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a><a class="home" href="../../index.html#tools">← 返回工具箱</a></header>
+<header class="wrap">
+  <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a>
+  <nav aria-label="浏览器工具">
+    <a href="../voices/index.html">访谈摘录</a>
+    <span aria-current="page">一页需求</span>
+    <a href="../deck/index.html">提案放映</a>
+    <a href="../card/index.html">概念制卡</a>
+  </nav>
+  <a class="home" target="_blank" rel="noopener" href="https://github.com/zj57/zj57.github.io/tree/main/tools/brief">说明与源码 ↗</a>
+</header>
 <main class="lab wrap">
   <div class="lead"><div><h1>一页需求<span>.</span></h1><p>一场产品讨论，只做一个决定。把理由和验证方法一起写下来。</p></div>
   <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
@@ -20,6 +29,7 @@
 <label>项目名<input id="name" placeholder="给讨论起个名字"></label>
 <label>这次要决定什么？<textarea id="decision" rows="2"></textarea></label>
 <label>用户怎么说？<textarea id="quotes" rows="4"></textarea></label>
+<button type="button" id="undo" class="btn" hidden>撤销本次带入</button>
 <label>打算改哪一步？<textarea id="change" rows="3"></textarea></label>
 <label>这次主动放弃什么？<textarea id="limit" rows="2"></textarea></label>
 <label>怎样看出有效？<textarea id="proof" rows="3"></textarea></label>
@@ -34,7 +44,7 @@
 </div><p class="help">简报包含你选用的原话，放映前请检查是否需要匿名处理。</p>
 </aside></div>
 </main>
-<footer class="wrap"><small>TOOL / 02</small><a href="https://github.com/zj57/zj57.github.io/tree/main/tools/brief">使用说明与源码 ↗</a></footer>
+<footer class="wrap"><a href="../../index.html#tools">← 全部工具</a><a href="https://github.com/zj57">GitHub · ZJ57 ↗</a></footer>
 <div role="status" id="notice"></div>
 </body>
 </html>

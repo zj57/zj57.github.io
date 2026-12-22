@@ -6,23 +6,39 @@
 <meta name="description" content="贴入 Markdown，用 # 或 ## 开头的标题分页。正文保留原来的换行。">
 <title>提案放映 · ZJ57 工具箱</title>
 <link rel="icon" href="../../assets/mark.svg">
-<link rel="stylesheet" href="../lab.css">
-<script defer src="../common.js"></script>
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="../lab.css?v=2">
+<script defer src="../common.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a><a class="home" href="../../index.html#tools">← 返回工具箱</a></header>
+<header class="wrap">
+  <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a>
+  <nav aria-label="浏览器工具">
+    <a href="../voices/index.html">访谈摘录</a>
+    <a href="../brief/index.html">一页需求</a>
+    <span aria-current="page">提案放映</span>
+    <a href="../card/index.html">概念制卡</a>
+  </nav>
+  <a class="home" target="_blank" rel="noopener" href="https://github.com/zj57/zj57.github.io/tree/main/tools/deck">说明与源码 ↗</a>
+</header>
 <main class="lab wrap">
   <div class="lead"><div><h1>提案放映<span>.</span></h1><p>贴入 Markdown，用 # 或 ## 开头的标题分页。正文保留原来的换行。</p></div>
   <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
   <div class="grid">
 <section class="panel">
 <label>演示稿<textarea id="script" rows="14" placeholder="# 提案标题"></textarea></label>
-<div class="actions"><button class="btn primary" id="play">开始放映 →</button><button class="btn" id="pick">导入文件</button><input type="file" accept=".md,.txt,text/plain,text/markdown" hidden id="file" style="display:none"><button class="btn" id="print">打印 / PDF</button></div>
-<p class="help">支持 1 MB 内的 UTF-8 文本。放映时用左右键翻页，Esc 退出。本页不会保存演示稿。</p>
+<div class="actions">
+  <button class="btn primary" id="play">开始放映 →</button>
+  <button class="btn" id="pick">导入文件</button>
+  <input type="file" accept=".md,.txt,text/plain,text/markdown" hidden id="file">
+  <button class="btn" id="save">下载原稿</button>
+  <button class="btn" id="print">打印 / PDF</button>
+</div>
+<p class="help">可导入 1 MB 内的 UTF-8 文本。放映时用左右键翻页，Home / End 跳至首尾，Esc 退出。离开前请下载原稿。</p>
 </section>
 <aside class="panel paper">
-<small id="count"></small><div id="preview" aria-live="polite"></div><hr>
+<div class="jump"><small id="count"></small><select id="jump" aria-label="按标题跳页"></select></div>
+<div id="preview" aria-live="polite"></div><hr>
 <div class="actions"><button class="btn" id="back">← 上一页</button><button class="btn" id="next">下一页 →</button><button class="btn" id="card">制成卡片</button></div>
 </aside></div>
 <div class="talk" role="dialog" aria-modal="true" aria-label="提案放映" hidden id="talk">
@@ -32,7 +48,7 @@
 <div id="bar" class="line"></div>
 </div>
 </main>
-<footer class="wrap"><small>TOOL / 03</small><a href="https://github.com/zj57/zj57.github.io/tree/main/tools/deck">使用说明与源码 ↗</a></footer>
+<footer class="wrap"><a href="../../index.html#tools">← 全部工具</a><a href="https://github.com/zj57">GitHub · ZJ57 ↗</a></footer>
 <div role="status" id="notice"></div>
 </body>
 </html>

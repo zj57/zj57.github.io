@@ -12,7 +12,7 @@ function lines(text,width){
   const rows=[];
   for(const part of text.split('\n')){
     let row='';
-    for(const symbol of part){
+    for(const symbol of characters(part)){
       if(row&&ctx.measureText(row+symbol).width>width){
         rows.push(row);row='';
       }
@@ -24,7 +24,16 @@ function lines(text,width){
 }
 function paint(){
   const [bg,ink,sun,mist,hill]=palettes[el('palette').selectedIndex];
-  const title=value('title'),body=value('body');
+  let overflow = false;
+  const [title, body, signature] = fields.map(id => {
+    const limit = cardLimits[id];
+    const result = cardText(value(id), limit);
+    el(id + 'Count').textContent = result.overflow
+      ? '超过 ' + limit + ' 字' : result.count + ' / ' + limit;
+    el(id).setAttribute('aria-invalid', String(result.overflow));
+    overflow ||= result.overflow;
+    return result.preview;
+  });
   const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
   rect(0,0,1080,1440,bg);
   ctx.fillStyle=sun;ctx.beginPath();ctx.arc(765,995,174,0,Math.PI*2);ctx.fill();
@@ -45,9 +54,9 @@ function paint(){
   do{
     ctx.font='bold '+size+'px "Songti SC","STSong",serif';
     heading=lines(title,920);
-    if(heading.length<=2)break;
+    if(heading.length<=2 || size<=50)break;
     size-=4;
-  }while(size>50);
+  }while(true);
   if(title){
     for(const t of heading){ctx.fillText(t,80,y);y+=size*1.23}
     y+=45;
@@ -65,13 +74,15 @@ function paint(){
     ctx.fillText(row,82,y);y+=font*1.55;
   }
   ctx.fillStyle=bg;ctx.font='32px '+sans;
-  ctx.fillText(value('signature'),80,1320,900);
-  el('png').disabled=crowded||(!title&&!body);
-  el('tip').textContent=crowded?'换行过多，请合并段落后再下载。':(!title&&!body?'先填写标题或正文。':'预览和下载使用相同的字体与排版。');
+  ctx.fillText(signature,80,1320,900);
+  el('png').disabled=overflow||crowded||(!title&&!body);
+  el('tip').textContent = overflow ? '已保留完整输入，预览只显示限额内的文字。请精简后下载。'
+    : crowded ? '换行过多，请合并段落后再下载。'
+    : !title && !body ? '先填写标题或正文。' : '预览和下载使用相同的字体与排版。';
   canvas.setAttribute('aria-label','卡片预览　'+title+'　'+body);
 }
 function load(values){
-  fields.forEach((key,i)=>el(key).value=(values[i]||'').slice(0,el(key).maxLength).replace(/[\uD800-\uDBFF]$/,''));
+  fields.forEach((key,i) => el(key).value = values[i] || '');
   el('palette').selectedIndex=0;
   paint();
 }

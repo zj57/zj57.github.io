@@ -15,43 +15,94 @@ function analyze() {
     }
     map.set(name, terms);
   }
-  names = [...map.keys(),'待归类'];
-  const lines = source.value.split(/\n/).map(s=>s.trim()).filter(Boolean);
-  if (lines.length > 500 || names.length > 31) {notify('一次最多整理 500 条摘录和 30 个自定义分组。');return;}
-  rows = lines.map(text => ({
-    text, group: names.find(n=>map.get(n)?.some(term => text.toLowerCase().includes(term))) || '待归类'
-  }));
+  const lines = source.value.split(/\n/).map(s => s.trim()).filter(Boolean);
+  if (lines.length > 500 || map.size > 30) {
+    notify('一次最多整理 500 条摘录和 30 个自定义分组。');
+    return;
+  }
+  names = [...map.keys(), '待归类'];
+  rows = lines.map(text => {
+    const lower = text.toLowerCase();
+    const group = names.find(n => map.get(n)?.some(term => lower.includes(term)));
+    return {text, group: group || '待归类'};
+  });
   dirty = false;
   render();
 }
+
+const filter = el('filter');
+const buckets = new Map();
+
+function updateGroups() {
+  let visible = 0;
+  for (const [name, {section, count, option}] of buckets) {
+    const size = section.childElementCount - 1; // Exclude the heading.
+    count.textContent = size + ' 条';
+    option.textContent = name + '（' + size + '）';
+    section.hidden = !size || (filter.value !== '' && filter.value !== name);
+    if (!section.hidden) visible += size;
+  }
+  el('emptyGroup').hidden = visible > 0;
+  el('summary').textContent = filter.value
+    ? '当前显示 ' + visible + ' 条。导出和带入简报均包含全部 ' + rows.length + ' 条。'
+    : '按原话条数计数。同一人说两句也会算两条。';
+}
+
 function render() {
   const target = el('groups');
   target.replaceChildren();
-  el('tally').textContent = '分组结果 · ' + rows.length + ' 条';
-  el('summary').textContent = dirty ? '内容已修改，请重新整理。' : '按原话条数计数。同一人说两句也会算两条。';
-  el('send').disabled = el('save').disabled = dirty || !rows.length;
-  if (dirty || !rows.length) { target.textContent = dirty ? '点击重新整理以更新分组。' : '粘贴原话后，点击重新整理。'; return; }
-  for (const name of names) {
-    const list = rows.filter(r => r.group === name);
-    if (!list.length) continue;
-    const bucket = make('section', '');
-    bucket.className = 'bucket';
-    const label = make('h3', name);
-    label.append(make('small',list.length + ' 条'));
-    bucket.append(label);
-    for (const row of list) {
-      const item = make('div','');
-      item.className='quote';
-      const select=make('select','');
-      select.setAttribute('aria-label','调整分组 '+row.text.slice(0,18));
-      names.forEach(n => select.add(new Option(n, n, false, row.group===n)));
-      select.onchange = () => {row.group=select.value;render()};
-      item.append(make('p',row.text),select);
-      bucket.append(item);
-    }
-    target.append(bucket);
+  buckets.clear();
+  const inactive = dirty || !rows.length;
+  el('tally').textContent = dirty ? '分组结果' : '分组结果 · ' + rows.length + ' 条';
+  el('send').disabled = el('save').disabled = el('filterRow').hidden = inactive;
+  el('emptyGroup').hidden = true;
+  if (inactive) {
+    target.textContent = dirty ? '内容已修改，点击重新整理以更新分组。' : '粘贴原话后，点击重新整理。';
+    el('summary').textContent = '';
+    return;
   }
+
+  filter.replaceChildren(new Option('全部分组（' + rows.length + '）', ''));
+  const menu = make('select', '');
+  for (const name of names) {
+    const section = make('section', '');
+    section.className = 'bucket';
+    const label = make('h3', name);
+    const count = make('small', '');
+    label.append(count);
+    section.append(label);
+    const option = new Option(name, name);
+    filter.add(option);
+    menu.add(new Option(name, name));
+    buckets.set(name, {section, count, option});
+  }
+
+  rows.forEach((row, index) => {
+    const item = make('div', '');
+    item.className = 'quote';
+    item.dataset.order = index;
+    const select = menu.cloneNode(true);
+    select.value = row.group;
+    select.setAttribute('aria-label', '调整分组 ' + row.text.slice(0, 18));
+    select.onchange = () => {
+      const neighbor = item.nextElementSibling || item.previousElementSibling;
+      const nextFocus = neighbor?.querySelector('select') || filter;
+      row.group = select.value;
+      const dest = buckets.get(row.group).section;
+      // Move only this quote, keeping the transcript order used by export.
+      const before = [...dest.children].find(node => Number(node.dataset.order) > index);
+      dest.insertBefore(item, before || null);
+      updateGroups();
+      (dest.hidden ? nextFocus : select).focus({preventScroll: true});
+    };
+    item.append(make('p', row.text), select);
+    buckets.get(row.group).section.append(item);
+  });
+  target.append(...[...buckets.values()].map(group => group.section));
+  updateGroups();
 }
+filter.onchange = updateGroups;
+
 function output() {
   return names.map(n=>{
     const list=rows.filter(r=>r.group===n);

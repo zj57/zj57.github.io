@@ -60,3 +60,24 @@ function receive(key) {
 function confirmReplace() {
   return confirm('载入示例会替换本页输入，确定继续？');
 }
+
+// Use the same character boundaries in the slide handoff and the card preview.
+const cardLimits = {title: 24, body: 120, signature: 24};
+const segmenter = typeof Intl.Segmenter === 'function'
+  ? new Intl.Segmenter('zh', {granularity: 'grapheme'}) : null;
+function* characters(text) {
+  if (!segmenter) {
+    yield* text;
+    return;
+  }
+  for (const part of segmenter.segment(text)) yield part.segment;
+}
+function cardText(text, limit) {
+  let count = 0, preview = '';
+  for (const ch of characters(text)) {
+    if (count === limit) break;
+    preview += ch;
+    count++;
+  }
+  return {preview, count, overflow: preview.length < text.length};
+}

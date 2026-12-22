@@ -6,20 +6,29 @@
 <meta name="description" content="写下一个想法，挑选配色，导出一张 1080 × 1440 的 PNG 图片。">
 <title>概念制卡 · ZJ57 工具箱</title>
 <link rel="icon" href="../../assets/mark.svg">
-<link rel="stylesheet" href="../lab.css">
-<script defer src="../common.js"></script>
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="../lab.css?v=2">
+<script defer src="../common.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a><a class="home" href="../../index.html#tools">← 返回工具箱</a></header>
+<header class="wrap">
+  <a class="brand" href="../../index.html"><img src="../../assets/mark.svg" alt="">ZJ57</a>
+  <nav aria-label="浏览器工具">
+    <a href="../voices/index.html">访谈摘录</a>
+    <a href="../brief/index.html">一页需求</a>
+    <a href="../deck/index.html">提案放映</a>
+    <span aria-current="page">概念制卡</span>
+  </nav>
+  <a class="home" target="_blank" rel="noopener" href="https://github.com/zj57/zj57.github.io/tree/main/tools/card">说明与源码 ↗</a>
+</header>
 <main class="lab wrap">
   <div class="lead"><div><h1>概念制卡<span>.</span></h1><p>写下一个想法，挑选配色，导出一张 1080 × 1440 的 PNG 图片。</p></div>
   <div class="actions"><button class="btn" id="sample">载入示例</button><button class="btn" id="reset">清空</button></div></div>
   <div class="grid">
 <section class="panel">
-<label>标题 · 最多 24 字<input id="title" maxlength="24"></label>
-<label>正文 · 最多 120 字<textarea id="body" rows="5" maxlength="120"></textarea></label>
-<label>落款 · 选填<input id="signature" maxlength="24" placeholder="姓名或日期"></label>
+<label>标题 <span id="titleCount" class="length"></span><input id="title" aria-describedby="titleCount"></label>
+<label>正文 <span id="bodyCount" class="length"></span><textarea id="body" rows="5" aria-describedby="bodyCount"></textarea></label>
+<label>落款 · 选填 <span id="signatureCount" class="length"></span><input id="signature" aria-describedby="signatureCount" placeholder="姓名或日期"></label>
 <label>配色<select id="palette"><option>暮色 · 杏黄</option><option>海风 · 靛蓝</option><option>林间 · 松绿</option></select></label>
 <button class="btn primary" id="png">下载 PNG ↓</button>
 <p class="help" id="tip" role="status"></p>
@@ -27,7 +36,7 @@
 <div class="artbox"><canvas id="cardArt" width="1080" height="1440" aria-label="卡片预览"></canvas></div>
 </div>
 </main>
-<footer class="wrap"><small>TOOL / 04</small><a href="https://github.com/zj57/zj57.github.io/tree/main/tools/card">使用说明与源码 ↗</a></footer>
+<footer class="wrap"><a href="../../index.html#tools">← 全部工具</a><a href="https://github.com/zj57">GitHub · ZJ57 ↗</a></footer>
 <div role="status" id="notice"></div>
 </body>
 </html>
