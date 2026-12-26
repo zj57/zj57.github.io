@@ -16,17 +16,15 @@
 
 首页的[粒子星环](assets/orbit.js)用 Canvas 实时绘制。拖动星环，或者选中它后按方向键旋转，按空格暂停。进入实验室后，三项实验都能在浏览器里运行，无需账号或 API 密钥。
 
-| 项目 | 先试这一步 | 源码 |
-| --- | --- | --- |
-| [界线](https://zj57.github.io/neural-boundary/) | 给双螺旋添几个点，观察分类边界如何移动。 | [神经网络](https://github.com/zj57/neural-boundary) |
-| [寻径](https://zj57.github.io/warehouse-q-learning/) | 移动货架，比较机器人路线和最低成本路线。 | [强化学习](https://github.com/zj57/warehouse-q-learning) |
-| [分流](https://zj57.github.io/ticket-triage/) | 改变人工复核阈值，查看哪些工单需要复核。 | [文本分类](https://github.com/zj57/ticket-triage) |
+- **[界线 · 神经网络](https://zj57.github.io/neural-boundary/)**　给双螺旋添几个点，观察分类边界如何移动。[源码](https://github.com/zj57/neural-boundary)
+- **[寻径 · 强化学习](https://zj57.github.io/warehouse-q-learning/)**　移动货架，比较机器人路线和最低成本路线。[源码](https://github.com/zj57/warehouse-q-learning)
+- **[分流 · 文本分类](https://zj57.github.io/ticket-triage/)**　改变人工复核阈值，查看哪些工单需要复核。[源码](https://github.com/zj57/ticket-triage)
 
 ## 新版分数更高，能上线吗？
 
 打开[小记 · 上线评审](https://zj57.github.io/review/)。在四道固定题中，当前版通过两题，候选版通过三题。候选版却把分享链接的有效期答成了「永久」，与帮助文档里的「7 天」冲突。
 
-| 修正前 · 通过 3 题 | 重新核验 · 通过 4 题 |
+| 修正前 · 3 / 4 | 核验后 · 4 / 4 |
 | :---: | :---: |
 | ![候选版回答永久有效，规则指出缺少 7 天并命中禁用词](docs/before.png) | ![将有效期改为 7 天后，候选版通过这道题的检查](docs/after.png) |
 
