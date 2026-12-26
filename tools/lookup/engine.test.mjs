@@ -3,12 +3,10 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createContext, runInContext } from 'node:vm'
 
-// Load the two browser scripts in page order, with no DOM, network or module loader.
+// Only the standalone search engine runs here. No DOM, network or module loader.
 const page = createContext({})
-for (const file of ['minisearch.min.js', 'engine.js']) {
-  const source = readFileSync(new URL(file, import.meta.url), 'utf8')
-  runInContext(source, page, { filename: file })
-}
+const source = readFileSync(new URL('engine.js', import.meta.url), 'utf8')
+runInContext(source, page, { filename: 'engine.js' })
 const { examples, questions, search } = page.LookupLab
 
 test('all five answerable questions retrieve the original row in their first three hits', () => {
@@ -55,4 +53,38 @@ test('a large local collection returns three ranked matches and reflects in-plac
   lines[413] = '导出文档｜可选择 HTML 文件。'
   assert.equal(search(lines, 'CSV').length, 0)
   assert.equal(search(lines, 'html')[0].index, 413)
+})
+
+test('a title match weighs twice as much and tied results preserve source order', () => {
+  const hits = search(['时间｜导出', '导出｜时间', '', '导出｜设置', '文件｜导出'], '导出')
+  assert.deepEqual(
+    Array.from(hits, (hit) => hit.index),
+    [1, 3, 0],
+  )
+  assert.equal(hits[0].score, 2 * hits[2].score)
+  assert.equal(hits[1].score, hits[0].score)
+})
+
+test('rarer terms outrank common terms and repeated questions do not inflate scores', () => {
+  const lines = ['文档', '档案', '文档', '文档']
+  const hits = search(lines, '文档案')
+  assert.equal(hits[0].index, 1)
+  assert.ok(hits[0].score > hits[1].score)
+  assert.equal(search(lines, '文档案 文档案')[0].score, hits[0].score)
+})
+
+test('phrases are independent, partial coverage is bounded and separators do not form pairs', () => {
+  assert.equal(search(['录音转写'], '录音转写 回放').length, 0)
+  assert.equal(search(['录音'], '录音转写').length, 0)
+  assert.equal(search(['录音转'], '录音转写').length, 1)
+  for (const line of ['入｜口', '入的口', '入，口']) assert.equal(search([line], '入口').length, 0)
+  assert.equal(search(examples, '火星咖啡订购').length, 0)
+})
+
+test('Latin and numeric tokens are whole words and preserve the original spellings', () => {
+  const lines = ['Pdf｜另存为 PDF，最多 190 页。', 'PDFX｜支持 PDF2。']
+  const hits = search(lines, 'pdf')
+  assert.equal(hits.length, 1)
+  assert.deepEqual(Array.from(hits[0].terms), ['Pdf', 'PDF'])
+  assert.equal(search(lines, '90').length, 0)
 })

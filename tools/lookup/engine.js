@@ -29,57 +29,74 @@
     const parts = text.replace(fillers, ' ').match(/[\p{Script=Han}]+|[a-zA-Z0-9]+/gu) || []
     return parts
       .map((part) => {
-        if (/^[a-zA-Z0-9]/.test(part)) return [part.toLowerCase()]
+        if (/^[a-zA-Z0-9]/.test(part)) return [part]
         const chars = Array.from(part)
         return chars.slice(1).map((next, i) => chars[i] + next)
       })
       .filter((part) => part.length)
   }
 
-  // Reuse only the last in-memory index. Compare with a snapshot to detect in-place edits.
+  // Retain the spelling of each matching word for highlights in the original text.
+  function indexRow(text, index) {
+    const sep = text.indexOf('｜')
+    const terms = new Map()
+    const add = (section, field) => {
+      for (const raw of groups(section).flat()) {
+        const word = raw.toLowerCase()
+        if (!terms.has(word)) terms.set(word, { title: 0, body: 0, forms: new Set() })
+        const entry = terms.get(word)
+        entry[field]++
+        entry.forms.add(raw)
+      }
+    }
+    if (sep >= 0) add(text.slice(0, sep), 'title')
+    add(text.slice(sep + 1), 'body')
+    return { index, terms }
+  }
+
+  // Cache only the last collection. The snapshot also catches edits to the same array.
   let last
   function indexFor(lines) {
     if (last && last.lines.length === lines.length && lines.every((s, i) => s === last.lines[i]))
-      return last.index
-    const index = new globalThis.MiniSearch({
-      fields: ['title', 'body'],
-      tokenize: (text) => groups(text).flat(),
+      return last
+    const rows = []
+    const idf = new Map()
+    lines.forEach((line, index) => {
+      if (!line.trim()) return
+      const row = indexRow(line, index)
+      rows.push(row)
+      for (const word of row.terms.keys()) idf.set(word, (idf.get(word) || 0) + 1)
     })
-    lines.forEach((text, id) => {
-      if (!text.trim()) return
-      const sep = text.indexOf('｜')
-      index.add({
-        id,
-        title: sep < 0 ? '' : text.slice(0, sep),
-        body: text.slice(sep + 1),
-      })
-    })
-    last = { index, lines: lines.slice() }
-    return index
+    for (const [word, count] of idf) {
+      idf.set(word, 1 + Math.log((1 + rows.length) / (1 + count)))
+    }
+    last = { lines: lines.slice(), rows, idf }
+    return last
   }
 
+  const frequency = (count) => (count ? 1 + Math.log(count) : 0)
+
   function search(lines, q) {
-    const parts = groups(q)
+    const parts = groups(q).map((part) => part.map((word) => word.toLowerCase()))
     if (!parts.length) return []
-    const words = new Set(parts.flat())
-    const hits = indexFor(lines).search(q, { boost: { title: 2 } })
+    const words = [...new Set(parts.flat())]
+    const { rows, idf } = indexFor(lines)
     const results = []
-    for (const hit of hits) {
-      const matched = new Set(hit.terms)
-      // Require evidence for each separate phrase, not just a product or file-format match.
-      if (!parts.every((part) => part.some((word) => matched.has(word)))) continue
-      if (matched.size * 2 < words.size) continue
-      // MiniSearch relevance is a ranking score, not a probability or an answer guarantee.
-      const text = lines[hit.id]
-      const lower = text.toLowerCase()
-      const terms = [...matched].map((word) => {
-        const start = lower.indexOf(word)
-        return text.slice(start, start + word.length)
-      })
-      results.push({ index: hit.id, terms, score: hit.score })
-      if (results.length === 3) break
+    for (const row of rows) {
+      // Every phrase needs evidence in this row, and at least half the unique terms must occur.
+      if (!parts.every((part) => part.some((word) => row.terms.has(word)))) continue
+      const matched = words.filter((word) => row.terms.has(word))
+      if (matched.length * 2 < words.length) continue
+      let score = 0
+      const terms = []
+      for (const word of matched) {
+        const { title, body, forms } = row.terms.get(word)
+        score += idf.get(word) * (2 * frequency(title) + frequency(body))
+        terms.push(...forms)
+      }
+      results.push({ index: row.index, terms, score })
     }
-    return results
+    return results.sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3)
   }
 
   globalThis.LookupLab = { examples, questions, search }

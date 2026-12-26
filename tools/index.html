@@ -1,11 +1,119 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>浏览器工具 · ZJ57</title>
-<link rel="canonical" href="https://zj57.github.io/#tools">
-<meta http-equiv="refresh" content="0; url=../index.html#tools">
-</head>
-<body><a href="../index.html#tools">打开 ZJ57 浏览器工具</a></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>工具归档 · ZJ57</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../assets/site.css?v=4" />
+    <style>
+      main.wrap {
+        max-width: 850px;
+        margin: 60px auto 100px;
+      }
+      main h1 {
+        font-size: clamp(34px, 5vw, 58px);
+        font-weight: 690;
+        line-height: 1.2;
+      }
+      main h2 {
+        font-size: 22px;
+        margin: 54px 0 20px;
+      }
+      main p,
+      .list span {
+        color: var(--muted);
+      }
+      .list {
+        border-top: 1px solid var(--edge);
+      }
+      .list a {
+        display: grid;
+        grid-template-columns: minmax(150px, 26%) 1fr auto;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      .list span {
+        font-size: 15px;
+      }
+      .list svg {
+        color: var(--lime);
+      }
+      @media (max-width: 650px) {
+        main.wrap {
+          margin-top: 40px;
+        }
+        .list a {
+          grid-template-columns: 1fr auto;
+          gap: 6px;
+        }
+        .list span {
+          grid-column: 1;
+          grid-row: 2;
+          font-size: 14px;
+        }
+        .list svg {
+          grid-column: 2;
+          grid-row: 1/3;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="logo" href="../index.html"><img src="../assets/mark.svg" alt="" />ZJ57</a>
+      <nav>
+        <a href="../index.html#projects">返回作品</a
+        ><a class="repo" href="../review/index.html">上线评审</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <h1>工具归档</h1>
+      <p>可以逐项使用，也可以从用户原话开始，沿着页面里的「带入」按钮做完一份提案。</p>
+      <section id="tools">
+        <h2>从访谈到提案</h2>
+        <div class="list">
+          <a href="voices/index.html"
+            ><b>访谈摘录</b><span>按关键词筛选和分组，挑出能代表用户诉求的原话。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+          <a href="brief/index.html"
+            ><b>一页需求</b><span>用一页写清问题、决策和验证方法。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+          <a href="deck/index.html"
+            ><b>提案放映</b><span>把 Markdown 文档排成可放映的提案。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+          <a href="card/index.html"
+            ><b>概念制卡</b><span>把一页提案导出为不同尺寸的 PNG 图片。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="practice">
+        <h2>AI 产品练习</h2>
+        <div class="list">
+          <a href="../review/index.html"
+            ><b>小记 · 上线评审</b><span>在同一份评审里确定问题、核对依据并写下上线建议。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+          <a href="cluster/index.html"
+            ><b>反馈聚类</b><span>整理真实或示例反馈，手动修正分组并确定优先级。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+          <a href="lookup/index.html"
+            ><b>资料检索</b><span>导入资料，检查问题能否从原文中找到依据。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+          <a href="compare/index.html"
+            ><b>回答 A/B 评测</b><span>自定义问题和验收标准，比较两版回答。</span
+            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

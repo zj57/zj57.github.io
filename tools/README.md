@@ -1,6 +1,6 @@
 # 浏览器工具
 
-[返回个人网站](https://zj57.github.io/#tools)　·　[查看串联示例](../README.md#试一遍)
+[打开工具归档](https://zj57.github.io/tools/)　·　[体验完整上线评审](https://zj57.github.io/review/)
 
 | 在线使用 | 源码目录 | 输出 |
 | --- | --- | --- |
@@ -21,4 +21,4 @@
 
 三个练习共用 [practice/](practice/) 中的样式、导入和导出辅助函数，示例均为虚构。只有主动点击「带入一页需求」才会把选中的原话传给简报页。简报页会在本地自动保存草稿。
 
-在仓库根目录用 Node.js 运行 `node --test tools/cluster/*.test.mjs tools/lookup/*.test.mjs tools/compare/*.test.mjs`，无需下载依赖。资料检索使用 [MiniSearch](https://github.com/lucaong/minisearch)，许可见 [MIT 声明](lookup/LICENSE-MiniSearch.txt)。
+在仓库根目录用 Node.js 运行 `node --test tools/cluster/*.test.mjs tools/lookup/*.test.mjs tools/compare/*.test.mjs`，无需下载依赖。

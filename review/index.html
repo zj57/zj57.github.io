@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d10">
+  <title>小记 · 上线评审 | ZJ57</title>
+  <meta name="description" content="从用户反馈追到产品原文，对照两版回答，验证退步项并写下发布建议。">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="../index.html#projects" aria-label="ZJ57 返回项目">
+    <img src="../assets/mark.svg" alt="" width="31" height="31">ZJ57
+  </a>
+  <div class="actions">
+    <span id="saved"></span><button id="save" class="dark">保存草稿</button>
+    <button id="export" class="accent">导出报告 <span aria-hidden="true">↓</span></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker"><span class="indicator"></span> AI 产品实战　/　会议助手</div>
+      <h1>小记<span> · </span>上线评审</h1>
+      <p id="lead"></p>
+    </div>
+    <div id="metrics" aria-live="polite"></div>
+  </div>
+  <div class="page">
+    <aside>
+      <nav aria-label="评审目录">
+        <a href="#priority" aria-current="location"><span>01</span>反馈主题</a>
+        <a href="#sources"><span>02</span>产品依据</a>
+        <a href="#answers"><span>03</span>回答对照</a>
+        <a href="#conclusion"><span>04</span>评审结论</a>
+      </nav>
+      <div class="draft">
+        <strong id="ready"></strong>
+        <p id="todo"></p>
+        <p>本地练习 · 虚构资料<br>保存后可在此浏览器继续。</p>
+        <button id="clear" class="plain">清除草稿，恢复示例</button>
+      </div>
+    </aside>
+    <article>
+      <section id="priority">
+        <div class="sectionTitle"><span>01</span><h2>这次优先解决什么？</h2></div>
+        <p>12 条反馈分成 3 组。选出影响最大的主题，查看用户原话。</p>
+        <div id="topics" class="topics" role="group" aria-label="选择优先主题"></div>
+        <ol id="quotes"></ol>
+        <label for="why">优先处理的理由</label>
+        <textarea id="why" rows="2" maxlength="600" placeholder="说明谁会受影响，以及需要验证什么。"></textarea>
+      </section>
+      <section id="sources">
+        <div class="sectionTitle"><span>02</span><h2>产品资料能证明什么？</h2></div>
+        <p id="relation"></p>
+        <form id="lookup">
+          <input id="query" aria-label="搜索产品帮助文档" maxlength="140" type="search" placeholder="输入产品问题" required>
+          <button id="search" type="submit" class="ink">查原文</button>
+        </form>
+        <div id="evidence" aria-live="polite"></div>
+        <button id="gap" class="plain">记录为证据不足</button>
+        <p class="hint">检索仅比较词语。引用前，请核对原文是否真的支持你的判断。</p>
+      </section>
+      <section id="answers">
+        <div class="sectionTitle"><span>03</span><h2>新版把旧问题答错了吗？</h2></div>
+        <p id="recap"></p>
+        <div id="cases" role="group" aria-label="选择需要复核的问题"></div>
+        <div class="editor">
+          <h3 id="ask"></h3>
+          <p id="ref"></p>
+          <div class="pair">
+            <div><label for="a">A　当前版</label><textarea id="a" rows="4" maxlength="1200"></textarea><p id="gradeA"></p></div>
+            <div><label for="b">B　候选版</label><textarea id="b" rows="4" maxlength="1200"></textarea><p id="gradeB"></p></div>
+          </div>
+          <div class="test"><span id="rules"></span><button id="verify" class="ink">重新核验</button></div>
+        </div>
+        <p class="hint">用相同的关键词检查两版回答。只统计规则命中，不能替代人工核对事实。</p>
+      </section>
+      <section id="conclusion">
+        <div class="sectionTitle"><span>04</span><h2>你的发布建议</h2></div>
+        <p id="brief"></p>
+        <div class="pair">
+          <div><label for="owner">跟进负责人</label><input id="owner" maxlength="60" placeholder="姓名或角色"></div>
+          <div><label for="decision">评审建议</label>
+            <select id="decision"><option value="">待判断</option><option>暂缓上线</option><option>小范围试用</option><option>提交上线审批</option></select>
+          </div>
+        </div>
+        <label for="risk">剩余风险与应对</label>
+        <textarea id="risk" rows="3" maxlength="1200" placeholder="例如，错误的链接有效期会误导用户。发布前再核对关闭链接的操作。"></textarea>
+        <label for="reason">结论与下一步</label>
+        <textarea id="reason" rows="3" maxlength="1200" placeholder="结合反馈、产品原文和退步项，写下建议及复测条件。"></textarea>
+        <div class="end"><p id="checklist" role="status"></p><button id="download" class="ink">导出 Markdown ↓</button></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="wrap"><span>仅在本机处理 · 不调用在线模型</span><a href="https://github.com/zj57/zj57.github.io/tree/main/review#readme">方法与代码 ↗</a></footer>
+<div id="notice" role="status"></div>
+<script src="../tools/cluster/feedback.js"></script>
+<script src="../tools/lookup/engine.js"></script>
+<script src="../tools/compare/engine.js"></script>
+<script src="model.js"></script><script src="app.js"></script>
+</body>
+</html>
