@@ -7,10 +7,10 @@
     <title>ZJ57 · AI 产品作品集</title>
     <meta
       name="description"
-      content="ZJ57 的 AI 产品作品集。体验一次版本评审，对比商品图生成效果，查看多助手协作提案。"
+      content="ZJ57 的 AI 产品作品集。体验版本评审、商品图生成与多助手协作，也可以把图片转成 SVG、为界面配色。"
     />
     <link rel="icon" href="assets/mark.svg?v=4" />
-    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <link rel="stylesheet" href="assets/site.css?v=5" />
     <script defer src="assets/orbit.js"></script>
   </head>
   <body id="top">
@@ -39,9 +39,14 @@
           </h1>
           <h2>AI 产品设计与实践</h2>
           <p>你可以评审一版 AI 助手，比较同一款商品的两种成片，或看三个助手怎样分工。</p>
-          <a class="cta" href="#projects"
-            >查看项目 <svg class="i" aria-hidden="true"><use href="#down" /></svg
-          ></a>
+          <div class="hero-links">
+            <a class="cta" href="#projects"
+              >查看项目 <svg class="i" aria-hidden="true"><use href="#down" /></svg
+            ></a>
+            <a class="open" href="#design"
+              >试用设计工具 <svg class="i" aria-hidden="true"><use href="#down" /></svg
+            ></a>
+          </div>
         </div>
         <div class="visual">
           <canvas
@@ -151,6 +156,40 @@
               </g>
             </svg>
             <b aria-hidden="true">AI<br />MATRIX</b>
+          </a>
+        </article>
+        <article class="project" id="design">
+          <div class="info">
+            <div class="category"><span>04</span>矢量图形</div>
+            <h3><a href="trace/">描形 · 图片转 SVG</a></h3>
+            <p>拖动分隔线，比较灯塔插画在描摹前后的细节。也可以放入自己的图片，调整轮廓、逐层换色，下载 SVG。</p>
+            <a href="trace/" class="open"
+              >试试描形 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
+            ></a>
+          </div>
+          <a class="art tracing" href="trace/" aria-label="进入描形，对比灯塔原图和矢量图">
+            <img src="trace/coast.svg" width="960" height="600" loading="lazy" alt="" />
+            <img src="assets/coast-traced.svg" width="600" height="375" loading="lazy" alt="" />
+            <span aria-hidden="true">‹ ›</span>
+          </a>
+        </article>
+        <article class="project">
+          <div class="info">
+            <div class="category"><span>05</span>界面设计</div>
+            <h3><a href="palette/">色谱 · 界面配色</a></h3>
+            <p>锁住主色，给旅行专栏换一套配色。检查小字能不能看清，把调好的五种颜色复制成 CSS 变量。</p>
+            <a href="palette/" class="open"
+              >开始配色 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
+            ></a>
+          </div>
+          <a class="art pigments" href="palette/" aria-label="进入色谱，试用界面配色和对比度检查">
+            <div aria-hidden="true">
+              <span style="--paint: #172c43">#172C43</span>
+              <span style="--paint: #2351c7">#2351C7</span>
+              <span style="--paint: #a2dbca">#A2DBCA</span>
+              <span style="--paint: #ff8554">#FF8554</span>
+              <span style="--paint: #fff5e1">#FFF5E1</span>
+            </div>
           </a>
         </article>
       </section>

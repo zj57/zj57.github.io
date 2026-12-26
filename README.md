@@ -7,6 +7,8 @@
 - **[小记 · 上线评审](https://zj57.github.io/review/)**　从反馈主题和帮助资料出发，对照两版回答，修改退步项并重新核验，最后保存草稿或导出评审。使用虚构的会议助手案例，所有计算均在浏览器完成。[使用说明与代码](review/)
 - **[造景 · 商品图工作台](https://zj57.github.io/zaojing-product-agent/)**　比较同一台咖啡机在两种场景下的生成效果。[运行说明](https://github.com/zj57/zaojing-product-agent)
 - **[AI Matrix](https://zj57.github.io/ai-matrix/)**　用六页提案展示多助手的任务分派、执行和复核方式。[提案代码](https://github.com/zj57/ai-matrix)
+- **[描形 · 图片转 SVG](https://zj57.github.io/trace/)**　拖动分隔线检查描摹细节，逐层换色后下载 SVG。可将颜色带入色谱。[运行说明和源码](trace/)
+- **[色谱 · 界面配色](https://zj57.github.io/palette/)**　锁定或修改五个界面颜色，预览旅行专栏，检查对比度并导出 CSS 变量。[运行说明和源码](palette/)
 
 ## 其他入口
 
@@ -16,6 +18,8 @@
 
 在仓库根目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 <http://127.0.0.1:8000/>。无需构建。首页动画由本地 Canvas 绘制，支持拖动、方向键、空格和减少动态效果系统偏好。首页的两张商品图由造景的在线作品页提供。
 
-使用 Node.js 22 运行 `node --test review/*.test.mjs tools/cluster/*.test.mjs tools/lookup/*.test.mjs tools/compare/*.test.mjs`。不需要下载依赖。
+使用 Node.js 22 运行 `node --test review/*.test.mjs tools/cluster/*.test.mjs tools/lookup/*.test.mjs tools/compare/*.test.mjs trace/*.test.mjs palette/*.test.mjs`。不需要下载依赖。
+
+描形和色谱使用 ES 模块，需通过上述 HTTP 地址打开。两页共享 `assets/chroma.js`、`assets/design.css`、`assets/design-icons.svg` 和站点标志。两页之间只传五个十六进制色值，图片不会发给服务器。各自的说明中列出了改造所用的源码与许可。
 
 评审草稿在点击保存后留在当前浏览器。一页需求会自动保存草稿。共用设备上使用后请清除本地草稿，导出的报告请在分享前核对内容。

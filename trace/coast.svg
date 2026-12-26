@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <title>海角灯塔</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#eb5945"/><stop offset=".54" stop-color="#ff995c"/>
+      <stop offset="1" stop-color="#ffd792"/>
+    </linearGradient>
+    <linearGradient id="ocean" x2=".2" y2="1">
+      <stop stop-color="#73b5b4"/><stop offset="1" stop-color="#226680"/>
+    </linearGradient>
+    <path id="pine" d="M0 0 6 22 3 21 12 41 8 39 17 58 11 56 23 76 4 73 3 84H-3L-4 73-23 76-11 56-17 58-8 39-12 41-3 21-6 22Z"/>
+    <path id="gull" d="M-26 -8Q-9 -8 0 1Q10 -7 26 -5Q8 -2 -1 9Q-10 -3 -26 -8Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H960V383H0Z"/>
+  <circle cx="318" cy="219" r="121" fill="#fff3b8"/>
+  <g fill="#ffe4a4">
+    <path d="M0 122H138L181 130H0ZM59 138H214L230 142H69ZM0 153H65L129 159H0Z"/>
+    <path d="M531 203H936L899 208H491ZM404 219H741L671 228H328ZM873 81H960V92H823Z"/>
+    <path d="M0 248H288L216 257H0ZM266 270H460L394 274H211Z"/>
+  </g>
+  <g fill="#142f49">
+    <use href="#gull" transform="translate(494 113) rotate(-13) scale(1.1)"/>
+    <use href="#gull" transform="translate(548 89) rotate(-8) scale(.68)"/>
+    <use href="#gull" transform="translate(557 146) rotate(13) scale(.48)"/>
+  </g>
+  <path fill="#b46569" d="M0 256L67 232 130 251 176 240 316 304 392 276 421 277 542 229 743 308 960 211V375H0Z"/>
+  <path fill="#815673" d="M0 185L105 227 154 259 191 262 244 289 261 292 289 312 346 329 439 299 470 293 512 273 533 277 557 262 592 271 656 298 707 302 960 263V379H0Z"/>
+  <path fill="#414b6e" d="M0 219L50 245 84 249 192 305 228 308 293 346 370 367 480 325 520 321 564 301 596 306 649 292 673 297 706 288 960 307V377H0Z"/>
+  <path fill="#1a3653" d="M0 270L49 282 69 308 109 312 140 348 205 350 258 375H0Z"/>
+  <path fill="url(#ocean)" d="M0 373H960V600H0Z"/>
+  <path fill="#ffcc80" d="M129 373H476L378 379H216L173 384H0V374ZM230 389H426L379 394H193ZM260 401H369L322 409H221ZM317 415H396L377 421H288ZM204 427H344L298 434H193ZM254 449H388L339 456H244ZM203 464H309L275 469H182ZM260 477H372L347 484H246ZM209 499H311L257 504H189ZM297 520H370L324 524H269ZM219 538H314L282 545H200Z"/>
+  <g fill="#b9d6be">
+    <path d="M0 399H145L127 405H0ZM436 395H692L523 400H418ZM100 411H175L157 415H93ZM66 441H221L185 447H52ZM407 437H473L453 441H387ZM530 459H682L570 465H512ZM33 475H151L93 480H11ZM357 497H512L420 503H352ZM141 521H238L193 524H120ZM253 565H378L335 572H182Z"/>
+  </g>
+  <path fill="#2b5164" d="M0 365L49 355 87 364 142 367 177 380H0ZM0 380H114L78 386H0ZM960 407H589L475 418H682L514 436H864L913 471H620L543 486H785L463 550 703 586H960Z"/>
+  <g transform="translate(484 450)">
+    <path fill="#fff0bd" d="M-4 -67V-12H-38Q-13 -40 -4 -67ZM1 -54 24 -12H1Z"/>
+    <path fill="#102c41" d="M-47 -8H34L22 3H-30ZM-16 10H25L14 15H-26Z"/>
+  </g>
+  <path fill="#182d43" d="M559 401L584 390 592 372 618 365 627 342 667 331 703 311 818 318 860 306 960 312V434L908 425 810 431 682 407Z"/>
+  <path fill="#ee7443" d="M555 401L581 390 591 370 615 364 624 340 695 311 804 312 774 337 662 346 653 361 612 385 603 398Z"/>
+  <g fill="#132d40">
+    <use href="#pine" transform="translate(911 162) scale(2.3)"/>
+    <use href="#pine" transform="translate(870 215) scale(1.5)"/>
+    <use href="#pine" transform="translate(835 202) scale(1.65)"/>
+    <use href="#pine" transform="translate(950 204) scale(1.6)"/>
+    <use href="#pine" transform="translate(798 246) scale(1)"/>
+    <use href="#pine" transform="translate(651 272) scale(.8)"/>
+  </g>
+  <g>
+    <path fill="#ffeab6" d="M723 276H807V316H723Z"/>
+    <path fill="#d74d37" d="M720 278L746 249H789L814 278Z"/>
+    <path fill="#172e40" d="M773 280L789 254 810 280V316H773ZM752 286H764V300H752Z"/>
+    <path fill="#fff1c3" d="M699 167H734L754 319H677Z"/>
+    <path fill="#d44232" d="M694 199H738L744 238H688ZM682 280H750L755 319H677Z"/>
+    <path fill="#352f51" opacity=".33" d="M721 170H734L755 319H729Z"/>
+    <path fill="#172c3c" d="M699 319V297A8 8 0 0 1 715 297V319ZM708 249H716V267H708ZM711 178H717V192H711ZM685 157H747V165L736 174H696L685 165ZM693 116H739V153H693Z"/>
+    <path fill="#fff198" d="M700 123H716V152H700ZM721 123H732V152H721Z"/>
+    <path fill="#182d43" d="M682 118L713 94V80H719V94L750 118Z"/>
+    <path stroke="#172c3c" stroke-width="4" fill="none" d="M685 159V146H747V159M707 146V158M727 146V158"/>
+  </g>
+  <path fill="#0e2637" d="M0 448L58 455 93 485 158 513 206 563 237 567 288 600H0ZM351 600L426 565 512 553 533 520 622 507 670 452 724 438 777 381 838 358 960 359V600Z"/>
+  <path fill="#245266" d="M960 376L828 400 781 444 710 462 689 485 793 466 852 416 960 398ZM437 592L556 554 605 565 644 536 726 516 643 565 575 600H418ZM0 487L80 507 119 552 186 573 212 600H167L85 565 63 533 0 511Z"/>
+  <g fill="#0e2637">
+    <use href="#pine" transform="translate(8 276) scale(2.45)"/>
+    <use href="#pine" transform="translate(62 359) scale(1.8)"/>
+    <use href="#pine" transform="translate(107 423) scale(1.3)"/>
+    <use href="#pine" transform="translate(156 472) scale(.86)"/>
+    <use href="#pine" transform="translate(879 309) scale(2.6)"/>
+    <use href="#pine" transform="translate(943 260) scale(3.5)"/>
+    <use href="#pine" transform="translate(781 380) scale(1.45)"/>
+  </g>
+</svg>

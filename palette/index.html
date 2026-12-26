@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>色谱 · 界面配色 · ZJ57</title>
+    <meta name="description" content="生成、手动编辑和锁定五个界面颜色，在实时预览中检查文字对比度，复制或下载 CSS 变量。" />
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../assets/design.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="../"><img src="../assets/mark.svg" alt="" /> ZJ57</a>
+        <nav aria-label="设计工具">
+          <a href="../trace/"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#trace"/></svg> 描形</a>
+          <a href="../palette/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#palette"/></svg> 色谱</a>
+        </nav>
+        <a class="source" href="https://github.com/zj57/zj57.github.io/tree/main/palette"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#source"/></svg> 源码</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>色谱<span>界面配色</span></h1>
+          <p>锁住喜欢的颜色再换一组，或点击色值直接修改。</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="undo" disabled><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#undo"/></svg> 撤销</button>
+          <select id="mode" aria-label="配色风格">
+            <option value="mix">自由配色</option>
+            <option value="cool">冷色主调</option>
+            <option value="warm">暖色主调</option>
+            <option value="near">相近色</option>
+            <option value="dark">深色背景</option>
+          </select>
+          <button class="btn dark" id="shuffle"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#shuffle"/></svg> 换一组</button>
+        </div>
+      </div>
+      <div id="swatches" role="group" aria-label="五色调色板"></div>
+      <template id="swatch">
+        <div class="swatch">
+          <div class="row">
+            <label class="edit">
+              <svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#pen"/></svg> <span></span>
+              <input type="color" />
+            </label>
+            <button class="lock" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#unlock"/></svg></button>
+          </div>
+          <div class="values">
+            <input type="text" maxlength="7" autocapitalize="characters" spellcheck="false" />
+            <button class="copy"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#copy"/></svg></button>
+          </div>
+        </div>
+      </template>
+      <div class="grid">
+        <section class="panel example" aria-label="界面效果">
+          <div class="row toolbar">
+            <h2>界面预览</h2>
+            <div class="actions">
+              <button class="text" id="link"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#link"/></svg> 复制链接</button>
+              <a id="trace" class="text" href="../trace/" target="_blank" rel="noopener">用于描形 <svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#arrow"/></svg></a>
+            </div>
+          </div>
+          <article id="card">
+            <div class="copy-block">
+              <div class="issue" id="issue">周末旅行　/　01</div>
+              <h3 id="title">海岸来信</h3>
+              <p id="caption">在潮水退去之前，沿着海岸线走一段。</p>
+              <button id="next">下一期 <svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#arrow"/></svg></button>
+            </div>
+            <svg class="cover" viewBox="0 0 320 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="280" fill="var(--secondary)"/>
+              <g id="sail">
+                <circle cx="221" cy="93" r="64" fill="var(--accent)"/>
+                <path fill="var(--primary)" d="M0 187Q42 167 88 187T181 187T274 187T367 187V280H0Z"/>
+                <path fill="var(--ink)" d="M164 43 155 173H52Q127 120 164 43M49 182H251L225 211H85Z"/>
+                <path fill="var(--paper)" d="M175 65 241 173H165Z"/>
+                <path fill="none" stroke="var(--secondary)" stroke-width="5" d="M-10 232Q30 213 75 232T160 232T245 232T330 232M-10 254Q30 235 75 254T160 254T245 254T330 254"/>
+                <path stroke="var(--ink)" stroke-width="4" fill="none" d="M40 60q15-1 23 9 8-11 22-11m2-22q11 0 18 7 7-9 19-8"/>
+              </g>
+              <g id="hills" hidden>
+                <circle cx="109" cy="92" r="58" fill="var(--paper)"/>
+                <path fill="var(--primary)" d="M0 181 87 115 122 145 195 49 320 180V280H0Z"/>
+                <path fill="var(--paper)" d="M147 112 195 49 244 100 208 87 197 105 186 88Z"/>
+                <path fill="var(--accent)" d="M0 130Q117 136 320 268V280H0Z"/>
+                <path fill="var(--ink)" d="M0 270Q212 210 320 118V280H0Z"/>
+                <path fill="var(--secondary)" d="M250 228H278L264 170ZM210 258H250L230 184ZM265 268H316L290 193Z"/>
+              </g>
+            </svg>
+          </article>
+        </section>
+        <aside class="panel" aria-label="检查和导出">
+          <div class="row">
+            <h2>文字对比度</h2>
+            <button class="text" id="fix">自动校正</button>
+          </div>
+          <div id="ratings" aria-live="polite">
+            <div class="row"><span>文字 / 背景</span><strong></strong></div>
+            <div class="row"><span>主色 / 背景</span><strong></strong></div>
+          </div>
+          <p class="hint" id="advice"></p>
+          <div class="actions export">
+            <button id="download" class="btn"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#down"/></svg> 下载 CSS</button>
+            <button id="copy" class="btn lime"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#copy"/></svg> 复制 CSS</button>
+          </div>
+        </aside>
+      </div>
+      <div id="toast" role="status" hidden></div>
+      <dialog id="manual">
+        <h2>手动复制</h2>
+        <p>浏览器没有开放剪贴板权限，请复制下方内容。</p>
+        <textarea readonly aria-label="待复制内容"></textarea>
+        <form method="dialog"><button class="btn dark">完成</button></form>
+      </dialog>
+    </main>
+    <footer class="wrap">
+      <a href="../#projects"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#back"/></svg> 返回作品集</a>
+      <span><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#shield"/></svg> 在浏览器内处理</span>
+    </footer>
+    <noscript>请启用 JavaScript 后重新打开本页。</noscript>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>描形 · 图片转 SVG · ZJ57</title>
+    <meta name="description" content="选择插画或图标，调整颜色和轮廓，对比原图并导出可编辑的 SVG。图片在本机处理。" />
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="../assets/design.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="../"><img src="../assets/mark.svg" alt="" /> ZJ57</a>
+        <nav aria-label="设计工具">
+          <a href="../trace/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#trace"/></svg> 描形</a>
+          <a href="../palette/"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#palette"/></svg> 色谱</a>
+        </nav>
+        <a class="source" href="https://github.com/zj57/zj57.github.io/tree/main/trace"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#source"/></svg> 源码</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>描形<span>图片转 SVG</span></h1>
+          <p>把插画或图标转成矢量图，再为每个色块换色。</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="demo"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#image"/></svg> 使用示例</button>
+          <button class="btn dark" id="upload"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#up"/></svg> 选择图片</button>
+          <input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden />
+        </div>
+      </div>
+      <p id="warning" role="alert" class="message" hidden></p>
+      <div class="grid">
+        <section class="panel preview" id="preview" aria-label="图片预览">
+          <div class="bar row">
+            <span class="file"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#image"/></svg> <b id="filename">海角灯塔</b></span>
+            <div class="seg" id="view" role="group" aria-label="预览方式">
+              <button data-mode="source" aria-pressed="false">原图</button>
+              <button data-mode="split" aria-pressed="true">对比</button>
+              <button data-mode="svg" aria-pressed="false">矢量图</button>
+            </div>
+          </div>
+          <div class="stage" id="stage" data-show="source">
+            <canvas id="raster" aria-label="原图"></canvas>
+            <img id="vector" alt="转换后的矢量图" hidden />
+            <div class="seam" aria-hidden="true"><span><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#drag"/></svg></span></div>
+            <input type="range" min="0" max="100" value="47" id="split" aria-label="原图占比" />
+            <span class="tag left">原图</span><span class="tag right">SVG</span>
+            <span id="busy" role="status">描摹中…</span>
+          </div>
+          <div class="row meta">
+            <span id="size"></span>
+            <span id="stats" aria-live="polite"></span>
+          </div>
+        </section>
+        <aside class="panel" aria-label="描摹设置">
+          <div class="row">
+            <h2>描摹设置</h2>
+            <button id="reset" class="text"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#undo"/></svg> 重置</button>
+          </div>
+          <div class="setting">
+            <div class="row"><label for="count">颜色上限</label><output for="count" id="number">8 色</output></div>
+            <input id="count" type="range" min="2" max="10" step="1" value="8" />
+          </div>
+          <div class="setting">
+            <span id="level">轮廓细节</span>
+            <div class="seg" id="detail" role="group" aria-labelledby="level">
+              <button data-mode="flat" aria-pressed="false">简约</button>
+              <button data-mode="balanced" aria-pressed="true">均衡</button>
+              <button data-mode="fine" aria-pressed="false">精细</button>
+            </div>
+          </div>
+          <div class="setting inks">
+            <div class="row">
+              <h3>图层颜色</h3><button class="text" id="restore">还原颜色</button>
+            </div>
+            <div id="colors"></div>
+            <div class="row">
+              <span class="hint">点击色块可修改</span>
+              <a id="send" class="text" href="../palette/" target="_blank" rel="noopener">带到色谱 <svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="save">
+            <button id="download" class="btn lime" disabled><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#down"/></svg> 下载 SVG</button>
+            <p class="hint">可拖入 PNG、JPG 或 WebP，最大 12 MB。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="../#projects"><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#back"/></svg> 返回作品集</a>
+      <span><svg class="icon" aria-hidden="true"><use href="../assets/design-icons.svg#shield"/></svg> 在浏览器内处理</span>
+    </footer>
+    <noscript>请启用 JavaScript 后重新打开本页。</noscript>
+  </body>
+</html>

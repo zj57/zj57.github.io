@@ -174,6 +174,21 @@ h1 span {
 .intro p {
   max-width: 24em;
 }
+.hero-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px clamp(17px, 2vw, 32px);
+  margin-top: 30px;
+}
+.hero-links a {
+  margin-top: 0;
+}
+.hero-links .open {
+  padding-top: 3px;
+  font-size: 14px;
+  gap: 7px;
+}
 .cta {
   gap: 28px;
   width: max-content;
@@ -459,6 +474,78 @@ h3 {
   color: #122064;
   transform: translateX(-11%);
 }
+.tracing {
+  --split: 47%;
+  background: #22425a;
+}
+.tracing img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tracing img + img {
+  clip-path: inset(0 0 0 var(--split));
+  transition: clip-path 0.42s;
+}
+.tracing:hover {
+  --split: 36%;
+}
+.tracing span {
+  position: absolute;
+  left: var(--split);
+  transform: translateX(-50%);
+  transition: left 0.42s;
+  width: 6.2cqw;
+  height: 6.2cqw;
+  border-radius: 50%;
+  background: #fff;
+  color: #18232c;
+  display: grid;
+  place-items: center;
+  font: 600 3.3cqw/1 Arial, sans-serif;
+}
+.tracing span::before {
+  content: '';
+  position: absolute;
+  background: #fff;
+  height: 51cqw;
+  width: 0.3cqw;
+  z-index: -1;
+}
+.pigments {
+  background: linear-gradient(135deg, #c9deea, #f4efdf);
+}
+.pigments div {
+  display: flex;
+  transform: rotate(-8deg);
+  gap: 1.1cqw;
+  transition: transform 0.45s;
+}
+.pigments:hover div {
+  transform: rotate(-4deg) scale(1.04);
+}
+.pigments span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 15.8cqw;
+  height: 28cqw;
+  padding: 0.8cqw 0.8cqw 1.6cqw;
+  background: white;
+  border-radius: 0.8cqw;
+  box-shadow: 0 1cqw 2cqw #1c2d4533;
+  font: 600 2.1cqw/1 var(--mono);
+  text-align: center;
+  color: #192935;
+}
+.pigments span::before {
+  content: '';
+  background: var(--paint);
+  height: 20.5cqw;
+  border-radius: 0.3cqw;
+}
 .art:hover .sheet {
   transform: translateY(-4px);
 }
@@ -564,6 +651,9 @@ footer a {
   .intro p {
     max-width: 27em;
     margin-top: 10px;
+  }
+  .hero-links {
+    margin-top: 19px;
   }
   .cta {
     padding: 11px 16px;
