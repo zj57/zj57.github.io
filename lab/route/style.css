@@ -1,0 +1,41 @@
+.map { position: relative; isolation: isolate; border: 1px solid #303d53; background: #101b2c; border-radius: 9px; padding: 0; }
+#cells { display: grid; grid-template-columns: repeat(13,1fr); aspect-ratio: 1.55; }
+#cells button {
+  padding: 0;
+  border: 1px solid #1a283c;
+  border-radius: 3px;
+  min-height: 0;
+  min-width: 0;
+  font: bold 15px var(--mono);
+  background: var(--hot, #111c2c);
+}
+#cells button[data-tile="#"] {
+  background: linear-gradient(145deg,#53617a,#32445e);
+  box-shadow: inset 0 3px #7585a1, inset 0 -4px #25334c;
+  border: 2px solid #111c2c;
+  border-radius: 5px;
+}
+#cells button[data-tile="+"] { background: repeating-linear-gradient(-45deg,#643d29 0 5px,#492f29 5px 10px); }
+#cells button[data-tile="S"] { background: #155555; color: #8affef; }
+#cells button[data-tile="G"] { background: #643a23; color: #ffdfaf; }
+#cells button:hover, #cells button:focus-visible { outline: 2px solid #ffe6b7; outline-offset: -2px; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.map polyline { fill: none; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+#optimal { stroke: #6fe6ff; stroke-dasharray: 1 1.5; stroke-width: .67; transform: translateY(-1.4px); }
+#path { stroke: #ffbb67; filter: drop-shadow(0 0 1px #fb833f); }
+#bot { fill: #ffffff; stroke: #ff8a42; stroke-width: 1; }
+.legend { justify-content: start; gap: 14px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend span::before { content:''; width: 18px; border-top: 2px solid var(--accent); }
+.legend span + span::before { border-top: 2px dashed #6fe6ff; }
+#undo { margin-left: auto; }
+progress { width: 100%; height: 9px; border: 0; display: block; margin: 4px 0; }
+@media(max-width: 550px) {
+  #cells { aspect-ratio: 1.23; }
+  #cells button { font-size: 12px; }
+  .legend { gap: 8px; }
+  .legend span,.legend button.plain { font-size: 11px; }
+  .legend span::before { width: 11px; }
+  .switch { width: 100%; }
+  .switch button { flex: 1; }
+}

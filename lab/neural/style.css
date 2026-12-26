@@ -1,0 +1,7 @@
+#plot { display: block; width: 100%; aspect-ratio: 1.56; cursor: crosshair; border-radius: 10px; touch-action: manipulation; }
+#chart { display: block; width: 100%; height: 65px; }
+#brush [data-value="1"][aria-pressed=true] { color: #ffb071; }
+#probe { font-variant-numeric: tabular-nums; }
+@media (max-width: 550px) {
+  #plot { aspect-ratio: 1.08; }
+}

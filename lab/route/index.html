@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b13" />
+    <title>寻径 · 仓储路径规划 — ZJ57</title>
+    <meta name="description" content="点选格子调整货架和通行成本，训练搬运机器人，再对照最低成本路线。" />
+    <link rel="icon" href="../../assets/signal.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="route">
+    <header class="wrap">
+      <a class="logo" href="../../#projects"><img src="../../assets/signal.svg" alt=""> ZJ57</a>
+      <nav aria-label="AI 实验室">
+        <a href="../neural/">界线</a>
+        <a href="../route/" aria-current="page">寻径</a>
+        <a href="../inbox/">分流</a>
+      </nav>
+      <a class="source" href="https://github.com/zj57/zj57.github.io/tree/main/lab/route">源码 ↗</a>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>寻径<span>仓储路径规划</span></h1>
+          <p>点选格子调整货架和通行成本，训练搬运机器人，再对照最低成本路线。</p>
+        </div>
+        <div class="actions">
+          <button id="load">载入策略</button>
+          <input type="file" accept=".json,application/json" id="file" hidden />
+          <button id="save">导出策略 ↓</button>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>仓库平面图</h2>
+            <div class="switch" id="brush" role="group" aria-label="编辑地图">
+              <button data-value="#" aria-pressed="true">货架</button><button data-value="+">拥堵</button>
+              <button data-value=".">清除</button><button data-value="S">起点</button><button data-value="G">终点</button>
+            </div>
+          </div>
+          <div class="map">
+            <div id="cells" role="group" aria-label="编辑仓库"></div>
+            <svg viewBox="0 0 130 90" preserveAspectRatio="none" aria-hidden="true">
+              <polyline id="optimal" /><polyline id="path" /><circle id="bot" r="2.4" hidden />
+            </svg>
+          </div>
+          <div class="below legend">
+            <span>机器人路线</span><span>最低成本路线</span>
+            <button class="plain" id="undo">撤销编辑</button>
+          </div>
+          <div class="metrics">
+            <div>训练回合<strong id="epoch"></strong></div>
+            <div>机器人成本<strong id="cost"></strong></div>
+            <div>最低成本<strong id="best"></strong></div>
+          </div>
+        </section>
+        <aside class="panel">
+          <div class="panel-head"><h2>策略训练</h2><button class="plain" id="reset">重置策略</button></div>
+          <label class="row">仓库类型<select id="layout"><option value="0">平行货架</option><option value="1">交错通道</option>
+            <option value="2">双侧绕行</option><option value="custom" disabled>自定义</option></select></label>
+          <label class="range">拥堵区每步成本 <output id="penaltyV">5</output><input id="penalty" type="range" min="2" max="15" value="5" /></label>
+          <label class="range">最低探索率 <output id="exploreV">22%</output><input id="explore" type="range" min="1" max="85" value="22" /></label>
+          <label class="row">对照最优路线<input type="checkbox" id="baseline" checked /></label>
+          <label class="row">显示访问热度<input type="checkbox" id="heat" /></label>
+          <div class="chartbox">
+            <div class="row"><h2>近期到达率</h2><code id="rate"></code></div>
+            <progress value="0" max="100" id="success" aria-label="近期到达率"></progress>
+            <p id="compare" class="hint"></p>
+          </div>
+          <div class="actions run"><button id="play">回放</button><button class="primary" id="train">训练 500 回合</button></div>
+          <p class="hint" id="state" aria-live="polite"></p>
+        </aside>
+      </div>
+      <details class="help">
+        <summary>模型说明与使用限制</summary>
+        <p>格子 S 代表出发点，G 代表目的地。带斜纹的是拥堵区，普通格每步成本为 1，货架禁止通行。机器人通过 Q-learning 试错，虚线由独立的 Dijkstra 算法计算。近期到达率统计最近至多 100 个带探索的回合，实线按当前策略执行，两者可能不同。编辑地图或更改拥堵成本会清空策略。仅用于模拟。</p>
+      </details>
+    </main>
+    <footer class="wrap"><a href="../../#projects">← AI 实验室</a><span>本地计算 · 数据不上传</span></footer>
+    <noscript>请开启 JavaScript 后加载实验。</noscript>
+  </body>
+</html>

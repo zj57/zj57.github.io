@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b13" />
+    <title>界线 · 神经网络实验室 — ZJ57</title>
+    <meta name="description" content="在图上添加蓝点或橙点，训练模型，看两种颜色之间的边界怎样变化。" />
+    <link rel="icon" href="../../assets/signal.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="neural">
+    <header class="wrap">
+      <a class="logo" href="../../#projects"><img src="../../assets/signal.svg" alt=""> ZJ57</a>
+      <nav aria-label="AI 实验室">
+        <a href="../neural/" aria-current="page">界线</a>
+        <a href="../route/">寻径</a>
+        <a href="../inbox/">分流</a>
+      </nav>
+      <a class="source" href="https://github.com/zj57/zj57.github.io/tree/main/lab/neural">源码 ↗</a>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>界线<span>神经网络实验室</span></h1>
+          <p>在图上添加蓝点或橙点，训练模型，看两种颜色之间的边界怎样变化。</p>
+        </div>
+        <div class="actions">
+          <button id="load">载入模型</button>
+          <input type="file" accept=".json,application/json" id="file" hidden />
+          <button id="save">导出模型 ↓</button>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>分类边界</h2>
+            <div class="switch" id="brush" role="group" aria-label="画布操作">
+              <button data-value="0" aria-pressed="true">＋ 蓝点</button>
+              <button data-value="1" aria-pressed="false">＋ 橙点</button>
+              <button data-value="erase" aria-pressed="false">擦除</button>
+            </div>
+          </div>
+          <canvas id="plot" tabindex="0" role="img" aria-label="分类边界与训练样本。方向键移动十字光标，回车编辑。"></canvas>
+          <div class="below"><span id="probe"></span><button class="plain" id="undo">撤销编辑</button></div>
+          <div class="metrics">
+            <div>已训练<strong id="epoch"></strong></div>
+            <div>训练准确率<strong id="fit"></strong></div>
+            <div>测试准确率<strong id="test"></strong></div>
+          </div>
+        </section>
+        <aside class="panel">
+          <div class="panel-head"><h2>训练参数</h2><button class="plain" id="reset">重新初始化</button></div>
+          <label class="row">样本分布<select id="shape">
+            <option value="spiral">双螺旋</option><option value="ring">同心圆</option>
+            <option value="wave">波纹</option><option value="xor">交叉象限</option>
+          </select></label>
+          <label class="range">样本噪声 <output id="noiseV"></output>
+            <input type="range" id="noise" min="0" max="40" value="8" /></label>
+          <label class="range">隐藏层神经元 <output id="unitsV"></output>
+            <input type="range" id="units" min="2" max="32" value="16" step="2" /></label>
+          <label class="row">学习率<select id="rate">
+            <option>0.005</option><option selected>0.025</option><option>0.08</option>
+          </select></label>
+          <label class="row">加入非线性特征<input type="checkbox" id="expand" checked /></label>
+          <div class="chartbox">
+            <div class="row"><h2>训练损失</h2><code id="loss"></code></div>
+            <canvas id="chart" width="580" height="130" role="img" aria-label="训练损失变化曲线"></canvas>
+          </div>
+          <div class="actions run"><button id="step">单步</button><button class="primary" id="train">继续训练</button></div>
+          <p class="hint" id="state" aria-live="polite"></p>
+        </aside>
+      </div>
+      <details class="help">
+        <summary>模型说明与使用限制</summary>
+        <p>首次打开会先在本机训练 32 轮。蓝、橙背景表示分类预测，圆点代表训练样本。测试用另外生成的 160 个点。更换分布或噪声会重建样本，修改网络结构会清空权重。导出的模型保留样本、权重和训练轮次，重新载入时优化器与损失曲线重新开始。结果只代表当前合成数据。</p>
+      </details>
+    </main>
+    <footer class="wrap"><a href="../../#projects">← AI 实验室</a><span>本地计算 · 数据不上传</span></footer>
+    <noscript>请开启 JavaScript 后加载实验。</noscript>
+  </body>
+</html>

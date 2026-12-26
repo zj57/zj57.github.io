@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b13" />
+    <title>分流 · 智能工单台 — ZJ57</title>
+    <meta name="description" content="粘贴一批中文工单，检查分类依据。把人工纠正的样本加入训练集，再看判断如何改变。" />
+    <link rel="icon" href="../../assets/signal.svg" />
+    <link rel="stylesheet" href="../lab.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="inbox">
+    <header class="wrap">
+      <a class="logo" href="../../#projects"><img src="../../assets/signal.svg" alt=""> ZJ57</a>
+      <nav aria-label="AI 实验室">
+        <a href="../neural/">界线</a>
+        <a href="../route/">寻径</a>
+        <a href="../inbox/" aria-current="page">分流</a>
+      </nav>
+      <a class="source" href="https://github.com/zj57/zj57.github.io/tree/main/lab/inbox">源码 ↗</a>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>分流<span>智能工单台</span></h1>
+          <p>粘贴一批中文工单，检查分类依据。把人工纠正的样本加入训练集，再看判断如何改变。</p>
+        </div>
+        <div class="actions">
+          <button id="load">载入样本</button>
+          <input type="file" accept=".json,application/json" id="file" hidden />
+          <button id="save">导出样本 ↓</button>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <section class="panel draft">
+        <div>
+          <div class="panel-head">
+            <h2><label for="queue">待处理工单</label></h2>
+            <button class="plain" id="demo">填入示例</button>
+          </div>
+          <textarea id="queue" rows="5" maxlength="30500" placeholder="每行一条，最多 100 条" spellcheck="false"></textarea>
+          <p class="hint" id="count"></p>
+        </div>
+        <div class="settings">
+          <label class="range">人工复核阈值<output id="level"></output>
+            <input type="range" id="threshold" min="50" max="99" value="90" />
+          </label>
+          <p class="hint">低于阈值或特征不足的工单交给人工复核。相对得分不代表实际正确率。</p>
+          <div class="actions run">
+            <button class="primary" id="run">批量分类</button>
+            <button id="csv">导出 CSV ↓</button>
+          </div>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="summary">分流结果</h2>
+            <div class="switch" id="filter" role="group" aria-label="筛选结果">
+              <button data-value="all" aria-pressed="true">全部</button>
+              <button data-value="review" aria-pressed="false">待复核</button>
+            </div>
+          </div>
+          <div id="rows" aria-live="polite"></div>
+        </section>
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>分类依据</h2>
+            <button id="undo" class="plain">撤销纠正</button>
+          </div>
+          <p id="subject"></p>
+          <div id="scores"></div>
+          <p class="hint">最能区分前两类的特征</p>
+          <div id="reasons"></div>
+          <label class="row">人工分类<select id="team"></select></label>
+          <button class="primary" id="correct">加入训练并重新分类</button>
+          <span role="status" class="hint" id="changes"></span>
+        </aside>
+      </div>
+      <section class="panel assessment">
+        <div class="panel-head">
+          <h2>模型评估</h2>
+          <button id="clear" class="plain">恢复默认样本</button>
+        </div>
+        <div class="metrics">
+          <div>训练样本<strong id="size"></strong></div>
+          <div>文本特征<strong id="vocab"></strong></div>
+          <div>四折准确率<strong id="accuracy"></strong></div>
+        </div>
+        <details>
+          <summary>查看混淆矩阵与错分样本</summary>
+          <div class="validation">
+            <div><p class="hint">行是人工标签，列是模型预测。</p><table id="matrix"></table></div>
+            <div id="errors"></div>
+          </div>
+        </details>
+      </section>
+      <details class="help">
+        <summary>模型说明与使用限制</summary>
+        <p>采用伯努利朴素贝叶斯模型，使用单字、相邻双字和英文词。初始 48 条样本是虚构的演示工单，四折准确率只作实验参考。每批最多 100 条，每条最多 300 字。可追加或覆盖最多 200 条人工样本，导出的 JSON 只包含这些变更，载入会替换当前变更。页面刷新后不会保留数据。CSV 和样本文件可能含工单原文，分享前请检查隐私。</p>
+      </details>
+    </main>
+    <footer class="wrap"><a href="../../#projects">← AI 实验室</a><span>本地计算 · 数据不上传</span></footer>
+    <noscript>请开启 JavaScript 后加载实验。</noscript>
+  </body>
+</html>

@@ -1,6 +1,6 @@
+// A cached point-cloud planet and orbiting layers. Only the moving particles
+// are redrawn individually. No external fonts, textures or WebGL setup.
 ;(() => {
-  'use strict'
-  // Old shared bookmarks keep pointing to the original tools.
   if (['#practice', '#tools'].includes(location.hash)) {
     location.replace('tools/index.html' + location.hash)
     return
@@ -12,212 +12,254 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const { sin, cos, sqrt, PI } = Math
   const tau = 2 * PI
-  let width,
-    height,
-    scale,
-    previous = 0,
-    anim = 0,
-    pointer = null
-  let yaw = -0.25,
-    pitch = 0.2,
-    roll = -0.45,
-    time = 0,
-    visible = true
-  let playing = !reduced.matches
-  const count = 336,
-    span = 12
-  const point = (i) => {
-    const t = (i * tau) / count
-    const x = sin(t) + 2 * sin(2 * t)
-    const y = cos(t) - 2 * cos(2 * t)
-    const z = -1.2 * sin(3 * t)
-    return [x, y, z]
+  let width, height, r, cx, cy, dpr, planet, ring, stars, dust
+  let running = !reduced.matches, visible = true, drag, frame = 0, last = 0, time = 0
+  let tilt = -0.32, opening = 0.32, spin = 0, pointer = null
+  let seed
+  const rand = () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+    return seed / 4294967296
   }
-  const knot = Array.from({ length: count }, (_, i) => point(i))
-  // A bundle of fine, twisted filaments. Shade and depth-sort the tube in short strips.
-  function frame() {
-    if (!width) return
-    const a = yaw + sin(time * 0.7) * 0.39,
-      b = pitch + sin(time * 0.47) * 0.24,
-      c = roll + time * 0.095
-    const sa = sin(a),
-      ca = cos(a),
-      sb = sin(b),
-      cb = cos(b),
-      sc = sin(c),
-      cc = cos(c)
-    const ring = knot.map(([x, y, z]) => {
-      const X = x * ca + z * sa,
-        Z = z * ca - x * sa,
-        Y = y * cb - Z * sb
-      return { x: X * cc - Y * sc, y: X * sc + Y * cc, z: Z * cb + y * sb }
-    })
-    const maxX = Math.max(...ring.map((p) => p.x)),
-      minX = Math.min(...ring.map((p) => p.x))
-    const maxY = Math.max(...ring.map((p) => p.y)),
-      minY = Math.min(...ring.map((p) => p.y))
-    const d = Math.min((width * 0.89) / (maxX - minX + 1.65), (height * 0.855) / (maxY - minY + 1.65))
-    const sx = width * 0.5 - (minX + maxX) * 0.5 * d,
-      sy = height * 0.485 - (minY + maxY) * 0.5 * d
-    ring.forEach((p, i) => {
-      const next = ring[(i + 1) % count],
-        prev = ring[(i + count - 1) % count]
-      const dx = next.x - prev.x,
-        dy = next.y - prev.y,
-        dz = next.z - prev.z
-      const norm = sqrt(dx * dx + dy * dy) || 0.0001,
-        depth = dz / sqrt(norm * norm + dz * dz)
-      p.nx = -dy / norm
-      p.ny = dx / norm
-      p.bx = -p.ny * depth
-      p.by = p.nx * depth
-      p.r = 0.748 + 0.064 * sin((i * tau * 6) / count + time)
-    })
-    const section = (i, t, r = 1) => {
-      const p = ring[i % count]
-      return [
-        p.x + p.r * r * (p.nx * sin(t) + p.bx * cos(t)),
-        p.y + p.r * r * (p.ny * sin(t) + p.by * cos(t)),
-      ]
+  function layer(w, h, draw) {
+    const image = document.createElement('canvas')
+    image.width = Math.ceil(w * dpr)
+    image.height = Math.ceil(h * dpr)
+    const c = image.getContext('2d')
+    c.scale(dpr, dpr)
+    c.translate(w / 2, h / 2)
+    draw(c)
+    return image
+  }
+  function glow(c, x, y, radius, color) {
+    const g = c.createRadialGradient(x, y, 0, x, y, radius)
+    g.addColorStop(0, color)
+    g.addColorStop(1, 'transparent')
+    c.fillStyle = g
+    c.fillRect(x - radius, y - radius, radius * 2, radius * 2)
+  }
+  function glint(c, x, y, scale) {
+    glow(c, x, y, 14 * scale, '#689dffb5')
+    c.fillStyle = '#e5fbff'
+    c.beginPath()
+    for (let i = 0; i < 8; i++) {
+      const len = scale * (i % 2 ? 0.83 : i % 4 ? 4 : 7)
+      c.lineTo(x + cos(i * PI / 4) * len, y + sin(i * PI / 4) * len)
     }
-    const strips = []
-    for (let start = 0; start < count; start += span) strips.push({ start, mid: ring[start + span / 2] })
-    strips.sort((a, b) => a.mid.z - b.mid.z)
-    ctx.setTransform(scale, 0, 0, scale, 0, 0)
-    ctx.clearRect(0, 0, width, height)
-    ctx.save()
-    ctx.translate(sx, sy)
-    ctx.scale(d, d)
-    ctx.lineJoin = ctx.lineCap = 'round'
-    const edge = PI / 2
-    for (const { start } of strips) {
-      const end = start + span + 1
-      ctx.beginPath()
-      for (let i = start; i <= end; i++) ctx.lineTo(...section(i, -edge))
-      for (let i = end; i >= start; i--) ctx.lineTo(...section(i, edge))
-      ctx.closePath()
+    c.fill()
+  }
+  function buildStars(c) {
+    for (let i = 0; i < 1000; i++) {
+      const x = (rand() - 0.5) * width, y = (rand() - 0.5) * height
+      c.fillStyle = i % 3 ? '#97baff' : '#ebf4ff'
+      c.globalAlpha = 0.13 + rand() ** 3 * 0.72
+      const size = 0.42 + rand() ** 6 * 1.36
+      c.fillRect(x, y, size, size)
+      if (i % 103 === 0) glint(c, x, y, 0.45 + rand() * 0.6)
+    }
+    c.globalAlpha = 1
+  }
 
-      const grad = ctx.createLinearGradient(
-        ...section(start + span / 2, -edge),
-        ...section(start + span / 2, edge),
-      )
-      grad.addColorStop(0, '#2b6351')
-      grad.addColorStop(0.08, '#073c30')
-      grad.addColorStop(0.31, '#0b241d')
-      grad.addColorStop(0.74, '#0a1714')
-      grad.addColorStop(0.95, '#184130')
-      grad.addColorStop(1, '#418257')
-      ctx.fillStyle = grad
-      ctx.fill()
-      const N = width < 440 ? 38 : 60
-      const tint = (i, u, rim) => {
-        const sample = ring[i % count]
-        const az = Math.atan2(sample.nx, sample.ny)
-        const wave = 0.5 + 0.5 * cos(tau * (u * 2.3 - (3 * i) / count) + az + time * 0.54)
-        const glint = wave ** 4
-        const illum = (0.68 + (0.26 * sample.z) / 3) * (0.36 + 0.63 * wave + glint * 0.87 + rim * 0.65)
-        const mint = (1 + sin((i * tau * 2) / count + u * 4.1 - time * 0.34)) / 2
-        const R = (64 + 112 * mint + 40 * glint) * illum,
-          G = (190 + 53 * mint) * illum,
-          B = (151 - 74 * mint + 43 * glint) * illum
-        return 'rgb(' + Math.round(R) + ',' + Math.round(G) + ',' + Math.round(B) + ')'
-      }
-      for (let j = 0; j <= N; j++) {
-        const u = j / N,
-          angle = (u - 0.5) * PI
-        const rim = Math.abs(u - 0.5) ** 3 * 8
-        const p = section(start, angle),
-          q = section(end, angle)
-        const strand = ctx.createLinearGradient(...p, ...q)
-        strand.addColorStop(0, tint(start, u, rim))
-        strand.addColorStop(1, tint(end, u, rim))
-        ctx.strokeStyle = strand
-        ctx.lineWidth = (0.012 + 0.003 * rim) * (width < 440 ? 1.52 : 1)
-        ctx.beginPath()
-        for (let i = start; i <= end; i++) {
-          const twist = 0.12 * cos(angle) * sin((i * 6 * tau) / count + u * 3 - time * 0.42)
-          ctx.lineTo(...section(i, angle + twist))
-        }
-        ctx.stroke()
-      }
-      ctx.lineWidth = 0.005
-      ctx.strokeStyle = 'rgba(199,255,197,.37)'
-      for (let i = start; i < start + span; i += 3) {
-        ctx.beginPath()
-        for (let j = 0; j <= 18; j++) ctx.lineTo(...section(i, PI * (j / 18 - 0.5), 1.006))
-        ctx.stroke()
+  function buildPlanet(c) {
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 1.67)
+    for (const [p, color] of [[0,'#030617'],[0.36,'#071231'],[0.52,'#112459'],[0.58,'#275799'],
+      [0.596,'#68bcff'],[0.601,'#367affb0'],[0.626,'#244fff60'],[0.72,'#393baf40'],[1,'#08227000']]) g.addColorStop(p, color)
+    c.fillStyle = g
+    c.fillRect(-r * 2, -r * 2, r * 4, r * 4)
+    c.globalCompositeOperation = 'lighter'
+    const colors = ['#4381ef','#32adff','#54e9ff','#7ae7ff','#a2faff','#6d7eff','#a070f8','#ae99ff']
+    // Surface samples follow rippled latitude lines. The projected horizon
+    // concentrates dots on the rim, while a slow wave changes their brightness.
+    const rows = r < 110 ? 103 : 151
+    for (let j = 0; j <= rows; j++) {
+      const lat = (j / rows - 0.5) * PI
+      const n = Math.ceil(290 * cos(lat))
+      for (let i = 0; i < n; i++) {
+        const lon = (i / n - 0.5) * PI
+        const phase = lon * 3 + 3.4 * lat + 0.68 * sin(7 * lat + lon * 2) + 0.45 * sin(lon * 5 - lat * 3)
+        const wave = sin(phase * 2)
+        const b = lat + (wave * 0.044 + 0.003 * (rand() - 0.5)) * cos(lat)
+        const x = sin(lon) * cos(b), y = sin(b), z = cos(lon) * cos(b)
+        const energy = (1 - z) ** 3 + 0.15 + 0.72 * ((wave + 1) / 2) ** 3
+        c.globalAlpha = Math.min(1, energy * (0.32 + rand() * 0.48) * (1 - y * 0.4))
+        c.fillStyle = colors[Math.floor(x + y * 0.5 < -0.02 ? 1 + rand() * 4 : rand() * 3 + 5)]
+        const size = (0.22 + rand() * 0.93 + 0.55 * (1 - z)) * Math.max(0.72, r / 158)
+        c.fillRect(x * r, y * r, size, size)
       }
     }
-    ctx.restore()
+    c.globalAlpha = 1
+    glow(c,-0.67*r,-0.63*r,r*0.52,'#1abfffbb')
+    glow(c,0.82*r,0.38*r,r*0.48,'#a14dfcb0')
+    for (let i = 0; i < 4200; i++) {
+      const a = rand() * tau, d = r * (1 + rand() ** 3 * 0.34)
+      c.globalAlpha = rand() * 0.56
+      c.fillStyle = cos(a) < 0 ? '#4cdfff' : '#bd87ff'
+      c.fillRect(d * cos(a), d * sin(a), rand() * 1.6, 1)
+    }
   }
-  function draw(t) {
-    anim = 0
-    if (t - previous > 39) {
-      time += Math.min(t - previous, 80) * 0.001
-      previous = t
-      frame()
+
+  function buildRing(c) {
+    c.globalCompositeOperation = 'lighter'
+    const g = c.createLinearGradient(-r * 2.55,0,r * 2.55,0)
+    g.addColorStop(0,'#3c9aff')
+    g.addColorStop(0.29,'#6efaff')
+    g.addColorStop(0.55,'#62a4fc')
+    g.addColorStop(0.8,'#9061fe')
+    g.addColorStop(1,'#7d8cff')
+    c.strokeStyle = g
+    c.fillStyle = g
+    for (let i = 0; i < 120; i++) {
+      const d = r * (1.17 + rand() * 1.45)
+      const bright = 0.02 + 0.15 * Math.exp(-((d / r - 1.74) ** 2) / 0.022)
+      c.globalAlpha = bright * rand()
+      c.lineWidth = i % 4 ? 0.7 : 3
+      c.beginPath()
+      c.ellipse(0, 0, d, d * 0.36, 0, 0, tau)
+      c.stroke()
+    }
+    for (let i = 0; i < 30; i++) {
+      const d = r * (1.15 + rand() * 1.58), start = rand() * tau
+      c.globalAlpha = rand() * 0.5 + 0.18
+      c.lineWidth = i % 5 ? 0.58 : 1.1
+      c.beginPath()
+      c.ellipse(0, 0, d, d * 0.36, 0, start, start + rand() * 3.4)
+      c.stroke()
+    }
+    for (let i = 0; i < 39000; i++) {
+      const a = rand() * tau
+      const d = r * (i % 3 ? 1.8 + (rand() + rand() - 1) * 0.49 : 1.13 + rand() * 1.48)
+      const scatter = (rand() - 0.5) * r * (0.02 + rand() ** 8 * 0.32)
+      const s = (0.35 + rand() ** 4 * 1.6) * Math.min(1.2,r / 130)
+      c.globalAlpha = 0.06 + rand() ** 2 * 0.7
+      c.fillRect(cos(a)*d,sin(a)*d*0.36+scatter,s,s)
+    }
+  }
+  function render() {
+    if (!width || !height) return
+    ctx.setTransform(dpr,0,0,dpr,0,0)
+    ctx.clearRect(0,0,width,height)
+    ctx.drawImage(stars,0,0,width,height)
+    ctx.translate(cx,cy)
+    ctx.rotate(tilt + sin(time * 0.22) * 0.029)
+    const scale = opening / 0.36 + sin(time * 0.34) * 0.05
+    const side = front => {
+      ctx.save()
+      ctx.scale(1, scale)
+      ctx.beginPath()
+      ctx.rect(-r*3,front ? 0 : -r*1.35,r*6,r*1.35)
+      ctx.clip()
+      ctx.drawImage(ring,-r*3,-r*1.35,r*6,r*2.7)
+      ctx.restore()
+    }
+    side(false)
+    ctx.save()
+    ctx.rotate(0.65 + spin + time * 0.038)
+    ctx.drawImage(planet,-r*1.75,-r*1.75,r*3.5,r*3.5)
+    ctx.restore()
+    side(true)
+    ctx.globalCompositeOperation = 'lighter'
+    for (const p of dust) {
+      const angle = p.a + time * p.speed + spin
+      let x = cos(angle) * p.d, y = sin(angle) * p.d * scale * 0.36 + p.dy
+      if (sin(angle) < 0 && x*x+y*y < r*r) continue
+      if (pointer && !drag) {
+        const dx = x - pointer.x, dy = y - pointer.y
+        const force = Math.max(0, 1 - (dx*dx + dy*dy) / 7000)
+        x += dx * force
+        y += dy * force
+      }
+      ctx.globalAlpha = 0.42 + 0.37 * sin(p.a * 3 + time * p.speed * 6)
+      ctx.fillStyle = x < 0 ? '#70eaff' : '#bb98ff'
+      if (p.star) glint(ctx,x,y,p.s)
+      else ctx.fillRect(x,y,p.s,p.s)
+    }
+    ctx.globalAlpha = 1
+    ctx.globalCompositeOperation = 'source-over'
+  }
+
+  function resize() {
+    width = canvas.clientWidth
+    height = canvas.clientHeight
+    if (!width || !height) return
+    dpr = Math.min(devicePixelRatio || 1, 2)
+    canvas.width = Math.round(width * dpr)
+    canvas.height = Math.round(height * dpr)
+    const mobile = innerWidth <= 720
+    r = Math.min(width * (mobile ? 0.184 : 0.161), height * 0.282)
+    cx = width * (mobile ? 0.5 : 0.547)
+    cy = height * (mobile ? 0.48 : 0.49)
+    seed = 273
+    stars = layer(width, height, buildStars)
+    planet = layer(3.5*r,3.5*r,buildPlanet)
+    ring = layer(6*r,2.7*r,buildRing)
+    dust = Array.from({length: mobile ? 650 : 1550}, (_, i) => ({
+      a: rand()*tau, speed: 0.13+rand()*0.32, d: (1.16+rand()*1.67)*r,
+      dy: (rand()-0.5)*rand()**2*r*0.84, s: 0.52+rand()**2*1.7, star: i % 119 === 0,
+    }))
+    render()
+  }
+  function animate(now) {
+    frame = 0
+    if (now - last >= 32) {
+      time += Math.min(64, now - last) / 1000
+      last = now
+      render()
     }
     schedule()
   }
   function schedule() {
-    const run = visible && playing && !pointer && !document.hidden
-    if (run && !anim) anim = requestAnimationFrame(draw)
-    if (!run && anim) {
-      cancelAnimationFrame(anim)
-      anim = 0
+    if (running && visible && !drag && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(animate)
+    } else {
+      cancelAnimationFrame(frame)
+      frame = 0
     }
+    toggle.toggleAttribute('data-hold', !running)
+    toggle.setAttribute('aria-label', running ? '暂停动画' : '继续动画')
   }
-  function setPlaying(on) {
-    playing = on
-    toggle.toggleAttribute('data-hold', !playing)
-    toggle.setAttribute('aria-label', playing ? '暂停旋转' : '继续旋转')
-    schedule()
+  const clamp = () => {
+    opening = Math.min(0.52,Math.max(0.17,opening))
+    tilt = Math.min(0.59,Math.max(-0.62,tilt))
+    render()
   }
-  function resize() {
-    width = canvas.clientWidth
-    height = canvas.clientHeight
-    scale = Math.min(2, devicePixelRatio || 1)
-    canvas.width = Math.round(width * scale)
-    canvas.height = Math.round(height * scale)
-    frame()
-  }
-  canvas.onpointerdown = (e) => {
-    if (pointer || e.button !== 0) return
-    pointer = { id: e.pointerId, x: e.clientX, y: e.clientY }
+  canvas.onpointerdown = e => {
+    if (e.button !== 0 || drag) return
+    drag = { id: e.pointerId, x:e.clientX, y:e.clientY }
     canvas.setPointerCapture(e.pointerId)
     schedule()
   }
-  canvas.onpointermove = (e) => {
-    if (pointer?.id !== e.pointerId) return
-    yaw += (e.clientX - pointer.x) * 0.009
-    pitch += (e.clientY - pointer.y) * 0.009
-    pointer.x = e.clientX
-    pointer.y = e.clientY
-    frame()
+  canvas.onpointermove = e => {
+    if (drag?.id === e.pointerId) {
+      tilt += (e.clientX - drag.x) * 0.004
+      spin += (e.clientX - drag.x) * 0.006
+      opening += (e.clientY - drag.y) * 0.002
+      drag.x = e.clientX
+      drag.y = e.clientY
+      clamp()
+    } else {
+      const x = e.offsetX - cx, y = e.offsetY - cy
+      pointer = { x:x*cos(tilt)+y*sin(tilt), y:y*cos(tilt)-x*sin(tilt) }
+    }
   }
-  canvas.onlostpointercapture = () => {
-    pointer = null
-    schedule()
-  }
-  canvas.onkeydown = (e) => {
-    if (e.key === ' ') setPlaying(!playing)
-    else if (e.key === 'ArrowRight') yaw += 0.19
-    else if (e.key === 'ArrowLeft') yaw -= 0.19
-    else if (e.key === 'ArrowUp') pitch -= 0.19
-    else if (e.key === 'ArrowDown') pitch += 0.19
+  canvas.onpointerleave = () => { pointer = null }
+  canvas.onlostpointercapture = () => { drag = pointer = null; schedule() }
+  toggle.onclick = () => { running = !running; schedule() }
+  canvas.onkeydown = e => {
+    if (e.key === ' ') toggle.click()
+    else if (e.key === 'ArrowLeft') tilt -= 0.09
+    else if (e.key === 'ArrowRight') tilt += 0.09
+    else if (e.key === 'ArrowUp') opening -= 0.04
+    else if (e.key === 'ArrowDown') opening += 0.04
     else return
     e.preventDefault()
-    frame()
+    clamp()
   }
   toggle.parentElement.hidden = false
-  toggle.onclick = () => setPlaying(!playing)
-  reduced.addEventListener('change', () => setPlaying(!reduced.matches))
-  document.addEventListener('visibilitychange', schedule)
-  new ResizeObserver(resize).observe(canvas)
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    schedule()
+  reduced.addEventListener('change', () => { running = !reduced.matches; schedule() })
+  document.addEventListener('visibilitychange',schedule)
+  new ResizeObserver(() => {
+    if (width !== canvas.clientWidth || height !== canvas.clientHeight) resize()
   }).observe(canvas)
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule() }).observe(canvas)
   resize()
-  setPlaying(playing)
+  schedule()
 })()

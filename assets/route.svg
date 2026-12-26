@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 295" width="500" height="295">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#502c22"/><stop offset="1" stop-color="#0a101c"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#ffad55" stop-opacity=".84"/><stop offset=".28" stop-color="#ffad55" stop-opacity=".31"/><stop offset="1" stop-color="#ffad55" stop-opacity="0"/></radialGradient>
+    <linearGradient id="face" x2="1" y2="1"><stop stop-color="#502c22"/><stop offset="1" stop-color="#0b1228"/></linearGradient>
+    <linearGradient id="stroke" x2="1" y2="0"><stop stop-color="#559fff"/><stop offset=".54" stop-color="#ffad55"/><stop offset="1" stop-color="#d3faff"/></linearGradient>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".95" fill="#ffad55" opacity=".24"/></pattern>
+    <g id="node"><circle r="26" fill="url(#halo)"/><circle r="7" stroke="#ffad55" fill="#502c22"/><circle r="3.6" fill="#e2feff"/></g>
+    <g id="star" fill="#ffad55"><path d="M-6 0 0 -1 0 -6 1 -1 6 0 1 1 0 6 0 1Z"/></g>
+  </defs>
+  <rect width="500" height="295" fill="url(#bg)"/>
+  <rect width="500" height="295" fill="url(#grid)"/>
+  <defs>
+    <g id="shelf" stroke-linejoin="round" stroke="#c27b48" stroke-width=".8">
+      <path fill="#482c27" d="M-21 -20V0L0 11V-9Z"/>
+      <path fill="#261d25" d="M21 -20V0L0 11V-9Z"/>
+      <path fill="#9e5d39" d="M0 -31 21 -20 0 -9 -21 -20Z"/>
+      <path fill="none" stroke="#ffbe77" d="M-21 -20 0 -9 21 -20M-12 -16V-7L-6 -4V-13"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#edaa70" opacity=".32">
+    <path d="M250,34L30,144M250,34L470,144"/>
+    <path d="M272,45L52,155M228,45L448,155"/>
+    <path d="M294,56L74,166M206,56L426,166"/>
+    <path d="M316,67L96,177M184,67L404,177"/>
+    <path d="M338,78L118,188M162,78L382,188"/>
+    <path d="M360,89L140,199M140,89L360,199"/>
+    <path d="M382,100L162,210M118,100L338,210"/>
+    <path d="M404,111L184,221M96,111L316,221"/>
+    <path d="M426,122L206,232M74,122L294,232"/>
+    <path d="M448,133L228,243M52,133L272,243"/>
+    <path d="M470,144L250,254M30,144L250,254"/>
+  </g>
+  <path fill="none" stroke="#ffad52" stroke-linecap="round" stroke-linejoin="round" stroke-width="20" opacity="0.15" d="M74,133L140,166L228,122L294,155L338,133L404,166"/>
+  <path fill="none" stroke="#ffad52" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" opacity="0.15" d="M74,133L140,166L228,122L294,155L338,133L404,166"/>
+  <path fill="none" stroke="#ffad52" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" opacity="1" d="M74,133L140,166L228,122L294,155L338,133L404,166"/>
+  <path fill="none" stroke="#fff6db" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" opacity="1" d="M74,133L140,166L228,122L294,155L338,133L404,166"/>
+  <use href="#shelf" x="250" y="67"/>
+  <use href="#shelf" x="272" y="78"/>
+  <use href="#shelf" x="316" y="100"/>
+  <use href="#shelf" x="338" y="111"/>
+  <use href="#shelf" x="382" y="133"/>
+  <use href="#shelf" x="404" y="144"/>
+  <use href="#shelf" x="228" y="78"/>
+  <use href="#shelf" x="250" y="89"/>
+  <use href="#shelf" x="294" y="111"/>
+  <use href="#shelf" x="316" y="122"/>
+  <use href="#shelf" x="206" y="89"/>
+  <use href="#shelf" x="228" y="100"/>
+  <use href="#shelf" x="360" y="166"/>
+  <use href="#shelf" x="184" y="100"/>
+  <use href="#shelf" x="316" y="166"/>
+  <use href="#shelf" x="338" y="177"/>
+  <use href="#shelf" x="162" y="111"/>
+  <use href="#shelf" x="184" y="122"/>
+  <use href="#shelf" x="228" y="144"/>
+  <use href="#shelf" x="250" y="155"/>
+  <use href="#shelf" x="316" y="188"/>
+  <use href="#shelf" x="206" y="155"/>
+  <use href="#shelf" x="272" y="188"/>
+  <use href="#shelf" x="294" y="199"/>
+  <use href="#shelf" x="118" y="133"/>
+  <use href="#shelf" x="140" y="144"/>
+  <use href="#shelf" x="184" y="166"/>
+  <use href="#shelf" x="250" y="199"/>
+  <use href="#shelf" x="272" y="210"/>
+  <use href="#shelf" x="184" y="188"/>
+  <use href="#node" x="74" y="133"/>
+  <ellipse cx="74" cy="133" rx="24" ry="12" stroke="#ffb955" fill="none"/>
+  <use href="#node" x="404" y="166"/>
+  <ellipse cx="404" cy="166" rx="24" ry="12" stroke="#ffb955" fill="none"/>
+
+</svg>

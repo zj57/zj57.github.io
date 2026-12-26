@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 295" width="500" height="295">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#124576"/><stop offset="1" stop-color="#0a101c"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#6bf4ff" stop-opacity=".84"/><stop offset=".28" stop-color="#6bf4ff" stop-opacity=".31"/><stop offset="1" stop-color="#6bf4ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="face" x2="1" y2="1"><stop stop-color="#124576"/><stop offset="1" stop-color="#0b1228"/></linearGradient>
+    <linearGradient id="stroke" x2="1" y2="0"><stop stop-color="#559fff"/><stop offset=".54" stop-color="#6bf4ff"/><stop offset="1" stop-color="#d3faff"/></linearGradient>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".95" fill="#6bf4ff" opacity=".24"/></pattern>
+    <g id="node"><circle r="26" fill="url(#halo)"/><circle r="7" stroke="#6bf4ff" fill="#124576"/><circle r="3.6" fill="#e2feff"/></g>
+    <g id="star" fill="#6bf4ff"><path d="M-6 0 0 -1 0 -6 1 -1 6 0 1 1 0 6 0 1Z"/></g>
+  </defs>
+  <rect width="500" height="295" fill="url(#bg)"/>
+  <rect width="500" height="295" fill="url(#grid)"/>
+  <g stroke="url(#stroke)" stroke-width=".85" fill="none">
+    <path opacity=".78" d="M52 105C97 105 106 63 151 63"/>
+    <path opacity=".78" d="M52 105C97 105 106 105 151 105"/>
+    <path opacity=".78" d="M52 105C97 105 106 147 151 147"/>
+    <path opacity=".3" d="M52 105C97 105 106 189 151 189"/>
+    <path opacity=".3" d="M52 105C97 105 106 231 151 231"/>
+    <path opacity=".3" d="M52 147C97 147 106 63 151 63"/>
+    <path opacity=".78" d="M52 147C97 147 106 105 151 105"/>
+    <path opacity=".78" d="M52 147C97 147 106 147 151 147"/>
+    <path opacity=".78" d="M52 147C97 147 106 189 151 189"/>
+    <path opacity=".3" d="M52 147C97 147 106 231 151 231"/>
+    <path opacity=".3" d="M52 189C97 189 106 63 151 63"/>
+    <path opacity=".3" d="M52 189C97 189 106 105 151 105"/>
+    <path opacity=".78" d="M52 189C97 189 106 147 151 147"/>
+    <path opacity=".78" d="M52 189C97 189 106 189 151 189"/>
+    <path opacity=".78" d="M52 189C97 189 106 231 151 231"/>
+    <path opacity=".78" d="M151 63C196 63 205 42 250 42"/>
+    <path opacity=".78" d="M151 63C196 63 205 84 250 84"/>
+    <path opacity=".78" d="M151 63C196 63 205 126 250 126"/>
+    <path opacity=".3" d="M151 63C196 63 205 168 250 168"/>
+    <path opacity=".3" d="M151 63C196 63 205 210 250 210"/>
+    <path opacity=".3" d="M151 63C196 63 205 252 250 252"/>
+    <path opacity=".78" d="M151 105C196 105 205 42 250 42"/>
+    <path opacity=".78" d="M151 105C196 105 205 84 250 84"/>
+    <path opacity=".78" d="M151 105C196 105 205 126 250 126"/>
+    <path opacity=".78" d="M151 105C196 105 205 168 250 168"/>
+    <path opacity=".3" d="M151 105C196 105 205 210 250 210"/>
+    <path opacity=".3" d="M151 105C196 105 205 252 250 252"/>
+    <path opacity=".3" d="M151 147C196 147 205 42 250 42"/>
+    <path opacity=".78" d="M151 147C196 147 205 84 250 84"/>
+    <path opacity=".78" d="M151 147C196 147 205 126 250 126"/>
+    <path opacity=".78" d="M151 147C196 147 205 168 250 168"/>
+    <path opacity=".78" d="M151 147C196 147 205 210 250 210"/>
+    <path opacity=".3" d="M151 147C196 147 205 252 250 252"/>
+    <path opacity=".3" d="M151 189C196 189 205 42 250 42"/>
+    <path opacity=".3" d="M151 189C196 189 205 84 250 84"/>
+    <path opacity=".78" d="M151 189C196 189 205 126 250 126"/>
+    <path opacity=".78" d="M151 189C196 189 205 168 250 168"/>
+    <path opacity=".78" d="M151 189C196 189 205 210 250 210"/>
+    <path opacity=".78" d="M151 189C196 189 205 252 250 252"/>
+    <path opacity=".3" d="M151 231C196 231 205 42 250 42"/>
+    <path opacity=".3" d="M151 231C196 231 205 84 250 84"/>
+    <path opacity=".3" d="M151 231C196 231 205 126 250 126"/>
+    <path opacity=".78" d="M151 231C196 231 205 168 250 168"/>
+    <path opacity=".78" d="M151 231C196 231 205 210 250 210"/>
+    <path opacity=".78" d="M151 231C196 231 205 252 250 252"/>
+    <path opacity=".78" d="M250 42C295 42 304 63 349 63"/>
+    <path opacity=".78" d="M250 42C295 42 304 105 349 105"/>
+    <path opacity=".3" d="M250 42C295 42 304 147 349 147"/>
+    <path opacity=".3" d="M250 42C295 42 304 189 349 189"/>
+    <path opacity=".3" d="M250 42C295 42 304 231 349 231"/>
+    <path opacity=".78" d="M250 84C295 84 304 63 349 63"/>
+    <path opacity=".78" d="M250 84C295 84 304 105 349 105"/>
+    <path opacity=".78" d="M250 84C295 84 304 147 349 147"/>
+    <path opacity=".3" d="M250 84C295 84 304 189 349 189"/>
+    <path opacity=".3" d="M250 84C295 84 304 231 349 231"/>
+    <path opacity=".78" d="M250 126C295 126 304 63 349 63"/>
+    <path opacity=".78" d="M250 126C295 126 304 105 349 105"/>
+    <path opacity=".78" d="M250 126C295 126 304 147 349 147"/>
+    <path opacity=".78" d="M250 126C295 126 304 189 349 189"/>
+    <path opacity=".3" d="M250 126C295 126 304 231 349 231"/>
+    <path opacity=".3" d="M250 168C295 168 304 63 349 63"/>
+    <path opacity=".78" d="M250 168C295 168 304 105 349 105"/>
+    <path opacity=".78" d="M250 168C295 168 304 147 349 147"/>
+    <path opacity=".78" d="M250 168C295 168 304 189 349 189"/>
+    <path opacity=".78" d="M250 168C295 168 304 231 349 231"/>
+    <path opacity=".3" d="M250 210C295 210 304 63 349 63"/>
+    <path opacity=".3" d="M250 210C295 210 304 105 349 105"/>
+    <path opacity=".78" d="M250 210C295 210 304 147 349 147"/>
+    <path opacity=".78" d="M250 210C295 210 304 189 349 189"/>
+    <path opacity=".78" d="M250 210C295 210 304 231 349 231"/>
+    <path opacity=".3" d="M250 252C295 252 304 63 349 63"/>
+    <path opacity=".3" d="M250 252C295 252 304 105 349 105"/>
+    <path opacity=".3" d="M250 252C295 252 304 147 349 147"/>
+    <path opacity=".78" d="M250 252C295 252 304 189 349 189"/>
+    <path opacity=".78" d="M250 252C295 252 304 231 349 231"/>
+    <path opacity=".78" d="M349 63C394 63 403 105 448 105"/>
+    <path opacity=".3" d="M349 63C394 63 403 147 448 147"/>
+    <path opacity=".3" d="M349 63C394 63 403 189 448 189"/>
+    <path opacity=".78" d="M349 105C394 105 403 105 448 105"/>
+    <path opacity=".78" d="M349 105C394 105 403 147 448 147"/>
+    <path opacity=".3" d="M349 105C394 105 403 189 448 189"/>
+    <path opacity=".78" d="M349 147C394 147 403 105 448 105"/>
+    <path opacity=".78" d="M349 147C394 147 403 147 448 147"/>
+    <path opacity=".78" d="M349 147C394 147 403 189 448 189"/>
+    <path opacity=".3" d="M349 189C394 189 403 105 448 105"/>
+    <path opacity=".78" d="M349 189C394 189 403 147 448 147"/>
+    <path opacity=".78" d="M349 189C394 189 403 189 448 189"/>
+    <path opacity=".3" d="M349 231C394 231 403 105 448 105"/>
+    <path opacity=".3" d="M349 231C394 231 403 147 448 147"/>
+    <path opacity=".78" d="M349 231C394 231 403 189 448 189"/>
+  </g>
+  <use href="#node" x="52" y="105"/>
+  <use href="#node" x="52" y="147"/>
+  <use href="#node" x="52" y="189"/>
+  <use href="#node" x="151" y="63"/>
+  <use href="#node" x="151" y="105"/>
+  <use href="#node" x="151" y="147"/>
+  <use href="#node" x="151" y="189"/>
+  <use href="#node" x="151" y="231"/>
+  <use href="#node" x="250" y="42"/>
+  <use href="#node" x="250" y="84"/>
+  <use href="#node" x="250" y="126"/>
+  <use href="#node" x="250" y="168"/>
+  <use href="#node" x="250" y="210"/>
+  <use href="#node" x="250" y="252"/>
+  <use href="#node" x="349" y="63"/>
+  <use href="#node" x="349" y="105"/>
+  <use href="#node" x="349" y="147"/>
+  <use href="#node" x="349" y="189"/>
+  <use href="#node" x="349" y="231"/>
+  <use href="#node" x="448" y="105"/>
+  <use href="#node" x="448" y="147"/>
+  <use href="#node" x="448" y="189"/>
+  <path d="M52 147C96 147 107 105 151 105S206 168 250 168S305 231 349 231S404 147 448 147" stroke="#cefdff" stroke-width="2" fill="none"/>
+</svg>

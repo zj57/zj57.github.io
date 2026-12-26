@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#090c0e" />
+    <meta name="theme-color" content="#060910" />
     <title>ZJ57 · AI 产品作品集</title>
     <meta
       name="description"
-      content="ZJ57 的 AI 产品作品集。体验版本评审、商品图生成与多助手协作，也可以把图片转成 SVG、为界面配色。"
+      content="ZJ57 的 AI 产品作品集。在浏览器训练神经网络、规划仓储路线、批量分类中文工单，探索 AI 产品与设计工具。"
     />
-    <link rel="icon" href="assets/mark.svg?v=4" />
-    <link rel="stylesheet" href="assets/site.css?v=5" />
-    <script defer src="assets/orbit.js"></script>
+    <link rel="icon" href="assets/signal.svg" />
+    <link rel="stylesheet" href="assets/site.css?v=6" />
+    <script defer src="assets/orbit.js?v=6"></script>
   </head>
   <body id="top">
     <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -19,61 +19,106 @@
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M4 12l8 8 8-8" /></symbol>
     </svg>
     <header class="wrap">
-      <a href="#top" class="logo"><img src="assets/mark.svg?v=4" alt="" /> ZJ57</a>
+      <a href="#top" class="logo"><img src="assets/signal.svg" alt="" /> ZJ57</a>
       <nav aria-label="页面导航">
-        <a href="#projects">项目</a><a href="#about">关于我</a>
-        <a class="repo" href="https://github.com/zj57"
-          >GitHub <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-        ></a>
+        <a href="#projects">AI 实验室</a>
+        <a href="#work">作品</a>
+        <a href="#about">关于我</a>
+        <a class="repo" href="https://github.com/zj57">GitHub <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
       </nav>
     </header>
     <main>
-      <section class="intro wrap" aria-labelledby="name">
-        <div class="lead">
-          <h1 id="name" aria-label="ZJ57">
+      <section class="intro" aria-labelledby="name">
+        <div class="wrap hero">
+          <div class="lead">
+            <div class="kicker" lang="en"><i></i>AI PRODUCT PORTFOLIO</div>
+            <h1 id="name" aria-label="ZJ57">
             <svg class="wordmark" viewBox="0 0 496 122" aria-hidden="true">
               <path
                 d="M0 2H119V24L46 93H119V120H0V98L73 29H0Z M206 2H238V90L208 120H148L126 98V69H158V88L164 94H194L206 82Z M257 2H362V28H287L285 46H345L366 67V97L343 120H249V94H328L334 88V77L329 72H252Z M375 2H494V23L425 120H386L453 30H375Z"
               /></svg
             ><span></span>
-          </h1>
-          <h2>AI 产品设计与实践</h2>
-          <p>你可以评审一版 AI 助手，比较同一款商品的两种成片，或看三个助手怎样分工。</p>
-          <div class="hero-links">
-            <a class="cta" href="#projects"
-              >查看项目 <svg class="i" aria-hidden="true"><use href="#down" /></svg
-            ></a>
-            <a class="open" href="#design"
-              >试用设计工具 <svg class="i" aria-hidden="true"><use href="#down" /></svg
-            ></a>
+            </h1>
+            <h2>AI 产品设计与实践</h2>
+            <p>在浏览器里训练神经网络、规划仓储路线，或让模型为一批中文工单分类。</p>
+            <div class="hero-links">
+              <a class="cta" href="#projects">体验 AI 项目 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+              <a class="open" href="#design">设计工具 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
           </div>
-        </div>
-        <div class="visual">
-          <canvas
-            id="knot"
-            tabindex="0"
-            role="img"
-            aria-label="由发光曲线组成的三维环结，可拖动或用方向键旋转，空格切换动画"
-          ></canvas>
-          <div class="controls" hidden>
-            <span>拖动旋转</span>
-            <button type="button" aria-label="暂停旋转" id="motion">
-              <svg viewBox="0 0 18 18" aria-hidden="true">
-                <path class="pause" d="M4 3h3.5v12H4zm6.5 0H14v12h-3.5z" />
-                <path class="play" d="M4 2l12 7-12 7z" />
-              </svg>
-            </button>
+          <div class="visual">
+            <canvas id="knot" tabindex="0" role="img" aria-label="星球与粒子环，可拖动或用方向键调整角度，空格切换动画"></canvas>
+            <div class="controls" hidden>
+              <span>拖动星环</span>
+              <button type="button" id="motion" aria-label="暂停动画">
+                <svg viewBox="0 0 18 18" aria-hidden="true">
+                  <path class="pause" d="M4 3h3.5v12H4zm6.5 0H14v12h-3.5z" />
+                  <path class="play" d="M4 2l12 7-12 7z" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </section>
       <section id="projects" class="wrap">
         <div class="heading">
-          <h2>精选项目</h2>
+          <h2>AI 实验室</h2>
+          <span lang="en">INTERACTIVE LAB</span>
+        </div>
+        <div class="features">
+          <article class="feature neural">
+            <a class="poster" href="lab/neural/" aria-label="打开界线">
+              <img src="assets/neural.svg" alt="" width="500" height="295" />
+            </a>
+            <div class="detail">
+              <div class="label"><span>01</span> 神经网络</div>
+              <h3><a href="lab/neural/">界线 <span>· 神经网络实验室</span></a></h3>
+              <p>在画布上添加样本，看分类边界如何改变。调节网络宽度和学习率，比较训练与测试结果。</p>
+              <div class="card-links">
+                <a href="lab/neural/">开始训练 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+                <a href="https://github.com/zj57/zj57.github.io/tree/main/lab/neural" aria-label="查看界线源码">源码</a>
+              </div>
+            </div>
+          </article>
+          <article class="feature route">
+            <a class="poster" href="lab/route/" aria-label="打开寻径">
+              <img src="assets/route.svg" alt="" width="500" height="295" />
+            </a>
+            <div class="detail">
+              <div class="label"><span>02</span> 强化学习</div>
+              <h3><a href="lab/route/">寻径 <span>· 仓储路径规划</span></a></h3>
+              <p>修改货架布局和拥堵区域，让机器人自己试路，再与最低成本路线对照。</p>
+              <div class="card-links">
+                <a href="lab/route/">规划路线 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+                <a href="https://github.com/zj57/zj57.github.io/tree/main/lab/route" aria-label="查看寻径源码">源码</a>
+              </div>
+            </div>
+          </article>
+          <article class="feature inbox">
+            <a class="poster" href="lab/inbox/" aria-label="打开分流">
+              <img src="assets/inbox.svg" alt="" width="500" height="295" />
+            </a>
+            <div class="detail">
+              <div class="label"><span>03</span> 自然语言处理</div>
+              <h3><a href="lab/inbox/">分流 <span>· 智能工单台</span></a></h3>
+              <p>批量整理中文工单，找出需要人工复核的消息。纠正一次分类，观察模型的判断如何变化。</p>
+              <div class="card-links">
+                <a href="lab/inbox/">处理工单 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+                <a href="https://github.com/zj57/zj57.github.io/tree/main/lab/inbox" aria-label="查看分流源码">源码</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap" id="work">
+        <div class="heading">
+          <h2>更多作品</h2>
           <span lang="en">SELECTED WORK</span>
         </div>
+        <div class="gallery">
         <article class="project first">
           <div class="info">
-            <div class="category"><span>01</span>产品评测</div>
+            <div class="category"><span>04</span>产品评测</div>
             <h3><a href="review/index.html">小记 · 上线评审</a></h3>
             <p>新版通过率提高了，却答错了分享链接的有效期。对照用户反馈和产品原文，判断它能否上线。</p>
             <a href="review/index.html" class="open"
@@ -99,7 +144,7 @@
         </article>
         <article class="project">
           <div class="info">
-            <div class="category"><span>02</span>图像生成</div>
+            <div class="category"><span>05</span>图像生成</div>
             <h3><a href="https://zj57.github.io/zaojing-product-agent/">造景 · 商品图工作台</a></h3>
             <p>
               一张便携咖啡机照片，两种拍摄场景。拖动对比线，检查 AI 换景后机身、按键和金属质感有没有变。
@@ -131,7 +176,7 @@
         </article>
         <article class="project">
           <div class="info">
-            <div class="category"><span>03</span>多助手协作</div>
+            <div class="category"><span>06</span>多助手协作</div>
             <h3><a href="https://zj57.github.io/ai-matrix/">AI Matrix</a></h3>
             <p>把一个任务交给三个助手，谁来拆解、谁去执行、谁做检查？这份六页提案记录了我的分工方案。</p>
             <a href="https://zj57.github.io/ai-matrix/" class="open"
@@ -160,7 +205,7 @@
         </article>
         <article class="project" id="design">
           <div class="info">
-            <div class="category"><span>04</span>矢量图形</div>
+            <div class="category"><span>07</span>矢量图形</div>
             <h3><a href="trace/">描形 · 图片转 SVG</a></h3>
             <p>拖动分隔线，比较灯塔插画在描摹前后的细节。也可以放入自己的图片，调整轮廓、逐层换色，下载 SVG。</p>
             <a href="trace/" class="open"
@@ -175,7 +220,7 @@
         </article>
         <article class="project">
           <div class="info">
-            <div class="category"><span>05</span>界面设计</div>
+            <div class="category"><span>08</span>界面设计</div>
             <h3><a href="palette/">色谱 · 界面配色</a></h3>
             <p>锁住主色，给旅行专栏换一套配色。检查小字能不能看清，把调好的五种颜色复制成 CSS 变量。</p>
             <a href="palette/" class="open"
@@ -192,6 +237,7 @@
             </div>
           </a>
         </article>
+        </div>
       </section>
       <section class="wrap about" id="about">
         <h2>关于我</h2>
@@ -212,7 +258,7 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>© ZJ57</span
+      <span>© ZJ57 · AI PORTFOLIO</span
       ><a href="#top"
         >回到顶部 <svg class="i up" aria-hidden="true"><use href="#down" /></svg
       ></a>
