@@ -1,33 +1,74 @@
-# ZJ57 · AI 产品作品集
+<p align="center"><a href="https://zj57.github.io/"><img src="docs/mark.svg" width="72" height="72" alt="ZJ57"></a></p>
 
-[查看个人网站](https://zj57.github.io/)　·　[进入小记上线评审](https://zj57.github.io/review/)　·　[GitHub](https://github.com/zj57)
+<h1 align="center">ZJ57 · AI 产品作品集</h1>
+
+<p align="center">网站原作者　<a href="https://github.com/zj57"><strong>@zj57</strong></a></p>
+<p align="center">拖动星环，挑一个实验，看看模型会怎样回应你的操作。</p>
+<p align="center">
+  <strong><a href="https://zj57.github.io/">在线体验 ↗</a></strong>
+  &nbsp;·&nbsp; <a href="assets/orbit.js">星环源码</a>
+  &nbsp;·&nbsp; <a href="#本地运行">本地运行</a>
+</p>
+
+[![作品集首页，左侧是 AI 实验室和设计工具入口，右侧是可以拖动的蓝紫色粒子星环。](docs/overview.jpg)](https://zj57.github.io/)
 
 ## AI 实验室
 
-三项实验在浏览器本地运行，不需要模型服务或 API 密钥。三个项目各有独立仓库和体验页。原有 `lab/` 目录保留，旧链接仍可打开。
+首页的[粒子星环](assets/orbit.js)用 Canvas 实时绘制。拖动星环，或者选中它后按方向键旋转，按空格暂停。进入实验室后，三项实验都能在浏览器里运行，无需账号或 API 密钥。
 
-- **[界线 · 神经网络实验室](https://zj57.github.io/neural-boundary/)**　在画布上编辑样本，调节隐藏层和学习率，对照训练损失与测试准确率。[独立仓库](https://github.com/zj57/neural-boundary)
-- **[寻径 · 仓储路径规划](https://zj57.github.io/warehouse-q-learning/)**　训练 Q-learning 策略，回放机器人路线，与独立计算的最低成本方案对比。[独立仓库](https://github.com/zj57/warehouse-q-learning)
-- **[分流 · 智能工单台](https://zj57.github.io/ticket-triage/)**　批量分类中文工单，人工复核和纠正样本，检查混淆矩阵，导出 CSV。[独立仓库](https://github.com/zj57/ticket-triage)
+| 项目 | 先试这一步 | 源码 |
+| --- | --- | --- |
+| [界线](https://zj57.github.io/neural-boundary/) | 给双螺旋添几个点，观察分类边界如何移动。 | [神经网络](https://github.com/zj57/neural-boundary) |
+| [寻径](https://zj57.github.io/warehouse-q-learning/) | 移动货架，比较机器人路线和最低成本路线。 | [强化学习](https://github.com/zj57/warehouse-q-learning) |
+| [分流](https://zj57.github.io/ticket-triage/) | 改变人工复核阈值，查看哪些工单需要复核。 | [文本分类](https://github.com/zj57/ticket-triage) |
+
+## 新版分数更高，能上线吗？
+
+打开[小记 · 上线评审](https://zj57.github.io/review/)。在四道固定题中，当前版通过两题，候选版通过三题。候选版却把分享链接的有效期答成了「永久」，与帮助文档里的「7 天」冲突。
+
+| 修正前 · 通过 3 题 | 重新核验 · 通过 4 题 |
+| :---: | :---: |
+| ![候选版回答永久有效，规则指出缺少 7 天并命中禁用词](docs/before.png) | ![将有效期改为 7 天后，候选版通过这道题的检查](docs/after.png) |
+
+在「回答对照」里把 B 版改成「链接创建 7 天后失效」，点击「重新核验」。退步项从 1 项变成 0 项。你可以继续核对用户反馈和产品原文，写下上线建议，再导出 Markdown 报告。[这个练习](review/)使用虚构资料，分数只反映四道题的关键词检查结果。
 
 ## 更多作品
 
-- **[小记 · 上线评审](https://zj57.github.io/review/)**　从反馈主题和帮助资料出发，对照两版回答，修改退步项并重新核验，最后保存草稿或导出评审。使用虚构的会议助手案例，所有计算均在浏览器完成。[使用说明与代码](review/)
-- **[造景 · 商品图工作台](https://zj57.github.io/zaojing-product-agent/)**　比较同一台咖啡机在两种场景下的生成效果。[运行说明](https://github.com/zj57/zaojing-product-agent)
-- **[AI Matrix](https://zj57.github.io/ai-matrix/)**　用六页提案展示多助手的任务分派、执行和复核方式。[提案代码](https://github.com/zj57/ai-matrix)
-- **[描形 · 图片转 SVG](https://zj57.github.io/trace/)**　拖动分隔线检查描摹细节，逐层换色后下载 SVG。可将颜色带入色谱。[运行说明和源码](trace/)
-- **[色谱 · 界面配色](https://zj57.github.io/palette/)**　锁定或修改五个界面颜色，预览旅行专栏，检查对比度并导出 CSS 变量。[运行说明和源码](palette/)
+- **[造景](https://zj57.github.io/zaojing-product-agent/)**　拖动分隔线，检查同一台咖啡机在棚拍和户外场景中的细节。[工作台源码](https://github.com/zj57/zaojing-product-agent)
+- **[AI Matrix](https://zj57.github.io/ai-matrix/)**　浏览六页协作提案，按主题查找七篇学习笔记。[提案源码](https://github.com/zj57/ai-matrix)
+- **[描形](https://zj57.github.io/trace/) 与 [色谱](https://zj57.github.io/palette/)**　把图片转成 SVG，按图层换色，再把色板带到界面预览里，检查对比度、导出 CSS 变量。
 
 ## 其他入口
 
-[Launch Kit 产品工作台](https://github.com/zj57/zjt1) 可用于整理需求、阶段验收与交付。[工具归档](https://zj57.github.io/tools/) 保留独立的访谈、需求、展示、制卡和评测页面及旧链接。[工具使用说明](tools/)
+[Launch Kit 产品工作台](https://github.com/zj57/zjt1) 用于整理需求、阶段验收和交付。[工具归档](https://zj57.github.io/tools/) 保留访谈、需求、展示、制卡和评测页面。[查看工具使用说明](tools/)
 
 ## 本地运行
 
-在仓库根目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 <http://127.0.0.1:8000/>。无需构建。首页星球和粒子环由 Canvas 实时绘制，支持拖动、方向键、空格及减少动态效果设置。首屏离开视口或切换到后台时暂停动画。首页的两张商品图由造景的在线作品页提供。
+静态站点无需构建。用 Python 3 在本机启动，打开 <http://127.0.0.1:8000/>。
 
-使用 Node.js 22 运行 `node --test review/*.test.mjs tools/cluster/*.test.mjs tools/lookup/*.test.mjs tools/compare/*.test.mjs trace/*.test.mjs palette/*.test.mjs lab/*/*.test.mjs`。不需要下载依赖。
+```sh
+git clone https://github.com/zj57/zj57.github.io.git
+cd zj57.github.io
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-描形和色谱使用 ES 模块，需通过上述 HTTP 地址打开。两页共享 `assets/chroma.js`、`assets/design.css`、`assets/design-icons.svg` 和站点标志。两页之间只传五个十六进制色值，图片不会发给服务器。各自的说明中列出了改造所用的源码与许可。
+<details>
+<summary>项目结构、数据存储与测试</summary>
 
-评审草稿在点击保存后留在当前浏览器。一页需求会自动保存草稿。共用设备上使用后请清除本地草稿，导出的报告请在分享前核对内容。
+- [首页](index.html) 的星环遵循系统的减少动态效果设置，离开首屏或切到后台时暂停。商品图片来自造景的公开站点。三个实验各自部署，旧的 [lab](lab/) 链接仍可访问。
+- [描形](trace/) 和 [色谱](palette/) 使用 ES 模块，共享 [颜色函数](assets/chroma.js)、[样式](assets/design.css) 和 [图标](assets/design-icons.svg)。两页之间只传五个色值，图片留在浏览器里。各自的目录中记录了算法来源和许可。
+- 小记在点击保存后将评审草稿留在当前浏览器。「一页需求」自动保存草稿。在共用设备上，使用完请清除本地草稿，分享报告前检查原文和个人信息。
+
+使用 Node.js 22 在仓库根目录运行测试，无需安装依赖。
+
+```sh
+node --test review/*.test.mjs tools/cluster/*.test.mjs \
+  tools/lookup/*.test.mjs tools/compare/*.test.mjs \
+  trace/*.test.mjs palette/*.test.mjs lab/*/*.test.mjs
+```
+
+</details>
+
+---
+
+[在线体验 ↗](https://zj57.github.io/)　·　[更多作品](https://zj57.github.io/#work)　·　[ZJ57](https://github.com/zj57)
