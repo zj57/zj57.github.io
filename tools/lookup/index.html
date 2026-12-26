@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>资料检索 · ZJ57</title>
+    <meta name="description" content="查找相关原文，判断资料是否足够回答问题。" />
+    <link rel="icon" href="../../assets/mark.svg" />
+    <link rel="stylesheet" href="../practice/base.css" />
+  </head>
+  <body class="lookup">
+    <header class="row">
+      <a class="logo" href="../../index.html#practice"><img src="../../assets/mark.svg" alt="" />ZJ57</a>
+      <nav aria-label="AI 产品练习">
+        <a href="../cluster/index.html">反馈聚类</a
+        ><a href="../lookup/index.html" aria-current="page">资料检索</a
+        ><a href="../compare/index.html">回答 A/B 评测</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero row">
+        <div>
+          <div class="eyebrow">AI 产品练习　 ·　02 / 03</div>
+          <h1>资料检索</h1>
+          <p>查找相关原文，判断资料是否足够回答问题。</p>
+        </div>
+        <svg viewBox="0 0 200 94" aria-hidden="true">
+          <g transform="rotate(-9 94 50)">
+            <rect width="101" height="72" x="31" y="12" fill="#dce3fc" stroke="#425ba9" rx="6" />
+            <path d="M44 29H118M44 42H89M44 55H105M44 68H74" stroke="#425ba9" stroke-width="3" />
+          </g>
+          <circle
+            cx="123"
+            cy="42"
+            r="26"
+            fill="#ffedc3"
+            fill-opacity=".75"
+            stroke="#212d34"
+            stroke-width="5"
+          />
+          <path d="M143 61L166 84" stroke="#212d34" stroke-width="9" stroke-linecap="round" />
+        </svg>
+      </section>
+      <div class="guide">
+        <b>试一试</b><span>问一句「导出的 PDF 可以加密吗？」，看看资料能否回答这个问题。</span>
+      </div>
+      <div class="work">
+        <section class="panel source">
+          <div class="row">
+            <h2>知识库</h2>
+            <button id="pick" class="link">导入文本</button>
+          </div>
+          <label class="tip" for="raw">每行一段。可用「标题｜正文」格式，最多 500 段</label>
+          <textarea id="raw" class="raw" rows="12" maxlength="80000"></textarea>
+          <p class="tip" id="linecount"></p>
+          <button class="secondary" id="bench">跑一遍 7 道示例题</button>
+          <p class="tip">使用内置资料和固定题目检验排序与无结果处理，不会改动你的资料。</p>
+          <input type="file" id="file" accept=".txt,.md" hidden />
+          <div class="footrow row">
+            <button class="link" id="sample">恢复示例</button><small>仅在本页处理</small>
+          </div>
+        </section>
+        <section class="panel outcome" id="output" aria-label="结果">
+          <h2><label for="query">提个问题</label></h2>
+          <form id="question">
+            <input
+              id="query"
+              type="search"
+              maxlength="180"
+              required
+              placeholder="想从资料里查什么？"
+            /><button class="primary" id="run">检索</button>
+          </form>
+          <div class="pills" id="prompts"></div>
+          <div id="results"></div>
+          <p class="tip">采用本地关键词检索。相关度只用于排序，引用前请核对原文。</p>
+          <div id="benchmark"></div>
+          <div class="footrow row">
+            <button class="link" id="copy">复制结果</button
+            ><button id="export" class="secondary">导出报告 ↓</button>
+          </div>
+        </section>
+      </div>
+      <p class="note">
+        示例来自虚构的会议笔记产品「小记」。无需账号，不调用在线模型。离开页面前请导出需要保留的内容。
+      </p>
+    </main>
+    <footer class="row">
+      <a href="https://github.com/zj57/zj57.github.io/tree/main/tools/lookup#readme"
+        >方法、来源与代码 ↗</a
+      ><a href="../compare/index.html">下一项 · 回答 A/B 评测 →</a>
+    </footer>
+    <div id="notice" role="status"></div>
+    <script src="../common.js"></script>
+    <script src="../practice/helper.js"></script>
+    <script src="minisearch.min.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
