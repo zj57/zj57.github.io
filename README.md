@@ -4,11 +4,11 @@
 
 ## AI 实验室
 
-三项实验在浏览器本地运行，不需要模型服务或 API 密钥。每个目录都包含可修改的 JavaScript、运行说明、上游版本与许可。
+三项实验在浏览器本地运行，不需要模型服务或 API 密钥。三个项目各有独立仓库和体验页。原有 `lab/` 目录保留，旧链接仍可打开。
 
-- **[界线 · 神经网络实验室](https://zj57.github.io/lab/neural/)**　在画布上编辑样本，调节隐藏层和学习率，对照训练损失与测试准确率。[源码](lab/neural/)
-- **[寻径 · 仓储路径规划](https://zj57.github.io/lab/route/)**　训练 Q-learning 策略，回放机器人路线，与独立计算的最低成本方案对比。[源码](lab/route/)
-- **[分流 · 智能工单台](https://zj57.github.io/lab/inbox/)**　批量分类中文工单，人工复核和纠正样本，检查混淆矩阵，导出 CSV。[源码](lab/inbox/)
+- **[界线 · 神经网络实验室](https://zj57.github.io/neural-boundary/)**　在画布上编辑样本，调节隐藏层和学习率，对照训练损失与测试准确率。[独立仓库](https://github.com/zj57/neural-boundary)
+- **[寻径 · 仓储路径规划](https://zj57.github.io/warehouse-q-learning/)**　训练 Q-learning 策略，回放机器人路线，与独立计算的最低成本方案对比。[独立仓库](https://github.com/zj57/warehouse-q-learning)
+- **[分流 · 智能工单台](https://zj57.github.io/ticket-triage/)**　批量分类中文工单，人工复核和纠正样本，检查混淆矩阵，导出 CSV。[独立仓库](https://github.com/zj57/ticket-triage)
 
 ## 更多作品
 
