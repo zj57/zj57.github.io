@@ -66,7 +66,6 @@
     c.fillStyle = g
     c.fillRect(-r * 2, -r * 2, r * 4, r * 4)
     c.globalCompositeOperation = 'lighter'
-    const colors = ['#4381ef','#32adff','#54e9ff','#7ae7ff','#a2faff','#6d7eff','#a070f8','#ae99ff']
     // Surface samples follow rippled latitude lines. The projected horizon
     // concentrates dots on the rim, while a slow wave changes their brightness.
     const rows = r < 110 ? 103 : 151
@@ -81,7 +80,7 @@
         const x = sin(lon) * cos(b), y = sin(b), z = cos(lon) * cos(b)
         const energy = (1 - z) ** 3 + 0.15 + 0.72 * ((wave + 1) / 2) ** 3
         c.globalAlpha = Math.min(1, energy * (0.32 + rand() * 0.48) * (1 - y * 0.4))
-        c.fillStyle = colors[Math.floor(x + y * 0.5 < -0.02 ? 1 + rand() * 4 : rand() * 3 + 5)]
+        c.fillStyle = surfaceColor(x,y,rand())
         const size = surfaceGrain(rand(),z)
         c.fillRect(x * r, y * r, size, size)
       }
@@ -138,6 +137,10 @@
   function surfaceGrain(random,z) {
     return (.22+random*.93+.55*(1-z))*Math.max(.72,r/158)
   }
+  const palette = ['#32adff','#54e9ff','#7ae7ff','#a2faff','#6d7eff','#a070f8','#ae99ff']
+  function surfaceColor(x,y,shade) {
+    return palette[Math.floor(x+y*.5 < -.02 ? shade*4 : 4+shade*3)]
+  }
   // Sample the relief once for positions and light. Only free particles
   // enter the visible canvas, including the irises and the panel seams.
   const guide = new Image()
@@ -150,7 +153,7 @@
   const ions = Array.from({length:520}, () => ({
     x: Math.random(), edge: Math.random() < .5 ? -1 : 1, speed: between(.13,.37),
     spread: Math.random()**2, phase: between(0,tau), size: between(.26,1.34),
-    color: ['#5cfdff','#4bceff','#9984ff','#edffff'][Math.floor(Math.random()*4)]
+    color: palette[Math.floor(Math.random()*palette.length)]
   }))
   // The foreshortened eye is lower and slightly smaller than the near eye.
   const eyes = [[11,-23,7.8],[-63,-8,6.55]]
@@ -163,11 +166,12 @@
     source.width = source.height = 1
     let state = 78659
     const rng = () => ((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
-    const add = (x,y,light,color,iris=false) => {
+    const add = (x,y,light,shade,iris=false) => {
       const d0 = Math.hypot(x-eyes[0][0],y-eyes[0][1])
       const d1 = Math.hypot(x-eyes[1][0],y-eyes[1][1])
       if(!iris && (d0<9 || d1<7.6)) return
       const z = sqrt(Math.max(0,1-(x*x+y*y)/(145*145)))
+      const color = surfaceColor(x/145,y/145,shade)
       // Surface depth separates the bridge, recessed sockets and cheek.
       const depth = z + .2*Math.exp(-((x+45)**2/140 + (y-14)**2/900))
         - .17*Math.exp(-(Math.min(d0,d1)**2)/260)
@@ -189,13 +193,11 @@
         Math.abs(data[k+1-12*n]-data[k+1+12*n]))/190
       const weight=Math.min(1,light*.87+edge*.79)
       if(weight<.08 && rng()>.24) continue
-      const warm=data[k]>data[k+2]+40
-      const color=warm ? '#ffc46a' : weight>.72 ? '#c4fbff'
-        : rng()<.18 ? '#8a9cff' : weight>.32 ? '#55deff' : '#409dff'
+      const shade=weight>.72 || data[k]>data[k+2]+40 ? .95 : rng()
       const flux=(.21+weight*1.19)*data[k+3]/255
-      add(x,y,flux,color)
+      add(x,y,flux,shade)
       if(weight>.29 && rng()<weight+.21){
-        add(x+(rng()-.5)*1.48,y+(rng()-.5)*1.48,flux*.83,color)
+        add(x+(rng()-.5)*1.48,y+(rng()-.5)*1.48,flux*.83,shade)
       }
     }
     // Sparse mechanical accents are sampled as discrete emitters. Coordinates
@@ -208,7 +210,7 @@
         while(left<length){
           const u=left/length
           add((x+u*dx-903)*.237,(y+u*dy-842)*.237,
-            light*(.75+.36*rng()),rng()<.6 ? '#87efff':'#c2faff')
+            light*(.75+.36*rng()),rng())
           left+=spacing*.32
         }
         left-=length
@@ -234,22 +236,21 @@
       for(let j=0;j<count;j++){
         const a=j*tau/count
         add(104+.162*ring*cos(a),-58+.237*ring*sin(a)+.06*ring*cos(a),
-           .66+rng()*.31,'#83cfff')
+            .66+rng()*.31,j/count)
       }
     }
-    // Rotating amber grains surround an open pupil, with no filled disc.
+    // The iris is a denser swirl of the same grains around an open pupil.
     for(const [ex,ey,radius] of eyes){
       for(const f of [.44,.56,.69,.82,.95,1.02]){
         const count=Math.round(tau*radius*f/.63)
         for(let j=0;j<count;j++){
           const a=tau*(j+.21*rng())/count+f*6
           const rr=radius*(f+.045*(rng()-.5))
-          const col=f<.52 ? '#ffdf78' : f<.82 ? '#ff8807' : '#ffbd21'
-          add(ex+cos(a)*rr,ey+sin(a)*rr,1.16,col,true)
+          add(ex+cos(a)*rr,ey+sin(a)*rr,1.16,j/count,true)
         }
       }
       for(let i=0;i<8;i++){
-        add(ex-.21*radius+rng()-.5,ey-.42*radius+rng()-.5,1,'#fffef1',true)
+        add(ex-.21*radius+rng()-.5,ey-.42*radius+rng()-.5,1,.95,true)
       }
     }
   }
