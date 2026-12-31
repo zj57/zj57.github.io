@@ -79,7 +79,7 @@ canvas:active { cursor: grabbing; }
 .filter button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
 .filter button[aria-pressed="true"]::after { content: ""; position: absolute; height: 2px; bottom: 1px; background: var(--aqua); inset-inline: 0; }
 .collection { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(22px,2.2vw,36px); margin-bottom: clamp(44px,5.2vw,76px); }
-#studio { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#studio { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .piece { position: relative; min-width: 0; }
 .piece > a:first-child { display: grid; align-items: start; grid-template-columns: minmax(0,1fr) auto; gap: 18px 16px; border-radius: 14px 14px 0 0; }
 .collection:not(#work) .caption { grid-column: 1/-1; grid-row: 2; }
@@ -160,6 +160,7 @@ figcaption { color: #c6d0e0; margin: 16px 0 6px; line-height: 1.8; font-size: 15
   .controls { right: 6%; }
   .hero { min-height: 426px; }
   .collection { gap: 20px; }
+  #studio { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #studio h3 span { margin-left: 4px; }
   #studio h3 { font-size: 20px; }
 }
