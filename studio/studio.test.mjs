@@ -9,11 +9,17 @@ import * as desk from './logic/desk.mjs'
 import * as story from './logic/story.mjs'
 import * as map from './logic/map.mjs'
 
-test('Each gallery link opens a known app, unknown routes fall back to the garden', () => {
+test('Each gallery link opens a known app, unknown routes fall back to the service desk', () => {
   const page = readFileSync(new URL('../index.html', import.meta.url),'utf8')
   const links = [...page.matchAll(/href="studio\/(\?app=[a-z]+)"/g)]
   assert.deepEqual(links.map(link => parseRoute(link[1]).app), APP_IDS)
-  assert.equal(parseRoute('?app=unknown').app, 'bud')
+  assert.deepEqual(APP_IDS, ['desk', 'story', 'map'])
+  for (const id of ['unknown', 'bud', 'care', 'lens']) {
+    const route = parseRoute('?app=' + id)
+    assert.equal(route.app, 'desk')
+    assert.equal(route.fallback, true)
+    assert.ok(!map.getNode(id))
+  }
 })
 
 test('One archive entry per observation and one task per plant and day', () => {
@@ -74,12 +80,18 @@ test('Export preserves edited paragraphs across chapters', () => {
   assert.ok(!story.exportMarkdown(story.resetStory()).includes('涨潮之后'))
 })
 
-test('The project graph has working neighbors and plant search', () => {
-  assert.equal(new Set(map.NODES.map(n=>n.id)).size,12)
+test('The project graph has working neighbors and no retired nodes', () => {
+  assert.equal(new Set(map.NODES.map(n=>n.id)).size,9)
+  for (const {from,to} of map.EDGES) {
+    assert.ok(map.getNode(from))
+    assert.ok(map.getNode(to))
+  }
+  assert.equal(map.createInitialState().selectedId,'desk')
   for(const node of map.NODES){
     assert.match(node.href,/^(\?app=|\.\.\/)/)
     assert.ok(map.neighborsOf(node.id).length>0)
   }
-  assert.deepEqual(map.filteredNodes(map.setQuery(map.createInitialState(),'植物')).map(n=>n.id).sort(),['bud','lens'])
+  assert.deepEqual(map.filteredNodes(map.setQuery(map.createInitialState(),'植物')).map(n=>n.id).sort(),[])
+  assert.deepEqual(map.filteredNodes(map.setQuery(map.createInitialState(),'工单')).map(n=>n.id).sort(),['desk','ticket'])
 })
 

@@ -133,6 +133,110 @@
       c.fillRect(cos(a)*d,sin(a)*d*0.36+scatter,s,s)
     }
   }
+  // The contour cloud stays in face space. Only the light travelling over it moves.
+  const relief = new Image()
+  const faceLayer = document.createElement('canvas')
+  const faceContext = faceLayer.getContext('2d')
+  const band = document.createElement('canvas')
+  const pigment = band.getContext('2d')
+  const between = (a,b) => a + (b-a) * Math.random()
+  const soft = n => (n = Math.min(1, Math.max(0, n)), n*n*(3-2*n))
+  const lights = Array.from({ length: 440 }, () => ({
+    u: Math.random(), v: between(-1, 1), w: between(.15,.42),
+    size: between(.23,1.06), phase: between(0,tau), hue: Math.random()
+  }))
+  let onEye = false, eye = Math.random()<.5 ? -1 : 1, wave, lastFocus
+  function newWave(first) {
+    onEye = !onEye
+    let focus
+    if (onEye) {
+      eye = -eye
+      focus = [eye * 48, -24]
+    } else {
+      const targets = [[-8,10], [8,35], [-21,65], [21,65], [eye*49,-46], [-eye*56,7]]
+      let i
+      do { i = Math.floor(Math.random()*targets.length) } while (i === lastFocus)
+      lastFocus = i
+      focus = targets[i]
+    }
+    const duration = between(2.55,3.55)
+    wave = {
+      start:time-(first ? duration*.45 : 0), duration, x:focus[0]+between(-4,4), y:focus[1]+between(-2,2),
+      angle: between(-.66,.66), bend:between(-.38,.38), sign:Math.random()<.5?-1:1,
+      sx:between(.86,1.07), sy:between(.84,1.09), phase:between(0,tau)
+    }
+  }
+  function buildBand() {
+    // A feathered, corrugated footprint has no straight scanning edge.
+    band.width=360
+    band.height=216
+    const data=pigment.createImageData(band.width, band.height)
+    for(let j=0;j<216;j++) for(let i=0;i<360;i++){
+      const x=(i-180)/2, y=(j-108)/2
+      const d=y-4.6*sin(.061*x)-1.6*sin(.132*x)
+      const ay=34+3.5*sin(x*.102+1)-1.7*sin(.175*x)
+      const q=sqrt((x/74)**2+(d/ay)**2)
+      const k=4*(j*360+i)
+      data.data[k]=data.data[k+1]=data.data[k+2]=255
+      data.data[k+3]=Math.round(255*(1-soft((q-.43)/.57)))
+    }
+    pigment.putImageData(data,0,0)
+  }
+  function drawTide() {
+    if (!relief.naturalWidth) return
+    if (!wave || time>=wave.start+wave.duration) newWave(!wave)
+    const u=(time-wave.start)/wave.duration, t=u*2-1
+    // The crest lingers briefly around the landmark, then quickly washes away.
+    const travel=wave.sign*(43*t+49*t*t*t)
+    const pitch=wave.angle+.12*sin(3*t)
+    const x=wave.x+travel*cos(pitch)-wave.bend*travel*sin(pitch)
+    const y=wave.y+travel*sin(pitch)+wave.bend*travel*cos(pitch)+4*sin(4*t)
+    const alpha=soft(u/.23)*soft((1-u)/.23)
+    const w=faceLayer.width, f=faceContext
+    f.setTransform(1,0,0,1,0,0)
+    f.clearRect(0,0,w,w)
+    f.globalCompositeOperation='source-over'
+    f.drawImage(relief,0,0,w,w)
+    f.translate(w/2,w/2)
+    f.scale(w/290,w/290)
+    f.translate(x,y)
+    f.rotate(pitch)
+    f.scale(wave.sx,wave.sy)
+    f.globalCompositeOperation='destination-in'
+    f.drawImage(band,-90,-54,180,108)
+    ctx.save()
+    ctx.translate(cx,cy)
+    ctx.scale(r/145,r/145)
+    ctx.rotate(tilt*.065+.012*sin(.6*time))
+    ctx.beginPath()
+    ctx.arc(0,0,141,0,tau)
+    ctx.clip()
+    ctx.globalAlpha=alpha
+    ctx.drawImage(faceLayer,-145,-145,290,290)
+    ctx.translate(x,y)
+    ctx.rotate(pitch)
+    ctx.scale(wave.sx,wave.sy)
+    ctx.globalCompositeOperation='lighter'
+    const a=wave.phase-time*wave.sign*1.8
+    // Each ion follows a moving wavefront. Keep the pupil clear between the crests.
+    for(const p of lights){
+      const b=((p.u+time*p.w*wave.sign)%1+1)%1
+      const h=b*2-1
+      const dx=h*113
+      const edge=sin(PI*b)
+      const dy=(p.v>0?1:-1)*(20+Math.abs(p.v)**2*16)+
+          6.1*sin(.057*dx+a+p.v*.6)+3.5*sin(.097*dx+a*.7)+p.v*3
+      const s=p.size*(.92+.36*sin(time*3+p.phase))
+      ctx.globalAlpha=alpha*edge*(.2+.7*(1-Math.abs(p.v)))
+      ctx.fillStyle=p.hue<.32?'#f0ffff':p.hue<.66?'#40efff':'#aa90ff'
+      ctx.fillRect(dx,dy,s*1.74,s)
+    }
+    ctx.restore()
+  }
+  buildBand()
+  relief.onload=()=>{ if(width && height) render() }
+  relief.src=new URL('./relief.webp?v=2',document.currentScript.src).href
+
   function render() {
     if (!width || !height) return
     ctx.setTransform(dpr,0,0,dpr,0,0)
@@ -155,6 +259,10 @@
     ctx.rotate(0.65 + spin + time * 0.038)
     ctx.drawImage(planet,-r*1.75,-r*1.75,r*3.5,r*3.5)
     ctx.restore()
+    ctx.setTransform(dpr,0,0,dpr,0,0)
+    drawTide()
+    ctx.translate(cx,cy)
+    ctx.rotate(tilt + sin(time * 0.22) * 0.029)
     side(true)
     ctx.globalCompositeOperation = 'lighter'
     for (const p of dust) {
@@ -187,6 +295,7 @@
     r = Math.min(width * (mobile ? 0.184 : 0.161), height * 0.282)
     cx = width * (mobile ? 0.5 : 0.547)
     cy = height * (mobile ? 0.48 : 0.49)
+    faceLayer.width = faceLayer.height = Math.min(696,Math.max(360,Math.ceil(2*r*dpr)))
     seed = 273
     stars = layer(width, height, buildStars)
     planet = layer(3.5*r,3.5*r,buildPlanet)
@@ -200,7 +309,7 @@
   function animate(now) {
     frame = 0
     if (now - last >= 32) {
-      time += Math.min(64, now - last) / 1000
+      time += Math.min(90, now - last) / 1000
       last = now
       render()
     }

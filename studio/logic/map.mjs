@@ -1,39 +1,6 @@
 // 作品星图纯逻辑，仅包含公开作品数据与三维投影、标签避让计算。
 export const NODES = [
   {
-    id: 'bud',
-    name: '新芽',
-    subtitle: '植物养护',
-    kind: 'interactive',
-    href: '?app=bud',
-    x: -0.9,
-    y: 0.55,
-    z: 0.35,
-    summary: '选择观察条件获得有规则依据的养护建议，并管理今日养护任务。'
-  },
-  {
-    id: 'care',
-    name: '轻记',
-    subtitle: '慢病管理',
-    kind: 'interactive',
-    href: '?app=care',
-    x: 0.15,
-    y: 0.82,
-    z: -0.42,
-    summary: '用虚构计划演示今日任务、午餐打卡与七日趋势的联动。'
-  },
-  {
-    id: 'lens',
-    name: '植鉴',
-    subtitle: '病害评测',
-    kind: 'interactive',
-    href: '?app=lens',
-    x: 1.05,
-    y: 0.42,
-    z: 0.2,
-    summary: '修改六份植物样例的预测标签，实时计算准确率、宏平均 F1 与混淆矩阵。'
-  },
-  {
     id: 'desk',
     name: '云帆 Work',
     subtitle: '报修协作',
@@ -135,16 +102,6 @@ export const NODES = [
 ];
 
 export const EDGES = [
-  { from: 'bud', to: 'lens', reason: '同属植物主题，新芽给养护建议，植鉴展示叶片病害样例' },
-  { from: 'bud', to: 'trace', reason: '新芽的植物插画采用矢量轮廓，描形可对比描摹前后细节' },
-  { from: 'bud', to: 'palette', reason: '新芽的叶色与界面配色都关注自然低饱和色' },
-  { from: 'bud', to: 'care', reason: '都以每日任务与完成反馈组织轻量操作' },
-  { from: 'lens', to: 'review', reason: '都把参考结果与示例输出并列，方便逐项复核' },
-  { from: 'lens', to: 'ticket', reason: '都用分类标签与人工纠正观察结果变化' },
-  { from: 'lens', to: 'palette', reason: '植鉴的标签与矩阵配色需要清晰对比度' },
-  { from: 'care', to: 'desk', reason: '都按状态推进任务，并保留可回看的操作记录' },
-  { from: 'care', to: 'palette', reason: '环形进度与七日趋势依赖清楚可读的配色' },
-  { from: 'care', to: 'review', reason: '都用虚构示例演示交互，并明确区分演示与真实' },
   { from: 'desk', to: 'ticket', reason: '云帆 Work 与分流都围绕工单流转与人工复核' },
   { from: 'desk', to: 'matrix', reason: '提交、处理、验收的角色分工可对照多助手协作提案' },
   { from: 'desk', to: 'warehouse', reason: '设备报修与仓储路径都关注状态流转与处理记录' },
@@ -173,7 +130,7 @@ export function getNode(id) {
 
 export function createInitialState() {
   return {
-    selectedId: 'bud',
+    selectedId: 'desk',
     query: '',
     yaw: VIEW_DEFAULTS.yaw,
     pitch: VIEW_DEFAULTS.pitch,

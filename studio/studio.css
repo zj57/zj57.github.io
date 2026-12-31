@@ -2981,7 +2981,7 @@ html {scroll-padding-top:128px}
 }
 @media(max-width:720px){
  .header-bar {min-height:56px}
- .app-nav {display:grid;grid-template-columns:repeat(6,auto);gap:2px;justify-items:stretch}
+ .app-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;justify-items:stretch}
  .app-nav a {font-size:12.5px; min-height:42px;padding:0 2px;justify-content:center;letter-spacing:0}
  .app-hero {padding:0}
  .app-hero h1 {font-size:24px}

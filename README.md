@@ -3,33 +3,29 @@
 <h1 align="center">ZJ57 · AI 产品作品集</h1>
 
 <p align="center">网站原作者　<a href="https://github.com/zj57"><strong>@zj57</strong></a></p>
-<p align="center">挑一个项目，试着处理一张工单，或给一盆植物安排今天的养护。</p>
+<p align="center">挑一个项目，试着处理一张工单，或给《雾港来信》续写一章。</p>
 <p align="center">
   <strong><a href="https://zj57.github.io/">在线体验 ↗</a></strong>
   &nbsp;·&nbsp; <a href="assets/orbit.js">星环源码</a>
   &nbsp;·&nbsp; <a href="#本地运行">本地运行</a>
 </p>
 
-[![作品集首页，左侧是 AI 实验室和设计工具入口，右侧是可以拖动的蓝紫色粒子星环。](docs/overview.jpg)](https://zj57.github.io/)
+[![作品集首页，左侧是交互作品和设计工具入口，右侧是可以拖动的蓝紫色粒子星环。](docs/overview.jpg)](https://zj57.github.io/)
 
 ## [交互作品](https://zj57.github.io/#studio)
 
 | 作品 | 试试看 |
 | --- | --- |
-| [新芽](https://zj57.github.io/studio/?app=bud) | 观察叶片和盆土，按规则生成养护建议，再到档案里跟进任务。 |
-| [轻记](https://zj57.github.io/studio/?app=care) | 记录一顿午餐，看看当天的完成环和一周趋势怎样联动。 |
-| [植鉴](https://zj57.github.io/studio/?app=lens) | 修正六条植物评测样例中的误判，比较准确率和宏平均 F1，导出 CSV。 |
 | [云帆 Work](https://zj57.github.io/studio/?app=desk) | 在员工和 IT 服务台之间切换，处理报修、退回和验收。 |
 | [故事工坊](https://zj57.github.io/studio/?app=story) | 编辑灵感与分章样稿，下载 Markdown 文稿。 |
 | [作品星图](https://zj57.github.io/studio/?app=map) | 拖动、搜索或选择节点，沿着项目之间的联系探索其他作品。 |
 
-这些[交互演示](studio/)使用虚构任务、原创样稿和示例预测。新芽按规则给出养护建议，轻记只演示打卡流程。植鉴展示四类标签的评测方法，六份样例的得分不代表模型表现。云帆 Work 不会提交真实工单。切换项目时保留编辑，刷新后恢复示例。需要保存的评测结果和文稿可以先导出。
+这些[交互演示](studio/)使用虚构工单和原创样稿。云帆 Work 不会提交真实工单。切换项目时保留编辑，刷新后恢复示例。需要保存的文稿可以先导出。
 
 ## AI 实验室
 
-首页的[粒子星环](assets/orbit.js)用 Canvas 实时绘制。拖动星环，或者选中它后按方向键旋转，按空格暂停。进入实验室后，三项实验都能在浏览器里运行，无需账号或 API 密钥。
+首页的[粒子星环](assets/orbit.js)用 Canvas 实时绘制。拖动星环，或者选中它后按方向键旋转，按空格暂停。进入实验室后，两项实验都能在浏览器里运行，无需账号或 API 密钥。
 
-- **[界线 · 神经网络](https://zj57.github.io/neural-boundary/)**　给双螺旋添几个点，观察分类边界如何移动。[源码](https://github.com/zj57/neural-boundary)
 - **[寻径 · 强化学习](https://zj57.github.io/warehouse-q-learning/)**　移动货架，比较机器人路线和最低成本路线。[源码](https://github.com/zj57/warehouse-q-learning)
 - **[分流 · 文本分类](https://zj57.github.io/ticket-triage/)**　改变人工复核阈值，查看哪些工单需要复核。[源码](https://github.com/zj57/ticket-triage)
 
@@ -66,7 +62,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 <details>
 <summary>项目结构、数据存储与测试</summary>
 
-- [首页](index.html) 的星环遵循系统的减少动态效果设置，离开首屏或切到后台时暂停。商品图片来自造景的公开站点。三个实验各自部署，旧的 [lab](lab/) 链接仍可访问。
+- [首页](index.html) 的星环遵循系统的减少动态效果设置，离开首屏或切到后台时暂停。商品图片来自造景的公开站点。寻径和分流分别独立部署。
 - [描形](trace/) 和 [色谱](palette/) 使用 ES 模块，共享 [颜色函数](assets/chroma.js)、[样式](assets/design.css) 和 [图标](assets/design-icons.svg)。两页之间只传五个色值，图片留在浏览器里。各自的目录中记录了算法来源和许可。
 - 小记在点击保存后将评审草稿留在当前浏览器。「一页需求」自动保存草稿。在共用设备上，使用完请清除本地草稿，分享报告前检查原文和个人信息。
 

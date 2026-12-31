@@ -183,12 +183,6 @@
   transform: translate(2px, -2px);
 }
 
-@media (max-width: 920px) {
-  #studio .studio-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 720px) {
   #studio .studio-gallery {
     grid-template-columns: minmax(0, 1fr);

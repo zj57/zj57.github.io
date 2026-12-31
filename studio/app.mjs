@@ -1,15 +1,9 @@
-import { APPS, getApp, normalizeApp, parseRoute, routeUrl } from './logic/registry.mjs';
-import { mount as mountBud } from './apps/bud.mjs';
-import { mount as mountCare } from './apps/care.mjs';
-import { mount as mountLens } from './apps/lens.mjs';
+import { APPS, getApp, normalizeApp, parseRoute, routeUrl } from './logic/registry.mjs?v=2';
 import { mount as mountDesk } from './apps/desk.mjs';
 import { mount as mountStory } from './apps/story.mjs';
-import { mount as mountMap } from './apps/map.mjs';
+import { mount as mountMap } from './apps/map.mjs?v=2';
 
 const VIEWS = {
-  bud: mountBud,
-  care: mountCare,
-  lens: mountLens,
   desk: mountDesk,
   story: mountStory,
   map: mountMap

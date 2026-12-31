@@ -7,13 +7,13 @@
     <title>ZJ57 · AI 产品作品集</title>
     <meta
       name="description"
-      content="ZJ57 的 AI 产品作品集。试用新芽、云帆 Work 和植物病害评测工具，探索 AI 实验与设计作品。"
+      content="ZJ57 的 AI 产品作品集。试用云帆 Work、故事工坊和作品星图，探索 AI 实验与设计工具。"
     />
     <link rel="icon" href="assets/signal.svg" />
-    <link rel="stylesheet" href="assets/site.css?v=6" />
-    <link rel="stylesheet" href="studio/gallery.css?v=1" />
+    <link rel="stylesheet" href="assets/site.css?v=7" />
+    <link rel="stylesheet" href="studio/gallery.css?v=2" />
     <link rel="stylesheet" href="studio/home.css" />
-    <script defer src="assets/orbit.js?v=6"></script>
+    <script defer src="assets/orbit.js?v=8"></script>
   </head>
   <body id="top">
     <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,14 +43,14 @@
             ><span></span>
             </h1>
             <h2>AI 产品设计与实践</h2>
-            <p>给绿萝安排养护，复核模型的判断，或跟进一张报修单。六个项目，打开就能试。</p>
+            <p>跟进一张报修单，续写一封来信，或转动星图探索作品之间的联系。</p>
             <div class="hero-links">
               <a class="cta" href="#studio">体验交互作品 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
               <a class="open" href="#design">设计工具 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
             </div>
           </div>
           <div class="visual">
-            <canvas id="knot" tabindex="0" role="img" aria-label="星球与粒子环，可拖动或用方向键调整角度，空格切换动画"></canvas>
+            <canvas id="knot" tabindex="0" role="img" aria-label="粒子潮汐掠过星球，局部显露眼睛和五官。可拖动或用方向键调整角度，空格切换动画"></canvas>
             <div class="controls" hidden>
               <span>拖动星环</span>
               <button type="button" id="motion" aria-label="暂停动画">
@@ -69,121 +69,6 @@
           <span lang="en">INTERACTIVE PROJECTS</span>
         </div>
         <div class="studio-gallery">
-          <a class="studio-card bud" href="studio/?app=bud" aria-label="打开新芽 植物养护">
-            <div class="studio-art" aria-hidden="true">
-              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="160" cy="180" rx="86" ry="9" fill="#0f241c" />
-                <ellipse cx="160" cy="180" rx="64" ry="6" fill="none" stroke="#3f9b63" stroke-width="1.5" opacity=".55" />
-                <ellipse cx="160" cy="180" rx="42" ry="4" fill="none" stroke="#7fe0a8" stroke-width="1.4" opacity=".45" />
-                <g fill="none" stroke="#5aa678" stroke-width="3" stroke-linecap="round">
-                  <path d="M160 154 C158 128 150 106 138 88" />
-                  <path d="M160 154 C163 124 176 102 194 86" />
-                  <path d="M160 154 C160 122 160 98 160 74" />
-                  <path d="M160 154 C146 144 128 138 108 134" />
-                  <path d="M160 154 C178 144 198 140 218 138" />
-                </g>
-                <g transform="translate(160 76)">
-                  <path d="M0 0 C-22 -6 -36 -30 -22 -50 C-12 -64 0 -54 3 -43 C9 -60 28 -56 31 -36 C34 -16 16 -3 0 0 Z" fill="#3f9b63" />
-                  <path d="M0 0 C2 -14 3 -30 4 -44" fill="none" stroke="#c8efba" stroke-width="2" stroke-linecap="round" />
-                  <path d="M2 -16 C-7 -24 -14 -31 -20 -37 M2 -27 C11 -35 19 -41 24 -46 M2 -35 C-3 -40 -7 -45 -10 -49" fill="none" stroke="#a9dea4" stroke-width="1.4" stroke-linecap="round" />
-                </g>
-                <g transform="translate(138 88) rotate(-32) scale(.8)">
-                  <path d="M0 0 C-22 -6 -36 -30 -22 -50 C-12 -64 0 -54 3 -43 C9 -60 28 -56 31 -36 C34 -16 16 -3 0 0 Z" fill="#48a66a" />
-                  <path d="M0 0 C2 -14 3 -30 4 -44" fill="none" stroke="#c8efba" stroke-width="2" stroke-linecap="round" />
-                  <path d="M2 -16 C-7 -24 -14 -31 -20 -37 M2 -27 C11 -35 19 -41 24 -46" fill="none" stroke="#a9dea4" stroke-width="1.4" stroke-linecap="round" />
-                </g>
-                <g transform="translate(194 86) rotate(34) scale(.82)">
-                  <path d="M0 0 C-22 -6 -36 -30 -22 -50 C-12 -64 0 -54 3 -43 C9 -60 28 -56 31 -36 C34 -16 16 -3 0 0 Z" fill="#3d9760" />
-                  <path d="M0 0 C2 -14 3 -30 4 -44" fill="none" stroke="#c8efba" stroke-width="2" stroke-linecap="round" />
-                  <path d="M2 -16 C-7 -24 -14 -31 -20 -37 M2 -27 C11 -35 19 -41 24 -46" fill="none" stroke="#a9dea4" stroke-width="1.4" stroke-linecap="round" />
-                </g>
-                <g transform="translate(108 134) rotate(-68) scale(.6)">
-                  <path d="M0 0 C-22 -6 -36 -30 -22 -50 C-12 -64 0 -54 3 -43 C9 -60 28 -56 31 -36 C34 -16 16 -3 0 0 Z" fill="#52ad71" />
-                  <path d="M0 0 C2 -14 3 -30 4 -44" fill="none" stroke="#c8efba" stroke-width="2" stroke-linecap="round" />
-                </g>
-                <g transform="translate(218 138) rotate(72) scale(.6)">
-                  <path d="M0 0 C-22 -6 -36 -30 -22 -50 C-12 -64 0 -54 3 -43 C9 -60 28 -56 31 -36 C34 -16 16 -3 0 0 Z" fill="#4aa36c" />
-                  <path d="M0 0 C2 -14 3 -30 4 -44" fill="none" stroke="#c8efba" stroke-width="2" stroke-linecap="round" />
-                </g>
-                <path d="M124 152 H196 L188 184 Q160 190 132 184 Z" fill="#c67a56" />
-                <path d="M124 152 H196 L194 162 H126 Z" fill="#e0a07c" />
-                <path d="M132 184 Q160 190 188 184" fill="none" stroke="#8d4f38" stroke-width="2" stroke-linecap="round" />
-                <circle cx="218" cy="58" r="2.2" fill="#8ee0aa" opacity=".75" />
-                <circle cx="86" cy="78" r="1.8" fill="#8ee0aa" opacity=".55" />
-              </svg>
-            </div>
-            <div class="studio-info">
-              <h3>新芽 <span>· 植物养护</span></h3>
-              <p>土壤太湿，叶片发黄。给这盆绿萝选一项今天的养护任务。</p>
-              <span class="studio-open">看养护建议 <svg class="studio-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
-            </div>
-          </a>
-      
-          <a class="studio-card care" href="studio/?app=care" aria-label="打开轻记 慢病管理">
-            <div class="studio-art" aria-hidden="true">
-              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                <g transform="translate(92 92) rotate(-90)">
-                  <circle r="40" fill="none" stroke="#17303a" stroke-width="11" />
-                  <circle r="40" fill="none" stroke="#7dd3fc" stroke-width="11" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="150.8" />
-                </g>
-                <text x="92" y="90" text-anchor="middle" font-size="21" font-weight="700" fill="#f4f7ff" font-family="Arial, sans-serif">2/5</text>
-                <text x="92" y="110" text-anchor="middle" font-size="10" fill="#8fa8b8" font-family="Arial, sans-serif">今日进度</text>
-                <g>
-                  <circle cx="164" cy="56" r="5" fill="#7dd3fc" />
-                  <rect x="178" y="52" width="88" height="8" rx="4" fill="#284655" />
-                  <circle cx="164" cy="78" r="5" fill="#7dd3fc" />
-                  <rect x="178" y="74" width="68" height="8" rx="4" fill="#284655" />
-                  <circle cx="164" cy="100" r="5" fill="none" stroke="#557888" stroke-width="1.6" />
-                  <rect x="178" y="96" width="80" height="8" rx="4" fill="#17303a" />
-                </g>
-                <g>
-                  <line x1="162" y1="168" x2="292" y2="168" stroke="#29424f" stroke-width="1" />
-                  <rect x="166" y="152" width="10" height="16" rx="3" fill="#2f697f" />
-                  <rect x="184" y="146" width="10" height="22" rx="3" fill="#2f697f" />
-                  <rect x="202" y="156" width="10" height="12" rx="3" fill="#2f697f" />
-                  <rect x="220" y="140" width="10" height="28" rx="3" fill="#2f697f" />
-                  <rect x="238" y="150" width="10" height="18" rx="3" fill="#2f697f" />
-                  <rect x="256" y="144" width="10" height="24" rx="3" fill="#2f697f" />
-                  <rect x="274" y="156" width="10" height="12" rx="3" fill="#7dd3fc" />
-                </g>
-                <path d="M168 128 H286" stroke="#162c36" stroke-width="1" />
-              </svg>
-            </div>
-            <div class="studio-info">
-              <h3>轻记 <span>· 慢病管理</span></h3>
-              <p>记下一顿午餐，看看今日进度和一周趋势如何变化。</p>
-              <span class="studio-open">试一次打卡 <svg class="studio-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
-            </div>
-          </a>
-      
-          <a class="studio-card lens" href="studio/?app=lens" aria-label="打开植鉴 病害评测">
-            <div class="studio-art" aria-hidden="true">
-              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                <path d="M32 44 V30 H46 M274 30 H288 V44 M32 156 V170 H46 M274 170 H288 V156" fill="none" stroke="#f6b86e" stroke-width="2" stroke-linecap="round" opacity=".55" />
-                <path d="M160 166 C138 148 120 116 126 86 C130 64 148 52 160 60 C172 52 190 64 194 86 C200 116 182 148 160 166 Z" fill="#24432f" />
-                <path d="M160 166 C138 148 120 116 126 86 C130 64 148 52 160 60 C172 52 190 64 194 86 C200 116 182 148 160 166 Z
-                  M140 96 C146 92 152 93 156 97 C150 102 143 102 140 96 Z
-                  M168 114 C174 110 180 111 184 115 C178 120 171 120 168 114 Z
-                  M146 124 C151 121 156 122 159 125 C154 129 148 129 146 124 Z" fill="#396b49" fill-rule="evenodd" />
-                <path d="M160 164 C160 130 160 100 160 66" fill="none" stroke="#a7d8a1" stroke-width="2" stroke-linecap="round" />
-                <path d="M160 96 C146 86 136 78 130 72 M160 112 C174 102 184 94 190 88 M160 132 C150 124 144 118 140 112" fill="none" stroke="#a7d8a1" stroke-width="1.5" stroke-linecap="round" opacity=".8" />
-                <path d="M184 72 C196 88 202 110 194 132 C188 148 176 158 168 163" fill="none" stroke="#ff7b70" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 5" opacity=".9" />
-                <ellipse cx="176" cy="104" rx="9" ry="7" transform="rotate(22 176 104)" fill="#b0623f" />
-                <ellipse cx="170" cy="132" rx="7" ry="5.5" transform="rotate(-14 170 132)" fill="#9c4a3c" />
-                <circle cx="176" cy="104" r="15" fill="none" stroke="#ff7b70" stroke-width="1.4" stroke-dasharray="4 4" opacity=".8" />
-                <rect x="30" y="42" width="78" height="21" rx="10.5" fill="#122033" stroke="#3b5a8c" />
-                <text x="69" y="56" text-anchor="middle" font-size="10.5" fill="#c6d6ff" font-family="Arial, sans-serif">参考 健康</text>
-                <rect x="30" y="69" width="88" height="21" rx="10.5" fill="#2a1e10" stroke="#8a5a24" />
-                <text x="74" y="83" text-anchor="middle" font-size="10.5" fill="#ffd39a" font-family="Arial, sans-serif">预测 叶斑病</text>
-              </svg>
-            </div>
-            <div class="studio-info">
-              <h3>植鉴 <span>· 病害评测</span></h3>
-              <p>找出六份样例中的两处误判，观察准确率和 F1 的变化。</p>
-              <span class="studio-open">复核样例 <svg class="studio-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
-            </div>
-          </a>
-      
           <a class="studio-card desk" href="studio/?app=desk" aria-label="打开云帆 Work 报修协作">
             <div class="studio-art" aria-hidden="true">
               <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
@@ -294,26 +179,12 @@
           <span lang="en">INTERACTIVE LAB</span>
         </div>
         <div class="features">
-          <article class="feature neural">
-            <a class="poster" href="https://zj57.github.io/neural-boundary/" aria-label="打开界线">
-              <img src="assets/neural.svg" alt="" width="500" height="295" />
-            </a>
-            <div class="detail">
-              <div class="label"><span>01</span> 神经网络</div>
-              <h3><a href="https://zj57.github.io/neural-boundary/">界线 <span>· 神经网络实验室</span></a></h3>
-              <p>在画布上添加样本，看分类边界如何改变。调节网络宽度和学习率，比较训练与测试结果。</p>
-              <div class="card-links">
-                <a href="https://zj57.github.io/neural-boundary/">开始训练 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-                <a href="https://github.com/zj57/neural-boundary" aria-label="查看界线源码">源码</a>
-              </div>
-            </div>
-          </article>
           <article class="feature route">
             <a class="poster" href="https://zj57.github.io/warehouse-q-learning/" aria-label="打开寻径">
               <img src="assets/route.svg" alt="" width="500" height="295" />
             </a>
             <div class="detail">
-              <div class="label"><span>02</span> 强化学习</div>
+              <div class="label"><span>01</span> 强化学习</div>
               <h3><a href="https://zj57.github.io/warehouse-q-learning/">寻径 <span>· 仓储路径规划</span></a></h3>
               <p>修改货架布局和拥堵区域，让机器人自己试路，再与最低成本路线对照。</p>
               <div class="card-links">
@@ -327,7 +198,7 @@
               <img src="assets/inbox.svg" alt="" width="500" height="295" />
             </a>
             <div class="detail">
-              <div class="label"><span>03</span> 自然语言处理</div>
+              <div class="label"><span>02</span> 自然语言处理</div>
               <h3><a href="https://zj57.github.io/ticket-triage/">分流 <span>· 智能工单台</span></a></h3>
               <p>批量整理中文工单，找出需要人工复核的消息。纠正一次分类，观察模型的判断如何变化。</p>
               <div class="card-links">
@@ -346,7 +217,7 @@
         <div class="gallery">
         <article class="project first">
           <div class="info">
-            <div class="category"><span>04</span>产品评测</div>
+            <div class="category"><span>03</span>产品评测</div>
             <h3><a href="review/index.html">小记 · 上线评审</a></h3>
             <p>新版通过率提高了，却答错了分享链接的有效期。对照用户反馈和产品原文，判断它能否上线。</p>
             <a href="review/index.html" class="open"
@@ -372,7 +243,7 @@
         </article>
         <article class="project">
           <div class="info">
-            <div class="category"><span>05</span>图像生成</div>
+            <div class="category"><span>04</span>图像生成</div>
             <h3><a href="https://zj57.github.io/zaojing-product-agent/">造景 · 商品图工作台</a></h3>
             <p>
               一张便携咖啡机照片，两种拍摄场景。拖动对比线，检查 AI 换景后机身、按键和金属质感有没有变。
@@ -404,7 +275,7 @@
         </article>
         <article class="project">
           <div class="info">
-            <div class="category"><span>06</span>多助手协作</div>
+            <div class="category"><span>05</span>多助手协作</div>
             <h3><a href="https://zj57.github.io/ai-matrix/">AI Matrix</a></h3>
             <p>把一个任务交给三个助手，谁来拆解、谁去执行、谁做检查？这份六页提案记录了我的分工方案。</p>
             <a href="https://zj57.github.io/ai-matrix/" class="open"
@@ -433,7 +304,7 @@
         </article>
         <article class="project" id="design">
           <div class="info">
-            <div class="category"><span>07</span>矢量图形</div>
+            <div class="category"><span>06</span>矢量图形</div>
             <h3><a href="trace/">描形 · 图片转 SVG</a></h3>
             <p>拖动分隔线，比较灯塔插画在描摹前后的细节。也可以放入自己的图片，调整轮廓、逐层换色，下载 SVG。</p>
             <a href="trace/" class="open"
@@ -448,7 +319,7 @@
         </article>
         <article class="project">
           <div class="info">
-            <div class="category"><span>08</span>界面设计</div>
+            <div class="category"><span>07</span>界面设计</div>
             <h3><a href="palette/">色谱 · 界面配色</a></h3>
             <p>锁住主色，给旅行专栏换一套配色。检查小字能不能看清，把调好的五种颜色复制成 CSS 变量。</p>
             <a href="palette/" class="open"

@@ -16,7 +16,7 @@ import {
   projectAll,
   placeLabels,
   getNode
-} from '../logic/map.mjs';
+} from '../logic/map.mjs?v=2';
 import { h, setChildren } from '../ui.mjs';
 
 const KIND_LABEL = { interactive: '交互作品', site: '公开站' };
@@ -122,7 +122,7 @@ export function mount(root) {
   function renderList() {
     const nodes = filteredNodes(state);
     if (!nodes.length) {
-      setChildren(listContainer, h('p', { class: 'empty-note', text: '没有匹配的作品，试试搜索 植物、工单、配色 或 故事' }));
+      setChildren(listContainer, h('p', { class: 'empty-note', text: '没有匹配的作品，试试搜索 报修、工单、配色 或 故事' }));
       return;
     }
     setChildren(
@@ -589,7 +589,7 @@ export function mount(root) {
           h('h1', { text: '顺着连线找作品' }),
           h('p', { class: 'lede', text: '拖动星图，选一个项目。亮起的连线会告诉你，它和其他作品有什么共同点。' })
         ),
-        h('div', { class: 'hero-note' }, h('span', { class: 'dot' }), h('span', { text: '12 个项目 · 3D 视图' }))
+        h('div', { class: 'hero-note' }, h('span', { class: 'dot' }), h('span', { text: `${NODES.length} 个项目 · 3D 视图` }))
       ),
       h('div', { class: 'map-layout' }, stage, side),
       statusLine
