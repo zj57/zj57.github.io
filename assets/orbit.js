@@ -133,110 +133,161 @@
       c.fillRect(cos(a)*d,sin(a)*d*0.36+scatter,s,s)
     }
   }
-  // The contour cloud stays in face space. Only the light travelling over it moves.
-  const relief = new Image()
-  const faceLayer = document.createElement('canvas')
-  const faceContext = faceLayer.getContext('2d')
-  const band = document.createElement('canvas')
-  const pigment = band.getContext('2d')
-  const between = (a,b) => a + (b-a) * Math.random()
-  const soft = n => (n = Math.min(1, Math.max(0, n)), n*n*(3-2*n))
-  const lights = Array.from({ length: 440 }, () => ({
-    u: Math.random(), v: between(-1, 1), w: between(.15,.42),
-    size: between(.23,1.06), phase: between(0,tau), hue: Math.random()
-  }))
-  let onEye = false, eye = Math.random()<.5 ? -1 : 1, wave, lastFocus
-  function newWave(first) {
-    onEye = !onEye
-    let focus
-    if (onEye) {
-      eye = -eye
-      focus = [eye * 48, -24]
-    } else {
-      const targets = [[-8,10], [8,35], [-21,65], [21,65], [eye*49,-46], [-eye*56,7]]
-      let i
-      do { i = Math.floor(Math.random()*targets.length) } while (i === lastFocus)
-      lastFocus = i
-      focus = targets[i]
-    }
-    const duration = between(2.55,3.55)
-    wave = {
-      start:time-(first ? duration*.45 : 0), duration, x:focus[0]+between(-4,4), y:focus[1]+between(-2,2),
-      angle: between(-.66,.66), bend:between(-.38,.38), sign:Math.random()<.5?-1:1,
-      sx:between(.86,1.07), sy:between(.84,1.09), phase:between(0,tau)
-    }
+  // A fixed mechanical shell is lit by one breaking wave at a time.
+  const shell = new Image()
+  const layer2d = () => document.createElement('canvas')
+  const plate = layer2d(), brush = layer2d(), shade = layer2d()
+  const field = plate.getContext('2d')
+  const between = (a,b) => a + (b-a)*Math.random()
+  const smooth = value => {
+    const v = Math.min(1,Math.max(0,value))
+    return v*v*(3-2*v)
   }
-  function buildBand() {
-    // A feathered, corrugated footprint has no straight scanning edge.
-    band.width=360
-    band.height=216
-    const data=pigment.createImageData(band.width, band.height)
-    for(let j=0;j<216;j++) for(let i=0;i<360;i++){
-      const x=(i-180)/2, y=(j-108)/2
-      const d=y-4.6*sin(.061*x)-1.6*sin(.132*x)
-      const ay=34+3.5*sin(x*.102+1)-1.7*sin(.175*x)
-      const q=sqrt((x/74)**2+(d/ay)**2)
-      const k=4*(j*360+i)
-      data.data[k]=data.data[k+1]=data.data[k+2]=255
-      data.data[k+3]=Math.round(255*(1-soft((q-.43)/.57)))
+  const ions = Array.from({length:520}, () => ({
+    x: Math.random(), edge: Math.random() < .5 ? -1 : 1, speed: between(.13,.37),
+    spread: Math.random()**2, phase: between(0,tau), size: between(.26,1.34),
+    color: ['#5cfdff','#4bceff','#9984ff','#edffff'][Math.floor(Math.random()*4)]
+  }))
+  // The footprint has a crest and a thin, feathered wake. It never exposes the whole helmet.
+  function makeBrush() {
+    const width=brush.width=480, height=brush.height=320
+    const c=brush.getContext('2d'), pixels=c.createImageData(width,height)
+    for(let j=0;j<height;j++) for(let i=0;i<width;i++){
+      const x=i/2-120, y=j/2-80
+      const fall=y-6*sin(.05*x)-2.2*sin(.11*x)
+      const span=57+5*cos(x*.071)+3*sin(.17*x)
+      const q=sqrt((x/102)**2 + (fall/span)**2)
+      const edge=sqrt((x/119)**2 + (fall/72)**2)
+      const k=4*(j*width+i)
+      pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255
+      const alpha=.86*(1-smooth((q-.35)/.62))+.14*(1-smooth((edge-.48)/.49))
+      // Break up the foam without flickering from frame to frame.
+      const grain=sin(i*57.71+j*2.37)*43758.5453
+      pixels.data[k+3]=Math.round(255*(alpha+1.1*alpha*(1-alpha)*(grain-Math.floor(grain)-.5)))
     }
-    pigment.putImageData(data,0,0)
+    c.putImageData(pixels,0,0)
+    shade.width=shade.height=144
+    const s=shade.getContext('2d')
+    const shadow=s.createRadialGradient(72,72,0,72,72,72)
+    shadow.addColorStop(0,'#000')
+    shadow.addColorStop(.38,'#000')
+    shadow.addColorStop(1,'transparent')
+    s.fillStyle=shadow
+    s.fillRect(0,0,144,144)
+  }
+  // Positions in the 290-unit planet projection. The two sockets are at
+  // different heights because the face is turned towards the left.
+  const eyes = [[11,-23],[-63,-8]]
+  const plates = [[24,-76],[51,12],[-22,77],[95,-53],[-47,25]]
+  let wave, nextEye=0, wasOptic=false, lastTarget=-1
+  const remaining=[]
+  function nextWave(start,first) {
+    const optic=first || !wasOptic
+    let x,y
+    if(optic){
+      x=eyes[nextEye][0]+(nextEye ? -2 : 10)
+      y=eyes[nextEye][1]
+      nextEye=1-nextEye
+    } else {
+      if(!remaining.length) remaining.push(...plates.keys())
+      let i
+      do { i=Math.floor(Math.random()*remaining.length) } while(remaining[i]===lastTarget)
+      lastTarget=remaining.splice(i,1)[0]
+      x=plates[lastTarget][0]
+      y=plates[lastTarget][1]
+    }
+    wasOptic=optic
+    const duration=between(2.7,3.5)
+    wave={
+      start:first ? start-duration*.50 : start, duration,
+      x:x+between(-3,3),y:y+between(-3,3),
+      angle: first ? -.23 : between(-.86,.86), bend:between(-.4,.4),
+      direction:first ? -1 : (Math.random()<.5 ? -1 : 1),
+      sx:between(.90,1.10),sy:first ? 1.10 : between(.91,1.08),phase:between(0,tau)
+    }
   }
   function drawTide() {
-    if (!relief.naturalWidth) return
-    if (!wave || time>=wave.start+wave.duration) newWave(!wave)
-    const u=(time-wave.start)/wave.duration, t=u*2-1
-    // The crest lingers briefly around the landmark, then quickly washes away.
-    const travel=wave.sign*(43*t+49*t*t*t)
-    const pitch=wave.angle+.12*sin(3*t)
-    const x=wave.x+travel*cos(pitch)-wave.bend*travel*sin(pitch)
-    const y=wave.y+travel*sin(pitch)+wave.bend*travel*cos(pitch)+4*sin(4*t)
-    const localWidth=wave.sx*(1-.46*soft((43-Math.abs(x))/38))
-    const alpha=soft(u/.23)*soft((1-u)/.23)
-    const w=faceLayer.width, f=faceContext
-    f.setTransform(1,0,0,1,0,0)
-    f.clearRect(0,0,w,w)
-    f.globalCompositeOperation='source-over'
-    f.drawImage(relief,0,0,w,w)
-    f.translate(w/2,w/2)
-    f.scale(w/290,w/290)
-    f.translate(x,y)
-    f.rotate(pitch)
-    f.scale(localWidth,wave.sy)
-    f.globalCompositeOperation='destination-in'
-    f.drawImage(band,-90,-54,180,108)
+    if (!shell.naturalWidth || !plate.width) return
+    if (!wave) nextWave(time,true)
+    while(time>=wave.start+wave.duration) nextWave(wave.start+wave.duration,false)
+    const u=(time-wave.start)/wave.duration, t=2*u-1
+    const along=wave.direction*(61*t+51*t*t*t)
+    const pitch=wave.angle+.16*sin(2.9*t)
+    const x=wave.x+along*(cos(pitch)-wave.bend*sin(pitch))
+    const y=wave.y+along*(sin(pitch)+wave.bend*cos(pitch))+6*sin(4*t)
+    const strength=smooth(u/.21)*smooth((1-u)/.21)
+    const breadth=wave.sx*(1-.45*smooth((49-Math.abs(x+26))/40)*smooth((72-Math.abs(y+16))/44))
+    const w=plate.width
+    field.setTransform(1,0,0,1,0,0)
+    field.clearRect(0,0,w,w)
+    field.globalCompositeOperation='source-over'
+    field.drawImage(shell,0,0,w,w)
+    // Fade the trailing socket before the leading one appears. The two
+    // transitions do not overlap, even for a wave travelling vertically.
+    field.globalCompositeOperation='destination-out'
+    for(const [ex,ey] of eyes){
+      field.globalAlpha=smooth((Math.abs(x-ex)-25)/12)
+      const s=w/290
+      if(field.globalAlpha) field.drawImage(shade,w/2+(ex-36)*s,w/2+(ey-36)*s,72*s,72*s)
+    }
+    field.globalAlpha=1
+    field.translate(w/2,w/2)
+    field.scale(w/290,w/290)
+    field.translate(x,y)
+    field.rotate(pitch)
+    field.scale(breadth,wave.sy)
+    field.globalCompositeOperation='destination-in'
+    field.drawImage(brush,-120,-80,240,160)
     ctx.save()
     ctx.translate(cx,cy)
     ctx.scale(r/145,r/145)
-    ctx.rotate(tilt*.065+.012*sin(.6*time))
+    ctx.rotate(tilt*.07+.014*sin(.61*time))
     ctx.beginPath()
     ctx.arc(0,0,141,0,tau)
     ctx.clip()
-    ctx.globalAlpha=alpha
-    ctx.drawImage(faceLayer,-145,-145,290,290)
+    ctx.globalAlpha=strength
+    ctx.drawImage(plate,-145,-145,290,290)
+    ctx.globalCompositeOperation='lighter'
     ctx.translate(x,y)
     ctx.rotate(pitch)
-    ctx.scale(localWidth,wave.sy)
-    ctx.globalCompositeOperation='lighter'
-    const a=wave.phase-time*wave.sign*1.8
-    // Each ion follows a moving wavefront. Keep the pupil clear between the crests.
-    for(const p of lights){
-      const b=((p.u+time*p.w*wave.sign)%1+1)%1
-      const h=b*2-1
-      const dx=h*113
-      const edge=sin(PI*b)
-      const dy=(p.v>0?1:-1)*(20+Math.abs(p.v)**2*16)+
-          6.1*sin(.057*dx+a+p.v*.6)+3.5*sin(.097*dx+a*.7)+p.v*3
-      const s=p.size*(.92+.36*sin(time*3+p.phase))
-      ctx.globalAlpha=alpha*edge*(.2+.7*(1-Math.abs(p.v)))
-      ctx.fillStyle=p.hue<.32?'#f0ffff':p.hue<.66?'#40efff':'#aa90ff'
-      ctx.fillRect(dx,dy,s*1.74,s)
+    const phase=wave.phase-time*wave.direction*1.65
+    const xcos=cos(pitch), ysin=sin(pitch)
+    const strand=ctx.createLinearGradient(-116,0,116,0)
+    strand.addColorStop(0,'#3982ff00')
+    strand.addColorStop(.3,'#69eaff')
+    strand.addColorStop(.55,'#b9faff')
+    strand.addColorStop(.75,'#917dff')
+    strand.addColorStop(1,'#9a65ff00')
+    ctx.strokeStyle=strand
+    for(let k=0;k<4;k++){
+      const sign=k%2 ? -1 : 1
+      ctx.lineWidth=k<2 ? 1.28 : .66
+      ctx.globalAlpha=strength*(k<2 ? .60 : .36)
+      ctx.beginPath()
+      for(let j=-116;j<=116;j+=2){
+        const y0=sign*(34+(k>1 ? 6:0))*wave.sy + 8.4*sin(.047*j+phase+k*.18)+4.5*sin(.09*j+phase*.7)
+        if(j===-116)ctx.moveTo(j,y0)
+        else ctx.lineTo(j,y0)
+      }
+      ctx.stroke()
+    }
+    // Fast grains trace the two ridges while slower charged particles drift behind.
+    for(const p of ions){
+      const b=((p.x+time*p.speed*wave.direction)%1+1)%1
+      const dx=(b*2-1)*127
+      const lift=sin(PI*b)
+      const dy=p.edge*(32+16*p.spread)*wave.sy+
+        8.4*sin(.047*dx+phase+p.spread)+4.5*sin(.09*dx+phase*.7)+p.spread*8*sin(p.phase+time)
+      const d=p.size*(.96+.32*sin(4*time+p.phase))
+      ctx.globalAlpha=strength*lift*(.86-.48*p.spread)*smooth((142-sqrt((x+dx*xcos-dy*ysin)**2+(y+dx*ysin+dy*xcos)**2))/20)
+      ctx.fillStyle=p.color
+      ctx.fillRect(dx,dy,2.04*d,d)
     }
     ctx.restore()
   }
-  buildBand()
-  relief.onload=()=>{ if(width && height) render() }
-  relief.src=new URL('./relief.webp?v=2',document.currentScript.src).href
+  makeBrush()
+  shell.onload=()=>{if(width && height) render()}
+  shell.src=new URL('./relief.webp?v=3',document.currentScript.src).href
 
   function render() {
     if (!width || !height) return
@@ -296,7 +347,7 @@
     r = Math.min(width * (mobile ? 0.184 : 0.161), height * 0.282)
     cx = width * (mobile ? 0.5 : 0.547)
     cy = height * (mobile ? 0.48 : 0.49)
-    faceLayer.width = faceLayer.height = Math.min(696,Math.max(360,Math.ceil(2*r*dpr)))
+    plate.width = plate.height = Math.min(696,Math.max(360,Math.ceil(2*r*dpr)))
     seed = 273
     stars = layer(width, height, buildStars)
     planet = layer(3.5*r,3.5*r,buildPlanet)
