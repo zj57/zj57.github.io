@@ -1,0 +1,41 @@
+/* The hero and existing lab share the site width with the new gallery. */
+#projects { margin-top: 44px; border-top:1px solid var(--edge) }
+#studio .studio-card { aspect-ratio:auto; background:#0d121e; border-radius:17px }
+#studio .studio-art { flex:0 0 auto; padding:0; aspect-ratio:2.12; background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--sa) 10%,var(--art-bg)),var(--art-bg)) }
+#studio .studio-art svg { width:100%; height:100% }
+#studio .studio-info { gap:9px; padding:clamp(18px,1.75vw,26px); flex:1 }
+#studio .studio-card h3 { font-size:clamp(21px,1.85vw,26px); letter-spacing:-.025em }
+#studio .studio-card h3 span { font-size:.72em; color:var(--sa); font-weight:500 }
+#studio .studio-card p { display:block; color:#b0bcd0; font-size:15px; line-height:1.75; overflow:visible; text-wrap:pretty }
+#studio .studio-open { font-size:14px; padding-top:8px; gap:9px }
+#studio .studio-arrow { width:16px; height:16px }
+@media(max-width:1020px){#studio .studio-card p {font-size:14px}}
+@media(max-width:720px) {
+  .lead {padding-top:32px}
+  .hero-links .open, .card-links a, .info .open {min-height:42px}
+  .hero-links {gap:20px}
+  .cta {gap:9px}
+  #studio .studio-card {border-radius:14px}
+  #studio .studio-art {flex:0 0 clamp(94px,29vw,160px);aspect-ratio:auto;min-width:0}
+  #studio .studio-art svg {width:121%;height:auto;max-width:none;flex-shrink:0}
+  #studio .studio-info {padding:15px 13px; gap:6px; min-width:0}
+  #studio .studio-card h3 {font-size:18px;line-height:1.4}
+  #studio .studio-card h3 span {font-size:13px;white-space:nowrap}
+  #studio .studio-card p {font-size:13px;line-height:1.6}
+  #studio .studio-open {font-size:13px; padding-top:1px}
+  #projects {margin-top:30px}
+}
+@media(max-width:490px){
+ nav {gap:14px}
+ nav a[href="#work"] {display:none}
+ .heading>span{font-size:9.5px;letter-spacing:.06em}
+}
+@media(max-width:365px){
+  nav {gap:9px;font-size:12px}
+  .repo {padding-inline:7px}
+  #studio .studio-card h3 {font-size:17px}
+  #studio .studio-card h3 span {font-size:12px}
+  #studio .studio-info {padding:12px 10px}
+  #studio .studio-art {flex-basis:84px}
+  .heading>span::before{display:none}
+}

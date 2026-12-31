@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#050a14" />
+    <title>ZJ57 · 交互作品</title>
+    <meta name="description" content="ZJ57 交互作品集，包含植物养护、慢病管理演示、病害评测、报修协作、故事工坊与作品星图六个离线交互项目。" />
+    <link rel="icon" href="../assets/signal.svg" />
+    <link rel="stylesheet" href="./studio.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">跳到主要内容</a>
+    <header class="studio-header">
+      <div class="header-bar">
+        <a class="brand" href="../#studio" aria-label="ZJ57 交互作品">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">ZJ57</span>
+          <span class="brand-sub">交互作品</span>
+        </a>
+        <div class="header-actions">
+          <a class="back-link" href="../#studio">返回作品集</a>
+          <button type="button" class="reset-btn" id="reset-app">重置示例</button>
+        </div>
+      </div>
+      <nav class="app-nav" aria-label="切换交互作品">
+        <a href="?app=bud" data-app="bud">新芽</a>
+        <a href="?app=care" data-app="care">轻记</a>
+        <a href="?app=lens" data-app="lens">植鉴</a>
+        <a href="?app=desk" data-app="desk">云帆 Work</a>
+        <a href="?app=story" data-app="story">故事工坊</a>
+        <a href="?app=map" data-app="map">作品星图</a>
+      </nav>
+    </header>
+    <main id="app" class="app-root" tabindex="-1"></main>
+    <footer class="studio-footer">
+      <span>ZJ57 · 交互作品</span>
+      <span>进度只保留在此页面，刷新后恢复示例。</span>
+    </footer>
+    <noscript>
+      <p class="noscript-note">此页面需要启用 JavaScript 才能体验交互。</p>
+    </noscript>
+  </body>
+</html>

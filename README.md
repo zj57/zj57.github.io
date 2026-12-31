@@ -3,7 +3,7 @@
 <h1 align="center">ZJ57 · AI 产品作品集</h1>
 
 <p align="center">网站原作者　<a href="https://github.com/zj57"><strong>@zj57</strong></a></p>
-<p align="center">拖动星环，挑一个实验，看看模型会怎样回应你的操作。</p>
+<p align="center">挑一个项目，试着处理一张工单，或给一盆植物安排今天的养护。</p>
 <p align="center">
   <strong><a href="https://zj57.github.io/">在线体验 ↗</a></strong>
   &nbsp;·&nbsp; <a href="assets/orbit.js">星环源码</a>
@@ -11,6 +11,19 @@
 </p>
 
 [![作品集首页，左侧是 AI 实验室和设计工具入口，右侧是可以拖动的蓝紫色粒子星环。](docs/overview.jpg)](https://zj57.github.io/)
+
+## [交互作品](https://zj57.github.io/#studio)
+
+| 作品 | 试试看 |
+| --- | --- |
+| [新芽](https://zj57.github.io/studio/?app=bud) | 观察叶片和盆土，按规则生成养护建议，再到档案里跟进任务。 |
+| [轻记](https://zj57.github.io/studio/?app=care) | 记录一顿午餐，看看当天的完成环和一周趋势怎样联动。 |
+| [植鉴](https://zj57.github.io/studio/?app=lens) | 修正六条植物评测样例中的误判，比较准确率和宏平均 F1，导出 CSV。 |
+| [云帆 Work](https://zj57.github.io/studio/?app=desk) | 在员工和 IT 服务台之间切换，处理报修、退回和验收。 |
+| [故事工坊](https://zj57.github.io/studio/?app=story) | 编辑灵感与分章样稿，下载 Markdown 文稿。 |
+| [作品星图](https://zj57.github.io/studio/?app=map) | 拖动、搜索或选择节点，沿着项目之间的联系探索其他作品。 |
+
+这些[交互演示](studio/)使用虚构任务、原创样稿和示例预测。新芽按规则给出养护建议，轻记只演示打卡流程。植鉴展示四类标签的评测方法，六份样例的得分不代表模型表现。云帆 Work 不会提交真实工单。切换项目时保留编辑，刷新后恢复示例。需要保存的评测结果和文稿可以先导出。
 
 ## AI 实验室
 
@@ -33,7 +46,7 @@
 ## 更多作品
 
 - **[造景](https://zj57.github.io/zaojing-product-agent/)**　拖动分隔线，检查同一台咖啡机在棚拍和户外场景中的细节。[工作台源码](https://github.com/zj57/zaojing-product-agent)
-- **[AI Matrix](https://zj57.github.io/ai-matrix/)**　浏览六页协作提案，按主题查找七篇学习笔记。[提案源码](https://github.com/zj57/ai-matrix)
+- **[AI Matrix](https://zj57.github.io/ai-matrix/)**　浏览六页协作提案，看看三个助手如何分工。[提案源码](https://github.com/zj57/ai-matrix)
 - **[描形](https://zj57.github.io/trace/) 与 [色谱](https://zj57.github.io/palette/)**　把图片转成 SVG，按图层换色，再把色板带到界面预览里，检查对比度、导出 CSS 变量。
 
 ## 其他入口
@@ -60,7 +73,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 使用 Node.js 22 在仓库根目录运行测试，无需安装依赖。
 
 ```sh
-node --test review/*.test.mjs tools/cluster/*.test.mjs \
+node --test studio/*.test.mjs review/*.test.mjs tools/cluster/*.test.mjs \
   tools/lookup/*.test.mjs tools/compare/*.test.mjs \
   trace/*.test.mjs palette/*.test.mjs lab/*/*.test.mjs
 ```
