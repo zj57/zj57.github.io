@@ -191,6 +191,7 @@
     const pitch=wave.angle+.12*sin(3*t)
     const x=wave.x+travel*cos(pitch)-wave.bend*travel*sin(pitch)
     const y=wave.y+travel*sin(pitch)+wave.bend*travel*cos(pitch)+4*sin(4*t)
+    const localWidth=wave.sx*(1-.46*soft((43-Math.abs(x))/38))
     const alpha=soft(u/.23)*soft((1-u)/.23)
     const w=faceLayer.width, f=faceContext
     f.setTransform(1,0,0,1,0,0)
@@ -201,7 +202,7 @@
     f.scale(w/290,w/290)
     f.translate(x,y)
     f.rotate(pitch)
-    f.scale(wave.sx,wave.sy)
+    f.scale(localWidth,wave.sy)
     f.globalCompositeOperation='destination-in'
     f.drawImage(band,-90,-54,180,108)
     ctx.save()
@@ -215,7 +216,7 @@
     ctx.drawImage(faceLayer,-145,-145,290,290)
     ctx.translate(x,y)
     ctx.rotate(pitch)
-    ctx.scale(wave.sx,wave.sy)
+    ctx.scale(localWidth,wave.sy)
     ctx.globalCompositeOperation='lighter'
     const a=wave.phase-time*wave.sign*1.8
     // Each ion follows a moving wavefront. Keep the pupil clear between the crests.
