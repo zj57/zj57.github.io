@@ -1,5 +1,5 @@
 import { css, generate, initial, repair, roles, threshold, tokens } from './model.js'
-import { contrast, decode, download, encode, labelColor, valid } from '../assets/chroma.js'
+import { contrast, decode, download, encode, labelColor, rgb, valid } from '../assets/chroma.js'
 
 const $ = id => document.getElementById(id)
 const past = []
@@ -80,6 +80,7 @@ function render() {
     swatch.style.background = c
     swatch.style.color = labelColor(c)
     picker.value = code.value = c
+    swatch.querySelector('.rgb').textContent = 'RGB  ' + rgb(c).join('  ')
     picker.title = '选择' + roles[i] + '颜色'
     lock.title = (locked[i] ? '解锁' : '锁定') + roles[i]
     lock.setAttribute('aria-label', lock.title)

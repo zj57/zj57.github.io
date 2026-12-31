@@ -1,9 +1,9 @@
 #swatches {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-radius: 17px;
+  border-radius: 15px;
   overflow: hidden;
-  margin: 0 0 22px;
+  margin:0 0 20px;
   outline: 1px solid #10191613;
   outline-offset: -1px;
 }
@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: clamp(180px, 16vw, 215px);
+  min-height:clamp(170px,15.4vw,212px);
   min-width: 0;
 }
 .swatch .row { gap: 6px; }
@@ -21,7 +21,7 @@
   min-height: 36px;
   min-width: 34px;
 }
-.swatch button { margin-right: -5px; }
+.swatch .lock { margin-right: -5px; }
 .edit {
   position: relative;
   display: flex;
@@ -39,6 +39,8 @@
   background: color-mix(in srgb, currentColor 15%, transparent);
 }
 .swatch :focus-visible, .edit:has(input:focus-visible) { outline: 2px solid; }
+.rgb { display:block; font:500 11px/1.5 var(--mono); white-space:pre; opacity:.82; letter-spacing:.01em; }
+.swatchCode { min-width:0; }
 .values { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .values input {
   width: 7.3ch;
@@ -47,11 +49,11 @@
   background: transparent;
   border: 0;
   border-radius: 3px;
-  font: 560 clamp(19px, 1.9vw, 27px)/1.3 var(--mono);
+  font: 560 clamp(18px,1.8vw,25px)/1.3 var(--mono);
   letter-spacing: -.047em;
 }
-.example { padding: 20px 22px 22px; display: flex; flex-direction: column; }
-.toolbar { margin-bottom: 15px; }
+.example { padding: 18px 22px 22px; display: flex; flex-direction: column; }
+.toolbar { margin-bottom:15px; flex-wrap:wrap; }
 .toolbar .actions { gap: 23px; }
 #trace { color: var(--green); font-weight: 600; }
 #card {
@@ -83,7 +85,7 @@ h3 { margin: 16px 0 9px; font-size: clamp(28px, 2.8vw, 42px); letter-spacing: -.
 }
 #next:hover { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--primary); }
 .cover { display: block; width: 100%; height: 100%; min-width: 0; align-self: center; }
-#ratings { margin: 10px 0 14px; }
+#ratings { margin: 1px 0 14px; }
 #ratings .row { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 #ratings strong {
   display: flex;
@@ -102,7 +104,8 @@ h3 { margin: 16px 0 9px; font-size: clamp(28px, 2.8vw, 42px); letter-spacing: -.
 #ratings .low::after { content: '偏低'; background: #fff0d8; color: #94420b; }
 #advice { margin-bottom: 20px; }
 .export { margin-top: auto; }
-.export button { flex: 1; font-size: 14px; padding-inline: 8px; }
+.export button { flex:1; font-size:14px; padding-inline:8px; }
+#fix:enabled { color:var(--blue); }
 #toast {
   position: fixed;
   bottom: 34px;
@@ -124,14 +127,16 @@ dialog textarea { width: 100%; height: 160px; padding: 10px; border: 1px solid v
 dialog button { margin-top: 12px; }
 @media(max-width: 1060px) {
   .swatch { padding: 13px; }
-  .example { padding: 16px; }
+  .example { padding:16px; }
+  .toolbar .actions { gap:13px; }
   #swatches { margin-bottom: 14px; }
 }
 @media(max-width: 850px) {
   .intro { flex-direction: column; align-items: start; }
-  .swatch { padding: 9px 12px; min-height: 155px; }
-  .values input { font-size: 16px; }
-  .swatch .icon { width: 16px; }
+  .swatch { padding: 9px; min-height: 155px; }
+  .values input { font-size:15px; }
+  .swatch .icon { width:16px; }
+  .rgb { font-size:10px; letter-spacing:-.025em; }
   .swatch button { min-width: 31px; }
 }
 @media(max-width: 680px) {
@@ -143,11 +148,14 @@ dialog button { margin-top: 12px; }
   .swatch .row { display: contents; }
   .swatch .lock { order: 2; margin: 0 -5px 0 4px; }
   .swatch button { min-height: 41px; min-width: 37px; }
-  .values { margin-left: auto; gap: 10px; }
+  .swatchCode { margin-left:auto; }
+  .rgb { font-size:10.5px; line-height:1.2; margin-top:-6px; padding-bottom:4px; pointer-events:none; }
+  .values { gap:7px; }
   .values input { font-size: 19px; }
   .example { padding: 12px; }
-  .toolbar { margin: 0 2px 10px; gap: 6px; }
-  .toolbar .actions { gap: 13px; }
+  .toolbar { margin:0 2px 10px; gap:6px; }
+  .toolbar .actions { gap:10px; }
+
   .toolbar h2 { font-size: 16px; }
   .toolbar .text { font-size: 12px; gap: 4px; }
   #card { min-height: 198px; }
@@ -159,5 +167,8 @@ dialog button { margin-top: 12px; }
 }
 @media(max-width: 370px) {
   .intro .btn, select { padding-inline: 7px; }
-  #undo .icon, #link .icon { display: none; }
+  #undo .icon, #link .icon { display:none; }
+  .values input { font-size:17px; }
+  .swatch { padding:0 10px; }
+  .values { gap:1px; }
 }

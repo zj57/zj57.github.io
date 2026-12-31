@@ -63,7 +63,7 @@
       button.textContent = story[i][0]
       button.setAttribute('aria-pressed', String(i === index))
     })
-    const url = 'assets/cases/' + file + '.png'
+    const url = 'assets/cases/' + file + '.png?v=3'
     image.alt = heading.textContent + ' · ' + label
     image.src = url
     dialog.querySelector('.enlarge').href = url

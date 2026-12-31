@@ -43,21 +43,25 @@ function paint() {
 }
 
 function swatches() {
+  $('layerCount').textContent = colors.length + ' 个图层'
   $('colors').replaceChildren(...colors.map((color, i) => {
     const label = document.createElement('label')
     const picker = document.createElement('input')
-    label.style.background = label.title = color
+    const value = document.createElement('span')
+    value.textContent = label.title = color
+    label.style.setProperty('--layer', color)
     picker.type = 'color'
     picker.value = color
     picker.setAttribute('aria-label', '修改图层 ' + (i + 1) + ' 的颜色')
     picker.oninput = () => {
       colors[i] = picker.value.toUpperCase()
-      label.style.background = label.title = colors[i]
+      value.textContent = label.title = colors[i]
+      label.style.setProperty('--layer', colors[i])
       customized = true
       if (mode === 'source') mode = 'svg'
       paint()
     }
-    label.append(picker)
+    label.append(picker, value)
     return label
   }))
   paint()
@@ -95,6 +99,7 @@ function convert(delay = 0) {
   result = blob = null
   $('stats').textContent = ''
   $('colors').replaceChildren()
+  $('layerCount').textContent = ''
   $('busy').hidden = false
   show()
   debounce = setTimeout(() => {
@@ -162,6 +167,23 @@ async function open(file) {
     if (!ready && request === fileRequest) $('busy').hidden = true
   }
 }
+
+// Keep the same canvas, range value and focus when expanding the comparison.
+const expand = $('expand')
+function fitPreview(full) {
+  $('preview').classList.toggle('expanded', full)
+  const label = full ? '退出放大预览' : '放大预览'
+  expand.setAttribute('aria-pressed', String(full))
+  expand.setAttribute('aria-label', label)
+  expand.title = label
+  expand.querySelector('use').setAttribute('href', '../assets/design-icons.svg#' + (full ? 'shrink' : 'expand'))
+  for (const node of document.querySelectorAll('header, .intro, aside, footer')) node.inert = full
+  if (!full) expand.focus()
+}
+expand.onclick = () => fitPreview(!$('preview').classList.contains('expanded'))
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('preview').classList.contains('expanded')) fitPreview(false)
+})
 
 $('view').onclick = event => {
   const choice = event.target.dataset.mode

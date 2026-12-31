@@ -1,11 +1,11 @@
 :root {
-  --night: #0a0d10;
-  --lime: #a2ff73;
-  --paper: #f8f6ee;
-  --ink: #18211e;
-  --muted: #535f59;
-  --line: #d7d9cf;
-  --green: #185738;
+  --night: #101c31;
+  --lime: #8ee6ff;
+  --paper: #f5f8fd;
+  --ink: #14233b;
+  --muted: #586a84;
+  --line: #d9e1ec;
+  --green: #2059bb;
   --warning: #a6361c;
   --mono: 'SFMono-Regular', Consolas, monospace;
   color: var(--paper);
@@ -60,15 +60,15 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid #39946b;
+  outline: 3px solid #548aeb;
   outline-offset: 3px;
 }
 .wrap {
-  width: min(1120px, 91%);
+  width: min(1220px, 91%);
   margin-inline: auto;
 }
 header {
-  border-bottom: 1px solid #252b30;
+  border-bottom: 1px solid #2b3b56;
   background: var(--night);
   position: sticky;
   z-index: 5;
@@ -88,7 +88,7 @@ footer {
   gap: 14px;
 }
 .bar {
-  height: 78px;
+  height: 64px;
 }
 .logo {
   font-size: 22px;
@@ -109,20 +109,20 @@ footer {
 }
 .dark {
   color: #eef1ed;
-  border-color: #40474a;
+  border-color: #506889;
 }
 .dark:hover {
-  background: #21272a;
+  background:#243857;
 }
 .accent {
   color: var(--night);
   background: var(--lime);
 }
 .accent:hover {
-  background: #c4ffa7;
+  background: #b5f3ff;
 }
 .hero {
-  padding: 58px 0 50px;
+  padding:38px 0 34px;
   gap: 32px;
 }
 .kicker {
@@ -153,7 +153,7 @@ h1 span {
   color: var(--lime);
 }
 .hero p {
-  color: #c1c8c6;
+  color: #c1cee0;
   font-size: 16px;
 }
 #metrics {
@@ -184,7 +184,7 @@ h1 span {
 .track {
   display: block;
   height: 15px;
-  background: #262d30;
+  background: #293b57;
   position: relative;
   overflow: hidden;
   border-radius: 2px;
@@ -224,10 +224,10 @@ nav a {
   display: flex;
   align-items: center;
   gap: 18px;
-  color: #bbc3c2;
+  color: #c3d0e4;
   font-size: 15px;
   padding: 14px 0;
-  border-bottom: 1px solid #293032;
+  border-bottom: 1px solid #2a3b55;
 }
 nav a span {
   font: 13px var(--mono);
@@ -280,7 +280,7 @@ section {
   scroll-margin-top: 78px;
 }
 section + section {
-  border-top: 1px solid #c8ccc1;
+  border-top: 1px solid #d8e0ed;
 }
 .sectionTitle {
   justify-content: flex-start;
@@ -289,7 +289,7 @@ section + section {
 }
 .sectionTitle span {
   font: 600 15px var(--mono);
-  color: #537366;
+  color: #476798;
 }
 h2 {
   font-size: clamp(23px, 2vw, 29px);
@@ -327,13 +327,13 @@ button small {
 .topics button:hover,
 #cases button:hover,
 #evidence button:hover {
-  border-color: #608066;
+  border-color: #588ad1;
 }
 .topics [aria-pressed='true'],
 #cases [aria-pressed='true'] {
-  color: #10240c;
+  color: #132849;
   background: var(--lime);
-  border-color: #91e066;
+  border-color: #6bccf3;
 }
 ol {
   list-style: none;
@@ -352,7 +352,7 @@ li {
 li:before {
   counter-increment: voices;
   content: counter(voices, decimal-leading-zero);
-  color: #69776e;
+  color: #617491;
   font: 12px/2.05 var(--mono);
 }
 label {
@@ -364,8 +364,8 @@ label {
 input,
 select,
 textarea {
-  background: #fffef9;
-  border-color: #c8cec2;
+  background: #fff;
+  border-color: #c8d4e5;
   padding: 11px 14px;
   display: block;
   width: 100%;
@@ -381,7 +381,7 @@ textarea {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #75817b;
+  color: #62758c;
 }
 form {
   display: grid;
@@ -410,8 +410,8 @@ form {
   display: block;
 }
 #evidence button[aria-pressed='true'] {
-  background: #e9f3df;
-  border-color: #9bb893;
+  background: #e5effe;
+  border-color: #91b4ea;
 }
 #evidence small {
   float: right;
@@ -424,7 +424,7 @@ form {
 }
 #evidence span {
   display: block;
-  color: #3a493d;
+  color: #304668;
   margin-top: 5px;
   font-size: 15px;
   font-weight: 400;
@@ -439,7 +439,7 @@ form {
 .hint {
   font-size: 13px;
   margin-top: 14px;
-  color: #626e66;
+  color: #4c6280;
 }
 #cases {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -461,8 +461,8 @@ form {
 #ref {
   font-size: 14px;
   line-height: 1.7;
-  color: #4a5b52;
-  border-left: 3px solid #a1bba0;
+  color: #405774;
+  border-left: 3px solid #a6bce3;
   padding-left: 13px;
   margin-top: 12px;
 }
@@ -489,7 +489,7 @@ form {
   margin-top: 22px;
 }
 .end {
-  border-top: 1px dashed #b9c0b6;
+  border-top: 1px dashed #b9c8de;
   padding-top: 22px;
   font-size: 14px;
 }
@@ -508,7 +508,7 @@ footer {
   transform: translateX(-50%);
   font-size: 14px;
   color: var(--lime);
-  background: #16221e;
+  background: #1e3151;
   padding: 12px 20px;
   border-radius: 8px;
   box-shadow: 0 6px 30px #07181520;
