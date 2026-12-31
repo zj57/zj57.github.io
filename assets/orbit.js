@@ -141,21 +141,16 @@
   function surfaceColor(x,y,shade) {
     return palette[Math.floor(x+y*.5 < -.02 ? shade*4 : 4+shade*3)]
   }
-  // Sample the relief once for positions and light. Only free particles
-  // enter the visible canvas, including the irises and the panel seams.
+  // The relief is a light field only. Changing it can change a passing
+  // grain's brightness, never its position, velocity, size or colour.
   const guide = new Image()
-  const points = []
-  const between = (a,b) => a + (b-a)*Math.random()
+  const grid = 580
+  const relief = new Float32Array(grid*grid)
+  const between = (a,b) => a+(b-a)*Math.random()
   const smooth = value => {
     const v = Math.min(1,Math.max(0,value))
     return v*v*(3-2*v)
   }
-  const ions = Array.from({length:520}, () => ({
-    x: Math.random(), edge: Math.random() < .5 ? -1 : 1, speed: between(.13,.37),
-    spread: Math.random()**2, phase: between(0,tau), size: between(.26,1.34),
-    color: palette[Math.floor(Math.random()*palette.length)]
-  }))
-  // The foreshortened eye is lower and slightly smaller than the near eye.
   const eyes = [[11,-23,7.8],[-63,-8,6.55]]
   function sampleFace() {
     const source = document.createElement('canvas')
@@ -166,20 +161,18 @@
     source.width = source.height = 1
     let state = 78659
     const rng = () => ((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
-    const add = (x,y,light,shade,iris=false) => {
-      const d0 = Math.hypot(x-eyes[0][0],y-eyes[0][1])
-      const d1 = Math.hypot(x-eyes[1][0],y-eyes[1][1])
-      if(!iris && (d0<9 || d1<7.6)) return
-      const z = sqrt(Math.max(0,1-(x*x+y*y)/(145*145)))
-      const color = surfaceColor(x/145,y/145,shade)
-      // Surface depth separates the bridge, recessed sockets and cheek.
-      const depth = z + .2*Math.exp(-((x+45)**2/140 + (y-14)**2/900))
-        - .17*Math.exp(-(Math.min(d0,d1)**2)/260)
-      points.push({x,y,z,depth,grain:rng(),light,color,iris,seed:rng(),phase:rng()*tau,
-        eye:d0<35 ? 0 : d1<35 ? 1 : -1, socket:1-smooth((Math.min(d0,d1)-14)/21)})
+    const add = (x,y,light,iris=false) => {
+      if(!iris && eyes.some(([ex,ey,rad])=>Math.hypot(x-ex,y-ey)<rad+1)) return
+      // Soft, subpixel samples keep small seams from blinking as grains cross.
+      const u=2*x+grid/2, v=2*y+grid/2
+      const kx=Math.round(u), ky=Math.round(v)
+      if(kx<5||ky<5||kx>=grid-5||ky>=grid-5) return
+      for(let j=ky-4;j<=ky+4;j++) for(let i=kx-4;i<=kx+4;i++){
+        const d=(u-i)**2+(v-j)**2
+        relief[j*grid+i]+=light*Math.exp(-d*(iris ? .5 : .28))
+      }
     }
-    // Staggered rows bend around the eye sockets. Increase the sampling
-    // density along hard changes of brightness in the original relief.
+    // Sample the original relief more densely where brightness changes sharply.
     const step=1.72
     for(let row=-82; row<=82; row++) for(let col=-55; col<=82; col++){
       const x=(col+.5*(row&1)+.34*(rng()-.5))*step
@@ -193,11 +186,10 @@
         Math.abs(data[k+1-12*n]-data[k+1+12*n]))/190
       const weight=Math.min(1,light*.87+edge*.79)
       if(weight<.08 && rng()>.24) continue
-      const shade=weight>.72 || data[k]>data[k+2]+40 ? .95 : rng()
       const flux=(.21+weight*1.19)*data[k+3]/255
-      add(x,y,flux,shade)
+      add(x,y,flux)
       if(weight>.29 && rng()<weight+.21){
-        add(x+(rng()-.5)*1.48,y+(rng()-.5)*1.48,flux*.83,shade)
+        add(x+(rng()-.5)*1.48,y+(rng()-.5)*1.48,flux*.83)
       }
     }
     // Sparse mechanical accents are sampled as discrete emitters. Coordinates
@@ -210,7 +202,7 @@
         while(left<length){
           const u=left/length
           add((x+u*dx-903)*.237,(y+u*dy-842)*.237,
-            light*(.75+.36*rng()),rng())
+            light*(1.42+.56*rng()))
           left+=spacing*.32
         }
         left-=length
@@ -236,21 +228,31 @@
       for(let j=0;j<count;j++){
         const a=j*tau/count
         add(104+.162*ring*cos(a),-58+.237*ring*sin(a)+.06*ring*cos(a),
-            .66+rng()*.31,j/count)
+            1.0+rng()*.36)
       }
     }
-    // The iris is a denser swirl of the same grains around an open pupil.
+    // Broken, widely spaced arcs. Keep the pupil and the catchlight clear.
     for(const [ex,ey,radius] of eyes){
-      for(const f of [.44,.56,.69,.82,.95,1.02]){
-        const count=Math.round(tau*radius*f/.63)
+      for(const f of [.64,.82,.99]){
+        const count=Math.round(tau*radius*f/1.04)
         for(let j=0;j<count;j++){
-          const a=tau*(j+.21*rng())/count+f*6
-          const rr=radius*(f+.045*(rng()-.5))
-          add(ex+cos(a)*rr,ey+sin(a)*rr,1.16,j/count,true)
+          const a=tau*(j+.32*rng())/count+f*6
+          const rr=radius*(f+.09*(rng()-.5))
+          if(rng()>.10) add(ex+cos(a)*rr,ey+sin(a)*rr,2.45,true)
         }
       }
-      for(let i=0;i<8;i++){
-        add(ex-.21*radius+rng()-.5,ey-.42*radius+rng()-.5,1,.95,true)
+      add(ex-.25*radius,ey-.56*radius,2.45,true)
+    }
+    // Feather the sides of each row into the ambient latitude bands.
+    for(let j=0;j<grid;j++){
+      const row=j*grid
+      let lo=0, hi=grid-1
+      while(lo<hi && !relief[row+lo]) lo++
+      while(hi>lo && !relief[row+hi]) hi--
+      for(let i=lo;i<=hi;i++){
+        const fade=smooth(Math.min(i-lo,hi-i)/36)
+        const f=1-Math.exp(-relief[row+i]*.84)
+        relief[row+i]=fade*f*f
       }
     }
   }
@@ -277,111 +279,98 @@
     wave={
       start:first ? start-duration*.50 : start, duration,
       x:x+between(-3,3),y:y+between(-3,3),
-      angle: first ? -.23 : between(-.86,.86), bend:between(-.4,.4),
-      direction:first ? -1 : (Math.random()<.5 ? -1 : 1),
+      angle: first ? -.23 : between(-.80,.45), bend:between(-.4,.4),
       sx:between(.90,1.10),sy:first ? 1.10 : between(.91,1.08),phase:between(0,tau)
     }
   }
-  function drawTide() {
-    if (!points.length) return
+  // One current crosses the entire hemisphere. Longitude advances evenly
+  // in 3D, so the projected grains slow down near the edges of the globe.
+  function buildCurrent() {
+    const grains=new Float32Array(150000*6)
+    let seed=4138, at=0
+    const next=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+    for(let row=-144;row<=144;row++){
+      const count=Math.ceil(1.32*PI*sqrt(145*145-row*row))
+      for(let i=0;i<count;i++){
+        const y=row+.68*(next()-.5)
+        const orbit=sqrt(145*145-y*y)
+        const angle=(i+.65*next()+.5*(row&1))*PI/count
+        grains[at++]=orbit*cos(angle)
+        grains[at++]=y
+        grains[at++]=orbit*sin(angle)
+        grains[at++]=next()
+        grains[at++]=next()
+        grains[at++]=next()
+      }
+    }
+    return grains.subarray(0,at)
+  }
+  const current=buildCurrent()
+  function surfaceSpin() {
+    return spin+time*.038
+  }
+  function drawTide(turn=time/30,rotation=surfaceSpin()) {
     if (!wave) nextWave(time,true)
     while(time>=wave.start+wave.duration) nextWave(wave.start+wave.duration,false)
     const u=(time-wave.start)/wave.duration, t=2*u-1
-    const along=wave.direction*(61*t+51*t*t*t)
-    const pitch=wave.angle+.16*sin(2.9*t)
-    const x=wave.x+along*(cos(pitch)-wave.bend*sin(pitch))
-    const y=wave.y+along*(sin(pitch)+wave.bend*cos(pitch))+6*sin(4*t)
-    const strength=smooth(u/.21)*smooth((1-u)/.21)
-    const breadth=wave.sx*(1-.45*smooth((49-Math.abs(x+26))/40)*smooth((72-Math.abs(y+16))/44))
-    const phase=wave.phase-time*wave.direction*1.65
-    const xcos=cos(pitch), ysin=sin(pitch)
-    const gate=eyes.map(([ex])=>smooth((Math.abs(x-ex)-25)/12))
+    const along=41*t+24*t*t*t
+    const pitch=wave.angle+.13*sin(2.9*t)
+    const ca=cos(pitch), sa=sin(pitch)
+    const x=wave.x+along*(ca-wave.bend*sa)
+    const y=wave.y+along*(sa+wave.bend*ca)+5*sin(3*t)
+    const strength=smooth(u/.32)*smooth((1-u)/.34)
+    const phase=wave.phase-1.6*time
+    const gate=eyes.map(([ex])=>smooth((Math.abs(x-ex)-21)/16))
+    const azimuth=turn*PI
+    const c=cos(azimuth), s=sin(azimuth)
+    const axis=tilt*.78+rotation, ct=cos(axis), st=sin(axis)
+    const screen=145/r
+    const power=Math.min(1,(r/114)**1.42)
+    const width=1/(93*wave.sx), height=1/(57*wave.sy)
     ctx.save()
     ctx.translate(cx,cy)
-    ctx.scale(r/145,r/145)
-    ctx.rotate(tilt*.07+.014*sin(.61*time))
-    ctx.beginPath()
-    ctx.arc(0,0,141,0,tau)
-    ctx.clip()
-    // A soft trough between wave crests reduces the background star density.
-    ctx.save()
-    ctx.translate(x,y)
-    ctx.rotate(pitch)
-    ctx.scale(100*breadth,56*wave.sy)
-    const trough=ctx.createRadialGradient(0,0,0,0,0,1)
-    trough.addColorStop(0,'#020817df')
-    trough.addColorStop(.47,'#020b20a6')
-    trough.addColorStop(1,'#020b2000')
-    ctx.fillStyle=trough
-    ctx.globalAlpha=strength
-    ctx.fillRect(-1,-1,2,2)
-    ctx.restore()
-
-    // Each particle drifts in from the stream, converges on the projected
-    // surface, then breaks away in the direction of the receding crest.
+    ctx.scale(1/screen,1/screen)
     ctx.globalCompositeOperation='lighter'
-    for(const p of points){
-      const dx=p.x-x, dy=p.y-y
-      const along=dx*xcos+dy*ysin
-      const a=along/(102*breadth)
-      if(Math.abs(a)>1.1) continue
-      const lift=6.4*sin(along*.05+phase)+2.2*sin(along*.097+phase*.73)
-      const b=(dy*xcos-dx*ysin-lift)/(57*wave.sy)
+    for(let k=0;k<current.length;k+=6){
+      const x0=current[k], y0=current[k+1], z0=current[k+2]
+      const depth=z0*c-x0*s
+      const z=Math.abs(depth)/145
+      if(z<.22) continue
+      const X=(x0*c+z0*s)*(depth<0 ? -1 : 1)
+      const Y=y0+z*(4.6*sin(X*.045+y0*.049-turn*tau*3)+2.2*sin(X*.026-y0*.074+turn*tau*2))
+      const px=X*ct-Y*st, py=X*st+Y*ct
+      const radius2=px*px+py*py
+      if(radius2>=141*141) continue
+      const seed=current[k+5]
+      // Dim grains remain in motion between reveals. The wave only
+      // modulates their light, with no dark backing or outlined edges.
+      let light=seed<.065 ? .18+.14*sin(X*.064+y0*.08-turn*tau*2) : 0
+      const dx=px-x, dy=py-y
+      const forward=dx*ca+dy*sa
+      const a=forward*width
+      const b=(dy*ca-dx*sa-6*sin(.046*forward+phase))*height
       const dist=a*a+b*b
-      if(dist>1.17) continue
-      const crest=1-smooth((dist-.15+.12*(p.seed-.5))/.96)
-      const charge=crest*strength*(p.eye<0 ? 1 : 1-gate[p.eye]*p.socket)
-      if(charge<.045) continue
-      const flicker=sin(time*(1.3+1.7*p.seed)+p.phase)
-      const free=(1-charge)**2*(p.iris ? .54 : 1)
-      const flow=-along*free*(.23+.34*p.seed)
-      const curl=free*(8+13*p.seed)*sin(p.phase+time*1.88+along*.03)
-      const parallax=(p.depth-.8)*sin(time*.76)*3.7
-      let px=p.x+flow*xcos-curl*ysin+parallax+.31*flicker
-      let py=p.y+flow*ysin+curl*xcos+.32*sin(time*1.77+p.phase)
-      if(p.iris){
-        const [ex,ey]=eyes[p.eye]
-        const twist=.18*sin(time*1.7)+.09*cos(phase)
-        px-=(p.y-ey)*twist
-        py+=(p.x-ex)*twist
+      if(dist<2.6){
+        const crest=strength*Math.exp(-1.93*dist)
+        const gx=px*2+grid/2, gy=py*2+grid/2
+        const i=gx|0, j=gy|0, fx=gx-i, fy=gy-j, idx=j*grid+i
+        const top=relief[idx]*(1-fx)+relief[idx+1]*fx
+        const bottom=relief[idx+grid]*(1-fx)+relief[idx+grid+1]*fx
+        let glow=top*(1-fy)+bottom*fy
+        for(let e=0;e<2;e++){
+          const ex=px-eyes[e][0], ey=py-eyes[e][1]
+          const d2=ex*ex+ey*ey
+          if(d2<34*34) glow*=1-gate[e]*(1-smooth((d2-144)/1012))
+        }
+        light+=crest*(glow*(1.01+.4*seed)+(seed<.12 ? .078 : 0))
       }
-      const size=surfaceGrain(p.grain,p.z)*145/r
-      ctx.fillStyle=p.color
-      ctx.globalAlpha=Math.min(1,charge*p.light*(1+.15*flicker))
+      if(light<.012) continue
+      const size=surfaceGrain(current[k+3],z)*screen
+      // Interleave cool tones across the transition instead of a hard divide.
+      const tint=(current[k+4]-.5)*.56
+      ctx.fillStyle=surfaceColor(px/145+tint,py/145,seed)
+      ctx.globalAlpha=Math.min(1,light*power)*smooth((141*141-radius2)/6700)
       ctx.fillRect(px-size/2,py-size/2,size,size)
-    }
-    ctx.translate(x,y)
-    ctx.rotate(pitch)
-    const strand=ctx.createLinearGradient(-116,0,116,0)
-    strand.addColorStop(0,'#3982ff00')
-    strand.addColorStop(.3,'#69eaff')
-    strand.addColorStop(.55,'#b9faff')
-    strand.addColorStop(.75,'#917dff')
-    strand.addColorStop(1,'#9a65ff00')
-    ctx.strokeStyle=strand
-    for(let k=0;k<4;k++){
-      const sign=k%2 ? -1 : 1
-      ctx.lineWidth=k<2 ? 1.28 : .66
-      ctx.globalAlpha=strength*(k<2 ? .60 : .36)
-      ctx.beginPath()
-      for(let j=-116;j<=116;j+=2){
-        const y0=sign*(34+(k>1 ? 6:0))*wave.sy + 8.4*sin(.047*j+phase+k*.18)+4.5*sin(.09*j+phase*.7)
-        if(j===-116)ctx.moveTo(j,y0)
-        else ctx.lineTo(j,y0)
-      }
-      ctx.stroke()
-    }
-    // Fast grains trace the two ridges while slower charged particles drift behind.
-    for(const p of ions){
-      const b=((p.x+time*p.speed*wave.direction)%1+1)%1
-      const dx=(b*2-1)*127
-      const lift=sin(PI*b)
-      const dy=p.edge*(32+16*p.spread)*wave.sy+
-        8.4*sin(.047*dx+phase+p.spread)+4.5*sin(.09*dx+phase*.7)+p.spread*8*sin(p.phase+time)
-      const d=p.size*(.96+.32*sin(4*time+p.phase))
-      ctx.globalAlpha=strength*lift*(.86-.48*p.spread)*smooth((142-sqrt((x+dx*xcos-dy*ysin)**2+(y+dx*ysin+dy*xcos)**2))/20)
-      ctx.fillStyle=p.color
-      ctx.fillRect(dx,dy,2.04*d,d)
     }
     ctx.restore()
   }
@@ -410,7 +399,7 @@
     }
     side(false)
     ctx.save()
-    ctx.rotate(0.65 + spin + time * 0.038)
+    ctx.rotate(0.65 + surfaceSpin())
     ctx.drawImage(planet,-r*1.75,-r*1.75,r*3.5,r*3.5)
     ctx.restore()
     ctx.setTransform(dpr,0,0,dpr,0,0)
