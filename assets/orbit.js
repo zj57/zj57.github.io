@@ -82,7 +82,7 @@
         const energy = (1 - z) ** 3 + 0.15 + 0.72 * ((wave + 1) / 2) ** 3
         c.globalAlpha = Math.min(1, energy * (0.32 + rand() * 0.48) * (1 - y * 0.4))
         c.fillStyle = colors[Math.floor(x + y * 0.5 < -0.02 ? 1 + rand() * 4 : rand() * 3 + 5)]
-        const size = (0.22 + rand() * 0.93 + 0.55 * (1 - z)) * Math.max(0.72, r / 158)
+        const size = surfaceGrain(rand(),z)
         c.fillRect(x * r, y * r, size, size)
       }
     }
@@ -133,11 +133,15 @@
       c.fillRect(cos(a)*d,sin(a)*d*0.36+scatter,s,s)
     }
   }
-  // A fixed mechanical shell is lit by one breaking wave at a time.
-  const shell = new Image()
-  const layer2d = () => document.createElement('canvas')
-  const plate = layer2d(), brush = layer2d(), shade = layer2d()
-  const field = plate.getContext('2d')
+  // Both layers use the same screen-space grain size, including the
+  // perspective increase near the limb. Bright areas add points, not size.
+  function surfaceGrain(random,z) {
+    return (.22+random*.93+.55*(1-z))*Math.max(.72,r/158)
+  }
+  // Sample the relief once for positions and light. Only free particles
+  // enter the visible canvas, including the irises and the panel seams.
+  const guide = new Image()
+  const points = []
   const between = (a,b) => a + (b-a)*Math.random()
   const smooth = value => {
     const v = Math.min(1,Math.max(0,value))
@@ -148,36 +152,107 @@
     spread: Math.random()**2, phase: between(0,tau), size: between(.26,1.34),
     color: ['#5cfdff','#4bceff','#9984ff','#edffff'][Math.floor(Math.random()*4)]
   }))
-  // The footprint has a crest and a thin, feathered wake. It never exposes the whole helmet.
-  function makeBrush() {
-    const width=brush.width=480, height=brush.height=320
-    const c=brush.getContext('2d'), pixels=c.createImageData(width,height)
-    for(let j=0;j<height;j++) for(let i=0;i<width;i++){
-      const x=i/2-120, y=j/2-80
-      const fall=y-6*sin(.05*x)-2.2*sin(.11*x)
-      const span=57+5*cos(x*.071)+3*sin(.17*x)
-      const q=sqrt((x/102)**2 + (fall/span)**2)
-      const edge=sqrt((x/119)**2 + (fall/72)**2)
-      const k=4*(j*width+i)
-      pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=255
-      const alpha=.86*(1-smooth((q-.35)/.62))+.14*(1-smooth((edge-.48)/.49))
-      // Break up the foam without flickering from frame to frame.
-      const grain=sin(i*57.71+j*2.37)*43758.5453
-      pixels.data[k+3]=Math.round(255*(alpha+1.1*alpha*(1-alpha)*(grain-Math.floor(grain)-.5)))
+  // The foreshortened eye is lower and slightly smaller than the near eye.
+  const eyes = [[11,-23,7.8],[-63,-8,6.55]]
+  function sampleFace() {
+    const source = document.createElement('canvas')
+    const n = source.width = source.height = guide.naturalWidth
+    const reader = source.getContext('2d')
+    reader.drawImage(guide,0,0)
+    const data = reader.getImageData(0,0,n,n).data
+    source.width = source.height = 1
+    let state = 78659
+    const rng = () => ((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
+    const add = (x,y,light,color,iris=false) => {
+      const d0 = Math.hypot(x-eyes[0][0],y-eyes[0][1])
+      const d1 = Math.hypot(x-eyes[1][0],y-eyes[1][1])
+      if(!iris && (d0<9 || d1<7.6)) return
+      const z = sqrt(Math.max(0,1-(x*x+y*y)/(145*145)))
+      // Surface depth separates the bridge, recessed sockets and cheek.
+      const depth = z + .2*Math.exp(-((x+45)**2/140 + (y-14)**2/900))
+        - .17*Math.exp(-(Math.min(d0,d1)**2)/260)
+      points.push({x,y,z,depth,grain:rng(),light,color,iris,seed:rng(),phase:rng()*tau,
+        eye:d0<35 ? 0 : d1<35 ? 1 : -1, socket:1-smooth((Math.min(d0,d1)-14)/21)})
     }
-    c.putImageData(pixels,0,0)
-    shade.width=shade.height=144
-    const s=shade.getContext('2d')
-    const shadow=s.createRadialGradient(72,72,0,72,72,72)
-    shadow.addColorStop(0,'#000')
-    shadow.addColorStop(.38,'#000')
-    shadow.addColorStop(1,'transparent')
-    s.fillStyle=shadow
-    s.fillRect(0,0,144,144)
+    // Staggered rows bend around the eye sockets. Increase the sampling
+    // density along hard changes of brightness in the original relief.
+    const step=1.72
+    for(let row=-82; row<=82; row++) for(let col=-55; col<=82; col++){
+      const x=(col+.5*(row&1)+.34*(rng()-.5))*step
+      const y=row*step+2.5*sin(x*.048+row*.167)+.8*(rng()-.5)
+      if(x*x+y*y>140*140) continue
+      const i=Math.floor(n*(x/290+.5)), j=Math.floor(n*(y/290+.5))
+      const k=4*(j*n+i)
+      if(data[k+3]<35) continue
+      const light=Math.max(0,(data[k+1]-10)/200)
+      const edge=Math.max(Math.abs(data[k-11]-data[k+13]),
+        Math.abs(data[k+1-12*n]-data[k+1+12*n]))/190
+      const weight=Math.min(1,light*.87+edge*.79)
+      if(weight<.08 && rng()>.24) continue
+      const warm=data[k]>data[k+2]+40
+      const color=warm ? '#ffc46a' : weight>.72 ? '#c4fbff'
+        : rng()<.18 ? '#8a9cff' : weight>.32 ? '#55deff' : '#409dff'
+      const flux=(.21+weight*1.19)*data[k+3]/255
+      add(x,y,flux,color)
+      if(weight>.29 && rng()<weight+.21){
+        add(x+(rng()-.5)*1.48,y+(rng()-.5)*1.48,flux*.83,color)
+      }
+    }
+    // Sparse mechanical accents are sampled as discrete emitters. Coordinates
+    // here follow the supplied 2048px artwork before its spherical projection.
+    function seam(path,spacing=2,light=.83) {
+      let left=0
+      for(let i=2;i<path.length;i+=2){
+        const x=path[i-2], y=path[i-1], dx=path[i]-x, dy=path[i+1]-y
+        const length=Math.hypot(dx,dy)*.237
+        while(left<length){
+          const u=left/length
+          add((x+u*dx-903)*.237,(y+u*dy-842)*.237,
+            light*(.75+.36*rng()),rng()<.6 ? '#87efff':'#c2faff')
+          left+=spacing*.32
+        }
+        left-=length
+      }
+    }
+    seam([790,655,858,633,935,618,981,617,1037,629,1071,648,1100,673,1135,727])
+    seam([803,759,807,798,837,824,891,849,955,861,1025,855,1076,838,1118,796,1142,756])
+    seam([850,790,870,771,895,747,919,731,940,723,958,721,976,723,999,730,1017,741,1036,754],2,.89)
+    seam([854,789,886,784,923,781,950,778,979,771,1001,761,1026,752],2,.78)
+    seam([874,751,909,718,942,704,976,705,1006,715,1029,731],2.33,.48)
+    seam([856,800,908,797,955,790,993,780,1025,762],2.4,.47)
+    seam([542,750,553,790,572,828,574,862,565,918,579,931,605,926,647,900],2.25,.66)
+    seam([692,812,711,800,737,798,761,808,787,838],2.29,.65)
+    seam([543,735,583,703,627,692,659,703,691,727,707,759,687,852,660,919,651,953,662,978,699,1006])
+    seam([578,825,598,798,625,784,661,787,697,811,664,831,617,846,590,845],2)
+    seam([971,426,910,541,890,550,855,633],2.75)
+    seam([965,861,967,908,1061,952,1128,983,1278,878],2.62)
+    seam([766,796,799,829,833,846],2.3,.55)
+    seam([569,909,566,968,593,1059,632,1171,678,1313,716,1382,771,1402,913,1386,1053,1317,1204,1230],2.4)
+    seam([680,1159,708,1146,759,1138,804,1137,905,1145],2.5,.64)
+    for(const ring of [38,65,91]){
+      const count=Math.floor(.237*tau*ring/1.04)
+      for(let j=0;j<count;j++){
+        const a=j*tau/count
+        add(104+.162*ring*cos(a),-58+.237*ring*sin(a)+.06*ring*cos(a),
+           .66+rng()*.31,'#83cfff')
+      }
+    }
+    // Rotating amber grains surround an open pupil, with no filled disc.
+    for(const [ex,ey,radius] of eyes){
+      for(const f of [.44,.56,.69,.82,.95,1.02]){
+        const count=Math.round(tau*radius*f/.63)
+        for(let j=0;j<count;j++){
+          const a=tau*(j+.21*rng())/count+f*6
+          const rr=radius*(f+.045*(rng()-.5))
+          const col=f<.52 ? '#ffdf78' : f<.82 ? '#ff8807' : '#ffbd21'
+          add(ex+cos(a)*rr,ey+sin(a)*rr,1.16,col,true)
+        }
+      }
+      for(let i=0;i<8;i++){
+        add(ex-.21*radius+rng()-.5,ey-.42*radius+rng()-.5,1,'#fffef1',true)
+      }
+    }
   }
-  // Positions in the 290-unit planet projection. The two sockets are at
-  // different heights because the face is turned towards the left.
-  const eyes = [[11,-23],[-63,-8]]
   const plates = [[24,-76],[51,12],[-22,77],[95,-53],[-47,25]]
   let wave, nextEye=0, wasOptic=false, lastTarget=-1
   const remaining=[]
@@ -207,7 +282,7 @@
     }
   }
   function drawTide() {
-    if (!shell.naturalWidth || !plate.width) return
+    if (!points.length) return
     if (!wave) nextWave(time,true)
     while(time>=wave.start+wave.duration) nextWave(wave.start+wave.duration,false)
     const u=(time-wave.start)/wave.duration, t=2*u-1
@@ -217,27 +292,9 @@
     const y=wave.y+along*(sin(pitch)+wave.bend*cos(pitch))+6*sin(4*t)
     const strength=smooth(u/.21)*smooth((1-u)/.21)
     const breadth=wave.sx*(1-.45*smooth((49-Math.abs(x+26))/40)*smooth((72-Math.abs(y+16))/44))
-    const w=plate.width
-    field.setTransform(1,0,0,1,0,0)
-    field.clearRect(0,0,w,w)
-    field.globalCompositeOperation='source-over'
-    field.drawImage(shell,0,0,w,w)
-    // Fade the trailing socket before the leading one appears. The two
-    // transitions do not overlap, even for a wave travelling vertically.
-    field.globalCompositeOperation='destination-out'
-    for(const [ex,ey] of eyes){
-      field.globalAlpha=smooth((Math.abs(x-ex)-25)/12)
-      const s=w/290
-      if(field.globalAlpha) field.drawImage(shade,w/2+(ex-36)*s,w/2+(ey-36)*s,72*s,72*s)
-    }
-    field.globalAlpha=1
-    field.translate(w/2,w/2)
-    field.scale(w/290,w/290)
-    field.translate(x,y)
-    field.rotate(pitch)
-    field.scale(breadth,wave.sy)
-    field.globalCompositeOperation='destination-in'
-    field.drawImage(brush,-120,-80,240,160)
+    const phase=wave.phase-time*wave.direction*1.65
+    const xcos=cos(pitch), ysin=sin(pitch)
+    const gate=eyes.map(([ex])=>smooth((Math.abs(x-ex)-25)/12))
     ctx.save()
     ctx.translate(cx,cy)
     ctx.scale(r/145,r/145)
@@ -245,13 +302,55 @@
     ctx.beginPath()
     ctx.arc(0,0,141,0,tau)
     ctx.clip()
-    ctx.globalAlpha=strength
-    ctx.drawImage(plate,-145,-145,290,290)
-    ctx.globalCompositeOperation='lighter'
+    // A soft trough between wave crests reduces the background star density.
+    ctx.save()
     ctx.translate(x,y)
     ctx.rotate(pitch)
-    const phase=wave.phase-time*wave.direction*1.65
-    const xcos=cos(pitch), ysin=sin(pitch)
+    ctx.scale(100*breadth,56*wave.sy)
+    const trough=ctx.createRadialGradient(0,0,0,0,0,1)
+    trough.addColorStop(0,'#020817df')
+    trough.addColorStop(.47,'#020b20a6')
+    trough.addColorStop(1,'#020b2000')
+    ctx.fillStyle=trough
+    ctx.globalAlpha=strength
+    ctx.fillRect(-1,-1,2,2)
+    ctx.restore()
+
+    // Each particle drifts in from the stream, converges on the projected
+    // surface, then breaks away in the direction of the receding crest.
+    ctx.globalCompositeOperation='lighter'
+    for(const p of points){
+      const dx=p.x-x, dy=p.y-y
+      const along=dx*xcos+dy*ysin
+      const a=along/(102*breadth)
+      if(Math.abs(a)>1.1) continue
+      const lift=6.4*sin(along*.05+phase)+2.2*sin(along*.097+phase*.73)
+      const b=(dy*xcos-dx*ysin-lift)/(57*wave.sy)
+      const dist=a*a+b*b
+      if(dist>1.17) continue
+      const crest=1-smooth((dist-.15+.12*(p.seed-.5))/.96)
+      const charge=crest*strength*(p.eye<0 ? 1 : 1-gate[p.eye]*p.socket)
+      if(charge<.045) continue
+      const flicker=sin(time*(1.3+1.7*p.seed)+p.phase)
+      const free=(1-charge)**2*(p.iris ? .54 : 1)
+      const flow=-along*free*(.23+.34*p.seed)
+      const curl=free*(8+13*p.seed)*sin(p.phase+time*1.88+along*.03)
+      const parallax=(p.depth-.8)*sin(time*.76)*3.7
+      let px=p.x+flow*xcos-curl*ysin+parallax+.31*flicker
+      let py=p.y+flow*ysin+curl*xcos+.32*sin(time*1.77+p.phase)
+      if(p.iris){
+        const [ex,ey]=eyes[p.eye]
+        const twist=.18*sin(time*1.7)+.09*cos(phase)
+        px-=(p.y-ey)*twist
+        py+=(p.x-ex)*twist
+      }
+      const size=surfaceGrain(p.grain,p.z)*145/r
+      ctx.fillStyle=p.color
+      ctx.globalAlpha=Math.min(1,charge*p.light*(1+.15*flicker))
+      ctx.fillRect(px-size/2,py-size/2,size,size)
+    }
+    ctx.translate(x,y)
+    ctx.rotate(pitch)
     const strand=ctx.createLinearGradient(-116,0,116,0)
     strand.addColorStop(0,'#3982ff00')
     strand.addColorStop(.3,'#69eaff')
@@ -285,9 +384,11 @@
     }
     ctx.restore()
   }
-  makeBrush()
-  shell.onload=()=>{if(width && height) render()}
-  shell.src=new URL('./relief.webp?v=3',document.currentScript.src).href
+  guide.onload=()=>{
+    sampleFace()
+    if(width && height) render()
+  }
+  guide.src=new URL('./relief.webp?v=3',document.currentScript.src).href
 
   function render() {
     if (!width || !height) return
@@ -347,7 +448,6 @@
     r = Math.min(width * (mobile ? 0.184 : 0.161), height * 0.282)
     cx = width * (mobile ? 0.5 : 0.547)
     cy = height * (mobile ? 0.48 : 0.49)
-    plate.width = plate.height = Math.min(696,Math.max(360,Math.ceil(2*r*dpr)))
     seed = 273
     stars = layer(width, height, buildStars)
     planet = layer(3.5*r,3.5*r,buildPlanet)
