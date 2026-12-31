@@ -7,12 +7,11 @@
     <title>ZJ57 · AI 产品作品集</title>
     <meta
       name="description"
-      content="ZJ57 的 AI 产品作品集。试用云帆 Work、故事工坊和作品星图，探索 AI 实验与设计工具。"
+      content="ZJ57 的 AI 产品作品集。浏览拾序个人版与公司版的设计案例，体验交互作品、AI 实验和设计工具。"
     />
     <link rel="icon" href="assets/signal.svg" />
-    <link rel="stylesheet" href="assets/site.css?v=7" />
-    <link rel="stylesheet" href="studio/gallery.css?v=2" />
-    <link rel="stylesheet" href="studio/home.css" />
+    <link rel="stylesheet" href="assets/portfolio.css?v=1" />
+    <script defer src="assets/portfolio.js?v=1"></script>
     <script defer src="assets/orbit.js?v=13"></script>
   </head>
   <body id="top">
@@ -20,12 +19,12 @@
       <symbol id="arr" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M4 12l8 8 8-8" /></symbol>
     </svg>
+    <a class="skip" href="#portfolio">跳到作品集</a>
     <header class="wrap">
-      <a href="#top" class="logo"><img src="assets/signal.svg" alt="" /> ZJ57</a>
+      <a href="#top" class="logo"><img src="assets/signal.svg" width="26" height="26" alt="" />ZJ57</a>
       <nav aria-label="页面导航">
-        <a href="#studio">交互作品</a>
-        <a href="#projects">AI 实验室</a>
-        <a href="#work">作品</a>
+        <a href="#portfolio">作品集</a>
+        <a href="#design">设计工具</a>
         <a href="#about">关于我</a>
         <a class="repo" href="https://github.com/zj57">GitHub <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
       </nav>
@@ -43,10 +42,9 @@
             ><span></span>
             </h1>
             <h2>AI 产品设计与实践</h2>
-            <p>跟进一张报修单，续写一封来信，或转动星图探索作品之间的联系。</p>
             <div class="hero-links">
-              <a class="cta" href="#studio">体验交互作品 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
-              <a class="open" href="#design">设计工具 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+              <a class="cta" href="#portfolio">浏览作品 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+              <a class="open" href="#studio">交互体验 <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
             </div>
           </div>
           <div class="visual">
@@ -63,304 +61,187 @@
           </div>
         </div>
       </section>
-      <section class="wrap" id="studio">
-        <div class="heading">
-          <h2>交互作品</h2>
-          <span lang="en">INTERACTIVE PROJECTS</span>
+      <section id="portfolio" class="wrap" aria-labelledby="works-title">
+        <div class="directory">
+          <h2 id="works-title">精选作品<sup aria-hidden="true">12</sup></h2>
+          <div class="filter" role="group" aria-label="按类别浏览" hidden>
+            <button type="button" data-show="all" aria-pressed="true">全部</button>
+            <button type="button" data-show="cases" aria-pressed="false">产品案例</button>
+            <button type="button" data-show="studio" aria-pressed="false">交互作品</button>
+            <button type="button" data-show="projects" aria-pressed="false">AI 实验室</button>
+            <button type="button" data-show="work" aria-pressed="false">更多作品</button>
+          </div>
+          <span role="status" class="sr"></span>
         </div>
-        <div class="studio-gallery">
-          <a class="studio-card desk" href="studio/?app=desk" aria-label="打开云帆 Work 报修协作">
-            <div class="studio-art" aria-hidden="true">
-              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                <rect x="22" y="32" width="112" height="138" rx="12" fill="#0b1324" stroke="#26344f" />
-                <rect x="32" y="44" width="92" height="32" rx="7" fill="#16233f" stroke="#9db3ff" />
-                <rect x="40" y="52" width="46" height="5" rx="2.5" fill="#c8d5ff" />
-                <rect x="40" y="63" width="64" height="4" rx="2" fill="#5a6f9d" />
-                <rect x="32" y="84" width="92" height="32" rx="7" fill="#0f182c" stroke="#26344f" />
-                <rect x="40" y="92" width="38" height="5" rx="2.5" fill="#7e92bd" />
-                <rect x="40" y="103" width="58" height="4" rx="2" fill="#44557c" />
-                <rect x="32" y="124" width="92" height="32" rx="7" fill="#0f182c" stroke="#26344f" />
-                <rect x="40" y="132" width="50" height="5" rx="2.5" fill="#7e92bd" />
-                <rect x="40" y="143" width="40" height="4" rx="2" fill="#44557c" />
-                <path d="M144 100 H160 M154 94 L160 100 L154 106" fill="none" stroke="#9db3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <rect x="170" y="32" width="128" height="138" rx="12" fill="#0b1324" stroke="#26344f" />
-                <path d="M190 50 V154" stroke="#2a3b5f" stroke-width="1.5" />
-                <circle cx="190" cy="56" r="5" fill="#9db3ff" />
-                <circle cx="190" cy="88" r="4" fill="#4a659c" />
-                <circle cx="190" cy="120" r="4" fill="#4a659c" />
-                <circle cx="190" cy="150" r="4" fill="#4a659c" />
-                <rect x="204" y="52" width="62" height="6" rx="3" fill="#7e92bd" />
-                <rect x="204" y="63" width="46" height="4" rx="2" fill="#3c4e76" />
-                <rect x="204" y="84" width="52" height="6" rx="3" fill="#6c81ad" />
-                <rect x="204" y="95" width="66" height="4" rx="2" fill="#3c4e76" />
-                <rect x="204" y="116" width="58" height="6" rx="3" fill="#6c81ad" />
-                <rect x="204" y="127" width="42" height="4" rx="2" fill="#3c4e76" />
-                <rect x="204" y="144" width="48" height="12" rx="6" fill="#172a25" stroke="#7fe0a8" />
-                <text x="228" y="153" text-anchor="middle" font-size="8" fill="#b7f2c9" font-family="Arial, sans-serif">已解决</text>
-              </svg>
-            </div>
-            <div class="studio-info">
-              <h3>云帆 Work <span>· 报修协作</span></h3>
-              <p>切换员工和 IT 角色，跟进一张投影仪报修单，直到验收。</p>
-              <span class="studio-open">接手报修单 <svg class="studio-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
-            </div>
-          </a>
-      
-          <a class="studio-card story" href="studio/?app=story" aria-label="打开故事工坊 小说样稿编辑">
-            <div class="studio-art" aria-hidden="true">
-              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                <rect x="52" y="34" width="118" height="134" rx="5" fill="#f4ecdd" />
-                <path d="M66 34 V168" stroke="#d8cbb2" stroke-width="2" />
-                <rect x="70" y="46" width="90" height="110" rx="3" fill="none" stroke="#cbb994" />
-                <text x="82" y="78" font-size="18" font-weight="700" fill="#2a2118" font-family="Georgia, 'Songti SC', serif" letter-spacing="1">雾港来信</text>
-                <path d="M82 90 H148" stroke="#a8641b" stroke-width="1.5" />
-                <text x="82" y="106" font-size="9" fill="#6d5f4e" font-family="Arial, sans-serif">原创样稿</text>
-                <rect x="82" y="120" width="56" height="3" rx="1.5" fill="#b7a583" />
-                <rect x="82" y="130" width="44" height="3" rx="1.5" fill="#c9baa0" />
-                <rect x="132" y="146" width="18" height="18" rx="3" fill="#a8641b" opacity=".8" />
-                <rect x="184" y="44" width="104" height="124" rx="4" fill="#131317" stroke="#2b2b34" />
-                <rect x="196" y="58" width="44" height="7" rx="3.5" fill="#e7c98f" />
-                <rect x="196" y="76" width="72" height="4" rx="2" fill="#4b4a52" />
-                <rect x="196" y="86" width="64" height="4" rx="2" fill="#3a3941" />
-                <rect x="196" y="96" width="76" height="4" rx="2" fill="#3a3941" />
-                <rect x="196" y="106" width="54" height="4" rx="2" fill="#3a3941" />
-                <rect x="196" y="122" width="70" height="4" rx="2" fill="#4b4a52" />
-                <rect x="196" y="132" width="60" height="4" rx="2" fill="#3a3941" />
-                <rect x="196" y="142" width="74" height="4" rx="2" fill="#3a3941" />
-                <rect x="196" y="152" width="38" height="4" rx="2" fill="#3a3941" />
-                <rect x="236" y="56" width="2" height="12" fill="#e7c98f" />
-              </svg>
-            </div>
-            <div class="studio-info">
-              <h3>故事工坊 <span>· 分章写作</span></h3>
-              <p>从一封没有署名的信开始，改写故事，导出分章文稿。</p>
-              <span class="studio-open">编辑样稿 <svg class="studio-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
-            </div>
-          </a>
-      
-          <a class="studio-card map" href="studio/?app=map" aria-label="打开作品星图 3D 项目关系图">
-            <div class="studio-art" aria-hidden="true">
-              <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                <g fill="none" stroke="#1b2746" stroke-width="1">
-                  <ellipse cx="160" cy="100" rx="122" ry="44" transform="rotate(-16 160 100)" />
-                  <ellipse cx="160" cy="100" rx="86" ry="30" transform="rotate(18 160 100)" />
-                </g>
-                <g fill="none" stroke="#31446f" stroke-width="1.2" stroke-linecap="round">
-                  <path d="M156 98 L92 62 M156 98 L214 56 M156 98 L254 104 M156 98 L204 148 M156 98 L106 144 M92 62 L60 104 M92 62 L106 144 M214 56 L254 104 M214 56 L284 78 M254 104 L204 148 M204 148 L106 144 M106 144 L60 104" />
-                </g>
-                <g fill="none" stroke="#8f7cf0" stroke-width="1.5" stroke-linecap="round">
-                  <path d="M156 98 L92 62 M156 98 L214 56 M156 98 L254 104 M156 98 L204 148 M156 98 L106 144" />
-                </g>
-                <circle cx="60" cy="104" r="3.6" fill="#62cfe3" />
-                <circle cx="92" cy="62" r="4" fill="#62cfe3" />
-                <circle cx="214" cy="56" r="4" fill="#9c8cff" />
-                <circle cx="254" cy="104" r="3.6" fill="#62cfe3" />
-                <circle cx="284" cy="78" r="3.4" fill="#62cfe3" />
-                <circle cx="204" cy="148" r="4" fill="#9c8cff" />
-                <circle cx="106" cy="144" r="4" fill="#9c8cff" />
-                <circle cx="90" cy="116" r="2.6" fill="#62cfe3" opacity=".7" />
-                <circle cx="232" cy="140" r="2.6" fill="#9c8cff" opacity=".7" />
-                <circle cx="156" cy="98" r="14" fill="none" stroke="#b79cff" stroke-width="1.4" opacity=".65" />
-                <circle cx="156" cy="98" r="7" fill="#b79cff" />
-                <circle cx="156" cy="98" r="2.6" fill="#ffffff" />
-              </svg>
-            </div>
-            <div class="studio-info">
-              <h3>作品星图 <span>· 3D 项目关系图</span></h3>
-              <p>转动星图，沿着一条连线，发现两个项目的共同点。</p>
-              <span class="studio-open">探索关联 <svg class="studio-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
-            </div>
-          </a>
-        </div>
-      </section>
-      <section id="projects" class="wrap">
-        <div class="heading">
-          <h2>AI 实验室</h2>
-          <span lang="en">INTERACTIVE LAB</span>
-        </div>
-        <div class="features">
-          <article class="feature route">
-            <a class="poster" href="https://zj57.github.io/warehouse-q-learning/" aria-label="打开寻径">
-              <img src="assets/route.svg" alt="" width="500" height="295" />
+        <section id="cases" class="collection" aria-label="产品案例">
+          <article class="piece">
+            <a class="showcase" href="https://github.com/zj57/zj57/blob/main/personal.md" data-case="personal">
+              <div class="art personal-art" aria-hidden="true"><img width="960" height="600" alt="" src="assets/work/personal.webp" /></div>
+              <div class="caption">
+                <h3>拾序 · 个人版</h3>
+                <p>从会议纪要提取待办，核对负责人和交付时间。</p>
+              </div>
+              <span class="go"><span>查看案例</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
             </a>
-            <div class="detail">
-              <div class="label"><span>01</span> 强化学习</div>
-              <h3><a href="https://zj57.github.io/warehouse-q-learning/">寻径 <span>· 仓储路径规划</span></a></h3>
-              <p>修改货架布局和拥堵区域，让机器人自己试路，再与最低成本路线对照。</p>
-              <div class="card-links">
-                <a href="https://zj57.github.io/warehouse-q-learning/">规划路线 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-                <a href="https://github.com/zj57/warehouse-q-learning" aria-label="查看寻径源码">源码</a>
-              </div>
-            </div>
           </article>
-          <article class="feature inbox">
-            <a class="poster" href="https://zj57.github.io/ticket-triage/" aria-label="打开分流">
-              <img src="assets/inbox.svg" alt="" width="500" height="295" />
+          <article class="piece">
+            <a class="showcase" href="https://github.com/zj57/zj57/blob/main/company.md" data-case="company">
+              <div class="art company-art" aria-hidden="true"><img width="960" height="600" alt="" src="assets/work/company.webp" /></div>
+              <div class="caption">
+                <h3>拾序 · 公司版</h3>
+                <p>在交付前找出资料中的缺项，回到原文逐一复核。</p>
+              </div>
+              <span class="go"><span>查看案例</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
             </a>
-            <div class="detail">
-              <div class="label"><span>02</span> 自然语言处理</div>
-              <h3><a href="https://zj57.github.io/ticket-triage/">分流 <span>· 智能工单台</span></a></h3>
-              <p>批量整理中文工单，找出需要人工复核的消息。纠正一次分类，观察模型的判断如何变化。</p>
-              <div class="card-links">
-                <a href="https://zj57.github.io/ticket-triage/">处理工单 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
-                <a href="https://github.com/zj57/ticket-triage" aria-label="查看分流源码">源码</a>
-              </div>
-            </div>
           </article>
-        </div>
-      </section>
-      <section class="wrap" id="work">
-        <div class="heading">
-          <h2>更多作品</h2>
-          <span lang="en">SELECTED WORK</span>
-        </div>
-        <div class="gallery">
-        <article class="project first">
-          <div class="info">
-            <div class="category"><span>03</span>产品评测</div>
-            <h3><a href="review/index.html">小记 · 上线评审</a></h3>
-            <p>新版通过率提高了，却答错了分享链接的有效期。对照用户反馈和产品原文，判断它能否上线。</p>
-            <a href="review/index.html" class="open"
-              >进入评审 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-            ></a>
-          </div>
-          <a class="art assessment" aria-label="体验小记上线评审" href="review/index.html">
-            <div class="sheet" aria-hidden="true">
-              <div class="head"><b>回答通过率</b><small>04 题</small></div>
-              <div class="chart">
-                <em>A</em>
-                <div><i></i></div>
-                <strong>50%</strong>
+        </section>
+        <section id="studio" class="collection" aria-label="交互作品">
+          <article class="piece">
+            <a class="studio-card desk" href="studio/?app=desk">
+              <div class="art desk-art" aria-hidden="true"><img width="960" height="600" loading="lazy" alt="" src="assets/work/desk.webp" /></div>
+              <div class="caption">
+                <h3>云帆 Work <span>报修协作</span></h3>
+                <p>切换员工与 IT 视角，跟进一张报修单。</p>
               </div>
-              <div class="chart best">
-                <em>B</em>
-                <div><i></i></div>
-                <strong>75%</strong>
+              <span class="go"><span class="sr">接手报修单</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+          </article>
+          <article class="piece">
+            <a class="studio-card story" href="studio/?app=story">
+              <div class="art story-art" aria-hidden="true"><img width="960" height="600" loading="lazy" alt="" src="assets/work/story.webp" /></div>
+              <div class="caption">
+                <h3>故事工坊 <span>分章写作</span></h3>
+                <p>接着一封未署名的信，写完《雾港来信》。</p>
               </div>
-              <div class="regress"><span>分享链接几天后失效？</span><b>1 项退步</b></div>
-            </div>
-          </a>
-        </article>
-        <article class="project">
-          <div class="info">
-            <div class="category"><span>04</span>图像生成</div>
-            <h3><a href="https://zj57.github.io/zaojing-product-agent/">造景 · 商品图工作台</a></h3>
-            <p>
-              一张便携咖啡机照片，两种拍摄场景。拖动对比线，检查 AI 换景后机身、按键和金属质感有没有变。
-            </p>
-            <a href="https://zj57.github.io/zaojing-product-agent/" class="open"
-              >对比实测成片 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-            ></a>
-          </div>
-          <a
-            class="art shots"
-            aria-label="查看造景的两种场景"
-            href="https://zj57.github.io/zaojing-product-agent/"
-          >
-            <img
-              src="https://zj57.github.io/zaojing-product-agent/outputs/实测-纯商品展示.png"
-              alt="咖啡机静物棚拍"
-              width="1024"
-              height="1024"
-              loading="lazy"
-            />
-            <img
-              src="https://zj57.github.io/zaojing-product-agent/outputs/实测-人物使用场景.png"
-              alt="咖啡机户外使用场景"
-              width="1024"
-              height="1024"
-              loading="lazy"
-            />
-          </a>
-        </article>
-        <article class="project">
-          <div class="info">
-            <div class="category"><span>05</span>多助手协作</div>
-            <h3><a href="https://zj57.github.io/ai-matrix/">AI Matrix</a></h3>
-            <p>把一个任务交给三个助手，谁来拆解、谁去执行、谁做检查？这份六页提案记录了我的分工方案。</p>
-            <a href="https://zj57.github.io/ai-matrix/" class="open"
-              >播放提案 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-            ></a>
-          </div>
-          <a
-            class="art matrix"
-            href="https://zj57.github.io/ai-matrix/"
-            aria-label="播放 AI Matrix 六页提案"
-          >
-            <svg viewBox="0 0 600 300" aria-hidden="true">
-              <g fill="none" stroke="currentColor">
-                <path
-                  d="M0 0H177L350 173H600M0 25H167L340 198H600M0 50H157L330 223H600M0 75H147L320 248H600M0 100H137L310 273H600M0 125H127L300 298H600"
-                  stroke-width="1.5"
-                />
-                <path
-                  d="M380 0L540 160M405 0L565 160M430 0L590 160M455 0L615 160M480 0L640 160"
-                  stroke-width="13"
-                />
-              </g>
-            </svg>
-            <b aria-hidden="true">AI<br />MATRIX</b>
-          </a>
-        </article>
-        <article class="project" id="design">
-          <div class="info">
-            <div class="category"><span>06</span>矢量图形</div>
-            <h3><a href="trace/">描形 · 图片转 SVG</a></h3>
-            <p>拖动分隔线，比较灯塔插画在描摹前后的细节。也可以放入自己的图片，调整轮廓、逐层换色，下载 SVG。</p>
-            <a href="trace/" class="open"
-              >试试描形 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-            ></a>
-          </div>
-          <a class="art tracing" href="trace/" aria-label="进入描形，对比灯塔原图和矢量图">
-            <img src="trace/coast.svg" width="960" height="600" loading="lazy" alt="" />
-            <img src="assets/coast-traced.svg" width="600" height="375" loading="lazy" alt="" />
-            <span aria-hidden="true">‹ ›</span>
-          </a>
-        </article>
-        <article class="project">
-          <div class="info">
-            <div class="category"><span>07</span>界面设计</div>
-            <h3><a href="palette/">色谱 · 界面配色</a></h3>
-            <p>锁住主色，给旅行专栏换一套配色。检查小字能不能看清，把调好的五种颜色复制成 CSS 变量。</p>
-            <a href="palette/" class="open"
-              >开始配色 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-            ></a>
-          </div>
-          <a class="art pigments" href="palette/" aria-label="进入色谱，试用界面配色和对比度检查">
-            <div aria-hidden="true">
-              <span style="--paint: #172c43">#172C43</span>
-              <span style="--paint: #2351c7">#2351C7</span>
-              <span style="--paint: #a2dbca">#A2DBCA</span>
-              <span style="--paint: #ff8554">#FF8554</span>
-              <span style="--paint: #fff5e1">#FFF5E1</span>
-            </div>
-          </a>
-        </article>
-        </div>
+              <span class="go"><span class="sr">续写故事</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+          </article>
+          <article class="piece">
+            <a class="studio-card map" href="studio/?app=map">
+              <div class="art map-art" aria-hidden="true"><img width="960" height="600" loading="lazy" alt="" src="assets/work/map.webp" /></div>
+              <div class="caption">
+                <h3>作品星图 <span>3D 关系图</span></h3>
+                <p>转动星图，沿连线发现作品之间的共同点。</p>
+              </div>
+              <span class="go"><span class="sr">探索星图</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+          </article>
+        </section>
+        <section id="projects" class="collection" aria-label="AI 实验室">
+          <article class="feature piece">
+            <a class="showcase" href="https://zj57.github.io/warehouse-q-learning/">
+              <div class="art route-art" aria-hidden="true"><img width="960" height="600" loading="lazy" alt="" src="assets/work/route.webp" /></div>
+              <div class="caption">
+                <h3>寻径 <span>仓储路径规划</span></h3>
+                <p>移动货架，比较机器人学到的路线和最低成本路线。</p>
+              </div>
+              <span class="go"><span class="sr">规划路线</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+            <a class="source" href="https://github.com/zj57/warehouse-q-learning" aria-label="查看寻径源码">源码 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+          </article>
+          <article class="feature piece">
+            <a class="showcase" href="https://zj57.github.io/ticket-triage/">
+              <div class="art inbox-art" aria-hidden="true"><img width="960" height="600" loading="lazy" alt="" src="assets/work/inbox.webp" /></div>
+              <div class="caption">
+                <h3>分流 <span>智能工单台</span></h3>
+                <p>批量归类中文工单，检查低分结果并纠正误判。</p>
+              </div>
+              <span class="go"><span class="sr">处理工单</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+            <a class="source" href="https://github.com/zj57/ticket-triage" aria-label="查看分流源码">源码 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+          </article>
+        </section>
+        <section id="work" class="collection" aria-label="更多作品">
+          <article class="piece">
+            <a class="entry" href="review/index.html">
+              <div class="art review-art" aria-hidden="true"><b>A</b><b>B</b></div>
+              <div class="caption">
+                <h3>小记 <span>上线评审</span></h3>
+                <p>找出新版回答的退步项，核对依据后导出评审报告。</p>
+              </div>
+              <span class="go"><span class="sr">进入评审</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+          </article>
+          <article class="piece">
+            <a class="entry" href="https://zj57.github.io/zaojing-product-agent/">
+              <div class="art photo-art" aria-hidden="true"><img src="assets/work/coffee.webp" alt="" width="300" height="188" loading="lazy" /></div>
+              <div class="caption">
+                <h3>造景 <span>商品图工作台</span></h3>
+                <p>拖动分隔线，检查同一台咖啡机在两种场景里的细节。</p>
+              </div>
+              <span class="go"><span class="sr">对比成片</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+          </article>
+          <article class="piece">
+            <a class="entry" href="https://zj57.github.io/ai-matrix/">
+              <div class="art matrix-art" aria-hidden="true"><b>AI<br/>MATRIX</b></div>
+              <div class="caption">
+                <h3>AI Matrix <span>多助手协作</span></h3>
+                <p>翻阅六页互动提案，看看三个 AI 助手如何分工。</p>
+              </div>
+              <span class="go"><span class="sr">播放提案</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+          </article>
+          <article id="design" class="piece">
+            <a class="entry" href="trace/">
+              <div class="art trace-art" aria-hidden="true"><img src="trace/coast.svg" width="960" height="600" loading="lazy" alt="" /></div>
+              <div class="caption">
+                <h3>描形 <span>图片转 SVG</span></h3>
+                <p>对比描摹前后的细节，逐层换色并导出矢量图。</p>
+              </div>
+              <span class="go"><span class="sr">试试描形</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+            <a class="source" href="https://github.com/zj57/zj57.github.io/tree/main/trace" aria-label="查看描形源码">源码 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+          </article>
+          <article class="piece">
+            <a class="entry" href="palette/">
+              <div class="art palette-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="caption">
+                <h3>色谱 <span>界面配色</span></h3>
+                <p>锁定主色，检查文字对比度，导出 CSS 变量。</p>
+              </div>
+              <span class="go"><span class="sr">开始配色</span><svg class="i" aria-hidden="true"><use href="#arr"/></svg></span>
+            </a>
+            <a class="source" href="https://github.com/zj57/zj57.github.io/tree/main/palette" aria-label="查看色谱源码">源码 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+          </article>
+        </section>
       </section>
-      <section class="wrap about" id="about">
-        <h2>关于我</h2>
+      <section class="wrap about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">关于我</h2>
         <div>
-          <p>
-            我是 ZJ57，正在学习做 AI
-            产品。我喜欢从具体场景开始，把用户的原话写成需求，再把需求变成能试、能改的版本。
-          </p>
+          <p>我是 ZJ57，正在学习做 AI 产品。我从日常工作里找问题，把用户的原话写成需求，再把需求做成可以上手试用的原型。</p>
           <div class="links">
-            <a class="open" href="https://github.com/zj57/zjt1#readme"
-              >Launch Kit · 产品工作台 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-            ></a>
-            <a class="open" href="tools/index.html"
-              >工具归档 <svg class="i" aria-hidden="true"><use href="#arr" /></svg
-            ></a>
+            <a href="https://github.com/zj57/zjt1#readme">Launch Kit · 产品工作台 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+            <a href="tools/index.html">工具归档 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
           </div>
         </div>
       </section>
     </main>
     <footer class="wrap">
-      <span>© ZJ57 · AI PORTFOLIO</span
-      ><a href="#top"
-        >回到顶部 <svg class="i up" aria-hidden="true"><use href="#down" /></svg
-      ></a>
+      <span>© ZJ57</span>
+      <a href="#top">回到顶部 <svg class="i up" aria-hidden="true"><use href="#down"/></svg></a>
     </footer>
+    <dialog id="preview" aria-labelledby="case-name">
+      <div class="case-bar">
+        <h2 id="case-name"></h2>
+        <form method="dialog">
+          <button type="submit" aria-label="关闭预览" autofocus>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+          </button>
+        </form>
+      </div>
+      <div class="steps" role="group" aria-label="案例步骤">
+        <button type="button" aria-pressed="true"></button>
+        <button type="button" aria-pressed="false"></button>
+      </div>
+      <figure>
+        <a class="enlarge" target="_blank" rel="noopener" aria-label="新窗口打开原图"><img alt="" /></a>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <div class="case-foot">
+        <a class="full" target="_blank" rel="noopener">放大界面 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="read">阅读完整案例 <svg class="i" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+    </dialog>
   </body>
 </html>
